@@ -1,0 +1,64 @@
+{
+  "hosting": [
+    {
+      "target": "crm",
+      "public": "dist",
+      "ignore": ["firebase.json", "**/.*", "**/node_modules/**", "**/*.apk"],
+      "headers": [
+        {
+          "source": "/",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate, max-age=0" },
+            { "key": "Pragma", "value": "no-cache" },
+            { "key": "Expires", "value": "0" }
+          ]
+        },
+        {
+          "source": "/index.html",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate, max-age=0" },
+            { "key": "Pragma", "value": "no-cache" },
+            { "key": "Expires", "value": "0" }
+          ]
+        },
+        {
+          "source": "**/*.@(js|css|html|json|map)",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate, max-age=0" },
+            { "key": "Pragma", "value": "no-cache" },
+            { "key": "Expires", "value": "0" }
+          ]
+        },
+        {
+          "source": "**/*.@(png|jpg|jpeg|gif|svg|webp|woff2|ico)",
+          "headers": [
+            { "key": "Cache-Control", "value": "public,max-age=86400" }
+          ]
+        },
+        {
+          "source": "**/*.apk",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate, max-age=0" },
+            { "key": "Content-Type", "value": "application/vnd.android.package-archive" },
+            { "key": "Content-Disposition", "value": "attachment; filename=\"APLI.apk\"" }
+          ]
+        },
+        {
+          "source": "**",
+          "headers": [
+            { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate, max-age=0" }
+          ]
+        }
+      ],
+      "rewrites": [
+        {
+          "source": "**",
+          "destination": "/index.html"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "rules": "storage.rules"
+  }
+}

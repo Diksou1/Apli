@@ -1,0 +1,8 @@
+const fs = require('fs')
+const s = fs.readFileSync('dist/assets/index-apli-main-classic.js', 'utf8')
+const i = s.indexOf('Error fetching fresh company')
+console.log('err', i)
+if (i >= 0) console.log(s.slice(i - 800, i + 80))
+const j = s.indexOf('saas/me')
+console.log('\nsaas', j)
+if (j >= 0) console.log(s.slice(j - 100, j + 700))

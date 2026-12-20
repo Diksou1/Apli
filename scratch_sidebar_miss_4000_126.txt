@@ -1,0 +1,7 @@
+=== OLD ===
+                    {accountPickerOptions.map((opt) => {
+                      const isActive = (opt.selectAs?.id || opt.id) === currentLocation?.id
+
+=== NEW ===
+                    {accountPickerOptions.map((opt) => {
+                      const isActive = opt.id === currentLocation?.id

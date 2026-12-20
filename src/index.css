@@ -1,0 +1,2389 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* =====================================================
+   FIX PARA MODALES - Cubrir TODA la pantalla
+   ===================================================== */
+
+/* Todos los overlays de modales deben cubrir toda la pantalla */
+.fixed.inset-0 {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  bottom: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: 100vw !important;
+  max-height: 100vh !important;
+  margin: 0 !important;
+}
+
+/* Modales con fondo oscuro - z-index muy alto */
+.fixed.inset-0.bg-black:not(.sidebar-overlay),
+.fixed.inset-0[class*="bg-opacity"]:not(.sidebar-overlay) {
+  z-index: 9999 !important;
+  isolation: isolate;
+}
+
+/* Overlay del sidebar: no forzar left en móvil (rompe pantallas angostas) */
+.sidebar-overlay {
+  z-index: 999 !important;
+}
+@media (min-width: 1024px) {
+  .sidebar-overlay {
+    left: 256px !important; /* w-64 desktop */
+  }
+}
+
+/* Variables CSS para temas */
+:root {
+  --color-primary-50: #ecfdf5;
+  --color-primary-100: #d1fae5;
+  --color-primary-200: #a7f3d0;
+  --color-primary-300: #6ee7b7;
+  --color-primary-400: #34d399;
+  --color-primary-500: #10b981;
+  --color-primary-600: #059669;
+  --color-primary-700: #047857;
+  --color-primary-800: #065f46;
+  --color-primary-900: #064e3b;
+  --color-background: #f9fafb;
+  --color-surface: #ffffff;
+  --color-text: #111827;
+  --color-text-secondary: #6b7280;
+  --color-border: #e5e7eb;
+  --color-sidebar: linear-gradient(to bottom, #047857, #065f46);
+  --color-card: #ffffff;
+  --font-family: 'Inter', sans-serif;
+  --hoja-recepcion-header-bg: #f3f4f6;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    /* Asegurar que el HTML use todo el ancho */
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-text);
+    font-family: var(--font-family);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    /* Prevenir zoom en iOS al hacer doble tap */
+    touch-action: manipulation;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden !important;
+    /* Asegurar tamaÃ±o de fuente mÃ­nimo en mÃ³vil */
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    -ms-text-size-adjust: 100%;
+  }
+
+  #root {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Aumentar tamaÃ±o de fuente base en mÃ³vil */
+  /* Estilos especÃ­ficos para mÃ³vil - Muy agresivos */
+  @media screen and (max-width: 1024px) {
+    /* Sidebar en mÃ³vil - asegurar que sea clickeable cuando estÃ¡ abierto */
+    aside {
+      pointer-events: auto !important;
+      touch-action: pan-y !important;
+      -webkit-overflow-scrolling: touch !important;
+      z-index: 1000 !important;
+    }
+    
+    /* Asegurar que TODOS los elementos dentro del sidebar sean clickeables */
+    aside * {
+      pointer-events: auto !important;
+    }
+    
+    /* Asegurar que los botones y enlaces del sidebar sean clickeables */
+    aside a, aside button, aside div {
+      pointer-events: auto !important;
+      touch-action: manipulation !important;
+      -webkit-tap-highlight-color: rgba(255, 255, 255, 0.2) !important;
+    }
+    
+    /* TamaÃ±o mÃ­nimo para elementos interactivos */
+    aside a, aside button {
+      min-height: 44px !important;
+      min-width: 44px !important;
+    }
+    
+    /* Overlay del sidebar debe ser clickeable */
+    .sidebar-overlay {
+      pointer-events: auto !important;
+      touch-action: auto !important;
+      cursor: pointer;
+    }
+    
+    /* Mejorar Ã¡rea de scroll del sidebar */
+    aside nav {
+      touch-action: pan-y !important;
+      -webkit-overflow-scrolling: touch !important;
+      overscroll-behavior: contain;
+      pointer-events: auto !important;
+    }
+  }
+  
+  @media screen and (max-width: 768px) {
+    html {
+      font-size: 16px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      min-height: 100% !important;
+      min-height: 100dvh !important;
+      overflow-x: hidden !important;
+      -webkit-text-size-adjust: 100% !important;
+      -ms-text-size-adjust: 100% !important;
+    }
+    body {
+      font-size: 16px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      min-height: 100% !important;
+      min-height: 100dvh !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden !important;
+      -webkit-text-size-adjust: 100% !important;
+      -ms-text-size-adjust: 100% !important;
+      position: relative !important;
+    }
+    #root {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      min-height: 100% !important;
+      min-height: 100dvh !important;
+      overflow-x: hidden !important;
+      position: relative !important;
+      display: block !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    /* Forzar el contenedor principal del Layout */
+    #root > div {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+    }
+    
+    /* Solo el shell del layout, NO todos los flex internos (rompe header/dashboard en móvil) */
+    div.flex.h-screen {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    
+    .flex-shrink-0,
+    .shrink-0 {
+      width: auto !important;
+      max-width: none !important;
+      flex-shrink: 0 !important;
+    }
+    
+    /* Asegurar que las cards usen todo el ancho disponible */
+    .card {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+    
+    /* Forzar main y contenedores de contenido */
+    main {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding-left: 0.5rem !important;
+      padding-right: 0.5rem !important;
+    }
+    
+    main > div {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    
+    /* Asegurar que el contenedor flex principal use todo el ancho cuando sidebar está cerrado */
+    div.flex.h-screen {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    
+    /* El área de contenido (no todos los flex-1 del header) */
+    .flex.h-screen > .flex-1.flex.flex-col {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      flex: 1 1 auto !important;
+    }
+    
+    /* Mejorar inputs y selects en mÃ³vil */
+    input[type="text"],
+    input[type="date"],
+    input[type="email"],
+    input[type="number"],
+    select,
+    textarea {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      font-size: 16px !important;
+    }
+  }
+
+  @media (max-width: 640px) {
+    html {
+      font-size: 16px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    body {
+      font-size: 16px !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    #root {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+    
+    /* Forzar el contenedor principal del Layout — 100% no 100vw (evita corte en blanco) */
+    #root > div {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+    
+    /* Asegurar que las cards y contenedores usen todo el ancho disponible */
+    .card {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      margin-left: 0 !important;
+      margin-right: 0 !important;
+    }
+    
+    /* Forzar main y contenedores de contenido */
+    main {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding-left: 0.5rem !important;
+      padding-right: 0.5rem !important;
+    }
+    
+    main > div {
+      width: 100% !important;
+      max-width: 100% !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+    
+    /* Mejorar el layout de los inputs y selects en mÃ³vil */
+    input, select, textarea {
+      width: 100% !important;
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+    }
+    
+    /* Asegurar que los grids se adapten correctamente */
+    .grid {
+      width: 100% !important;
+      max-width: 100% !important;
+    }
+  }
+
+  /* Mejorar scroll en mÃ³vil */
+  * {
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Ocultar scrollbar pero mantener funcionalidad de scroll */
+  .scrollbar-hide {
+    -ms-overflow-style: none;  /* IE y Edge */
+    scrollbar-width: none;  /* Firefox */
+  }
+
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;  /* Chrome, Safari y Opera */
+  }
+
+  /* Prevenir selecciÃ³n de texto accidental en mÃ³vil */
+  button, a {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  /* Mejorar inputs en mÃ³vil */
+  input, select, textarea {
+    font-size: 16px; /* Previene zoom en iOS */
+  }
+
+  @media (max-width: 640px) {
+    input, select, textarea {
+      font-size: 16px !important;
+    }
+    
+    /* Asegurar que los contenedores usen todo el ancho */
+    #root {
+      width: 100%;
+      max-width: 100vw;
+      overflow-x: hidden;
+    }
+    
+    /* Mejorar legibilidad en mÃ³vil */
+    h1 {
+      font-size: 1.75rem !important;
+    }
+    
+    h2 {
+      font-size: 1.5rem !important;
+    }
+    
+    h3 {
+      font-size: 1.25rem !important;
+    }
+    
+    p, span, div {
+      font-size: 1rem;
+    }
+  }
+}
+
+/* Estilos para temas personalizados */
+.theme-Claro {
+  transition: all 0.3s ease;
+}
+
+/* Estilos especÃ­ficos para tema Code - TODO verde sobre negro */
+.theme-code {
+  background-color: #000000 !important;
+  color: #00ff00 !important;
+}
+
+/* Forzar que TODOS los elementos tengan fondo negro y texto verde */
+.theme-code *:not(svg):not(path):not([class*="bg-primary"]):not([class*="bg-green"]):not([class*="bg-blue"]):not([class*="bg-red"]):not([class*="bg-yellow"]) {
+  color: #00ff00 !important;
+}
+
+/* Forzar que TODOS los fondos sean negros */
+.theme-code,
+.theme-code body,
+.theme-code #root,
+.theme-code main,
+.theme-code section,
+.theme-code article,
+.theme-code div:not([class*="bg-primary"]):not([class*="bg-green"]):not([class*="bg-blue"]):not([class*="bg-red"]):not([class*="bg-yellow"]) {
+  background-color: #000000 !important;
+}
+
+.theme-code h1,
+.theme-code h2,
+.theme-code h3,
+.theme-code h4,
+.theme-code h5,
+.theme-code h6,
+.theme-code p,
+.theme-code span,
+.theme-code div,
+.theme-code label,
+.theme-code li,
+.theme-code td,
+.theme-code th {
+  color: #00ff00 !important;
+}
+
+.theme-code .text-gray-900,
+.theme-code .text-gray-800,
+.theme-code .text-gray-700,
+.theme-code .text-gray-600,
+.theme-code .text-gray-500,
+.theme-code .text-gray-400,
+.theme-code .text-gray-300,
+.theme-code .text-gray-200,
+.theme-code .text-gray-100 {
+  color: #00ff00 !important;
+}
+
+.theme-code .text-primary-600,
+.theme-code .text-primary-700,
+.theme-code .text-blue-600,
+.theme-code .text-blue-700 {
+  color: #00ff00 !important;
+}
+
+.theme-code .card {
+  background-color: #000000 !important;
+  border-color: #00ff00 !important;
+  color: #00ff00 !important;
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.2) !important;
+}
+
+.theme-code input,
+.theme-code textarea,
+.theme-code select {
+  background-color: #000000 !important;
+  border-color: #00ff00 !important;
+  color: #00ff00 !important;
+}
+
+.theme-code input:focus,
+.theme-code textarea:focus,
+.theme-code select:focus {
+  outline: 1px solid #00ff00 !important;
+  box-shadow: 0 0 5px rgba(0, 255, 0, 0.3) !important;
+}
+
+.theme-code ::placeholder {
+  color: #00ff88 !important;
+  opacity: 0.7;
+}
+
+/* Forzar que inputs con clases especÃ­ficas tambiÃ©n sigan el tema */
+.theme-code input[class*="bg-gray"],
+.theme-code input[class*="bg-white"],
+.theme-code select[class*="bg-gray"],
+.theme-code select[class*="bg-white"],
+.theme-code textarea[class*="bg-gray"],
+.theme-code textarea[class*="bg-white"] {
+  background-color: #000000 !important;
+  color: #00ff00 !important;
+  border-color: #00ff00 !important;
+}
+
+/* Efecto de terminal para tema hacker */
+.theme-code::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0, 255, 0, 0.03) 2px,
+      rgba(0, 255, 0, 0.03) 4px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.theme-code > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Mejorar visibilidad de botones en tema hacker - TODO verde */
+.theme-code button,
+.theme-code .btn-primary,
+.theme-code .btn-secondary,
+.theme-code [role="button"] {
+  color: #00ff00 !important;
+  border-color: #00ff00 !important;
+}
+
+.theme-code button:not(.bg-primary-600):not(.bg-green-600):not(.bg-blue-600):not(.bg-red-600):not(.bg-yellow-500) {
+  background-color: #0a0a0a !important;
+  border-color: #00ff00 !important;
+  color: #00ff00 !important;
+}
+
+.theme-code button:hover:not(.bg-primary-600):not(.bg-green-600):not(.bg-blue-600):not(.bg-red-600):not(.bg-yellow-500) {
+  background-color: #0f0f0f !important;
+  box-shadow: 0 0 8px rgba(0, 255, 0, 0.4) !important;
+  color: #00ff00 !important;
+}
+
+.theme-code a {
+  color: #00ff00 !important;
+}
+
+.theme-code a:hover {
+  color: #00ff88 !important;
+}
+
+/* Mejorar visibilidad de tablas */
+.theme-code table,
+.theme-code th,
+.theme-code td {
+  color: #00ff00 !important;
+  border-color: #00ff00 !important;
+}
+
+/* Tema Hacker: TODO verde */
+.theme-code .text-gray-50,
+.theme-code .text-gray-100,
+.theme-code .text-gray-200,
+.theme-code .text-gray-300,
+.theme-code .text-gray-400,
+.theme-code .text-gray-500,
+.theme-code .text-gray-600,
+.theme-code .text-gray-700,
+.theme-code .text-gray-800,
+.theme-code .text-gray-900,
+.theme-code .text-slate-50,
+.theme-code .text-slate-100,
+.theme-code .text-slate-200,
+.theme-code .text-slate-300,
+.theme-code .text-slate-400,
+.theme-code .text-slate-500,
+.theme-code .text-slate-600,
+.theme-code .text-slate-700,
+.theme-code .text-slate-800,
+.theme-code .text-slate-900,
+.theme-code .text-zinc-50,
+.theme-code .text-zinc-100,
+.theme-code .text-zinc-200,
+.theme-code .text-zinc-300,
+.theme-code .text-zinc-400,
+.theme-code .text-zinc-500,
+.theme-code .text-zinc-600,
+.theme-code .text-zinc-700,
+.theme-code .text-zinc-800,
+.theme-code .text-zinc-900 {
+  color: #00ff00 !important;
+}
+
+.theme-code .text-black,
+.theme-code .text-white {
+  color: #00ff00 !important;
+}
+
+/* Colores primarios y azules en tema hacker -> verde */
+.theme-code .text-primary-50,
+.theme-code .text-primary-100,
+.theme-code .text-primary-200,
+.theme-code .text-primary-300,
+.theme-code .text-primary-400,
+.theme-code .text-primary-500,
+.theme-code .text-primary-600,
+.theme-code .text-primary-700,
+.theme-code .text-primary-800,
+.theme-code .text-primary-900,
+.theme-code .text-blue-50,
+.theme-code .text-blue-100,
+.theme-code .text-blue-200,
+.theme-code .text-blue-300,
+.theme-code .text-blue-400,
+.theme-code .text-blue-500,
+.theme-code .text-blue-600,
+.theme-code .text-blue-700,
+.theme-code .text-blue-800,
+.theme-code .text-blue-900 {
+  color: #00ff00 !important;
+}
+
+.theme-code svg:not([class*="text-"]) {
+  color: #00ff00 !important;
+  fill: #00ff00 !important;
+}
+
+.theme-code svg[class*="text-"] {
+  color: #00ff00 !important;
+  fill: #00ff00 !important;
+}
+
+.theme-code label,
+.theme-code .text-xs,
+.theme-code .text-sm,
+.theme-code .text-base,
+.theme-code .text-lg,
+.theme-code .text-xl {
+  color: #00ff00 !important;
+}
+
+.theme-code .badge,
+.theme-code [class*="badge"],
+.theme-code [class*="Badge"] {
+  color: #00ff00 !important;
+  background-color: #000000 !important;
+  border-color: #00ff00 !important;
+}
+
+.theme-code [role="menu"],
+.theme-code [role="menuitem"],
+.theme-code .dropdown {
+  background-color: #000000 !important;
+  color: #00ff00 !important;
+  border-color: #00ff00 !important;
+}
+
+/* Reglas adicionales para tema hacker - Forzar fondo negro en TODOS los elementos */
+.theme-code div:not([class*="bg-primary"]):not([class*="bg-green"]):not([class*="bg-blue"]):not([class*="bg-red"]):not([class*="bg-yellow"]):not([class*="bg-emerald"]):not([class*="bg-teal"]):not([class*="bg-cyan"]):not([class*="bg-purple"]):not([class*="bg-pink"]):not([class*="bg-orange"]):not([class*="bg-indigo"]):not([class*="bg-violet"]):not([class*="bg-black"]) {
+  background-color: #000000 !important;
+}
+
+.theme-code section,
+.theme-code article,
+.theme-code aside,
+.theme-code header,
+.theme-code footer,
+.theme-code nav {
+  background-color: #000000 !important;
+  border-color: #00ff00 !important;
+}
+
+/* Estilo claro y visible para elementos seleccionados del menÃº en modo hacker */
+.theme-code nav a.bg-white,
+.theme-code nav a[class*="bg-white"],
+.theme-code nav a[class*="bg-primary"],
+.theme-code nav button.bg-white,
+.theme-code nav button[class*="bg-white"],
+.theme-code nav button[class*="bg-primary"],
+.theme-code nav .bg-white,
+.theme-code nav .bg-primary-600,
+.theme-code aside nav a[class*="shadow-lg"],
+.theme-code aside nav button[class*="shadow-lg"] {
+  border: 2px solid #ffffff !important;
+  background-color: rgba(0, 255, 0, 0.15) !important;
+  color: #00ff00 !important;
+  box-shadow: 
+    0 0 0 2px rgba(255, 255, 255, 0.6),
+    inset 0 0 15px rgba(0, 255, 0, 0.2) !important;
+  position: relative !important;
+  font-weight: 600 !important;
+}
+
+/* Outline blanco visible alrededor del elemento seleccionado */
+.theme-code nav a.bg-white::after,
+.theme-code nav a[class*="bg-white"]::after,
+.theme-code nav a[class*="bg-primary"]::after,
+.theme-code nav button.bg-white::after,
+.theme-code nav button[class*="bg-white"]::after,
+.theme-code nav button[class*="bg-primary"]::after,
+.theme-code aside nav a[class*="shadow-lg"]::after,
+.theme-code aside nav button[class*="shadow-lg"]::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Efecto hover para elementos del menÃº en modo hacker (no seleccionados) */
+.theme-code nav a:hover:not(.bg-white):not([class*="bg-white"]):not([class*="bg-primary"]),
+.theme-code nav button:hover:not(.bg-white):not([class*="bg-white"]):not([class*="bg-primary"]) {
+  box-shadow: 0 0 8px rgba(0, 255, 0, 0.3) !important;
+  border: 1px solid rgba(0, 255, 0, 0.5) !important;
+  background-color: rgba(0, 255, 0, 0.05) !important;
+}
+
+/* Estilo claro y visible para submenÃº activo en modo hacker */
+.theme-code nav .bg-primary-600,
+.theme-code nav a[class*="bg-primary-600"] {
+  border: 2px solid #ffffff !important;
+  background-color: rgba(0, 255, 0, 0.15) !important;
+  color: #00ff00 !important;
+  box-shadow: 
+    0 0 0 2px rgba(255, 255, 255, 0.6),
+    inset 0 0 15px rgba(0, 255, 0, 0.2) !important;
+  position: relative !important;
+  font-weight: 600 !important;
+}
+
+/* Outline blanco visible para submenÃº activo */
+.theme-code nav .bg-primary-600::after,
+.theme-code nav a[class*="bg-primary-600"]::after {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: -3px;
+  right: -3px;
+  bottom: -3px;
+  border: 2px solid rgba(255, 255, 255, 0.8);
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.theme-dark [class*="bg-gray"]:not([class*="bg-gray-900"]):not([class*="bg-gray-800"]):not([class*="bg-gray-700"]),
+.theme-dark [class*="bg-slate"]:not([class*="bg-slate-900"]):not([class*="bg-slate-800"]):not([class*="bg-slate-700"]),
+.theme-dark [class*="bg-zinc"]:not([class*="bg-zinc-900"]):not([class*="bg-zinc-800"]):not([class*="bg-zinc-700"]) {
+  background-color: var(--color-surface) !important;
+}
+
+.theme-code [class*="bg-gray"]:not([class*="bg-gray-900"]):not([class*="bg-gray-800"]):not([class*="bg-gray-700"]),
+.theme-code [class*="bg-slate"]:not([class*="bg-slate-900"]):not([class*="bg-slate-800"]):not([class*="bg-slate-700"]),
+.theme-code [class*="bg-zinc"]:not([class*="bg-zinc-900"]):not([class*="bg-zinc-800"]):not([class*="bg-zinc-700"]) {
+  background-color: #000000 !important;
+}
+
+/* Forzar que TODOS los bg-white y bg-gray-50 sean blancos en tema Dark */
+.theme-Dark .bg-white,
+.theme-Dark .bg-gray-50,
+.theme-Dark .bg-gray-100,
+.theme-Dark .bg-gray-200,
+.theme-Dark .bg-blue-50,
+.theme-Dark [class*="bg-white"],
+.theme-Dark [style*="background-color: #ffffff"],
+.theme-Dark [style*="background-color: #ffffff"]:not(.hoja-recepcion-modal),
+.theme-Dark [style*="backgroundColor: '#ffffff'"],
+.theme-Dark [style*="backgroundColor: '#ffffff'"]:not(.hoja-recepcion-modal),
+.theme-Dark [style*="backgroundColor: #ffffff"],
+.theme-Dark [style*="backgroundColor: #ffffff"]:not(.hoja-recepcion-modal) {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Asegurar que el texto dentro de elementos con fondo amarillo sea negro */
+.theme-Dark .bg-white *:not([class*="text-white"]):not([class*="text-green"]):not([class*="text-blue"]):not([class*="text-red"]):not([class*="text-yellow"]),
+.theme-Dark .bg-gray-50 *:not([class*="text-white"]):not([class*="text-green"]):not([class*="text-blue"]):not([class*="text-red"]):not([class*="text-yellow"]),
+.theme-Dark .bg-gray-100 *:not([class*="text-white"]):not([class*="text-green"]):not([class*="text-blue"]):not([class*="text-red"]):not([class*="text-yellow"]),
+.theme-Dark .bg-gray-200 *:not([class*="text-white"]):not([class*="text-green"]):not([class*="text-blue"]):not([class*="text-red"]):not([class*="text-yellow"]),
+.theme-Dark .bg-blue-50 *:not([class*="text-white"]):not([class*="text-green"]):not([class*="text-blue"]):not([class*="text-red"]):not([class*="text-yellow"]),
+.theme-Dark [class*="bg-white"] *:not([class*="text-white"]):not([class*="text-green"]):not([class*="text-blue"]):not([class*="text-red"]):not([class*="text-yellow"]),
+.theme-Dark [style*="background-color: #ffffff"]:not(.hoja-recepcion-modal):not(.hoja-recepcion-modal *) *:not([class*="text-white"]):not([class*="text-green"]):not([class*="text-blue"]):not([class*="text-red"]):not([class*="text-yellow"]),
+.theme-Dark [style*="backgroundColor: '#ffffff'"]:not(.hoja-recepcion-modal):not(.hoja-recepcion-modal *) *:not([class*="text-white"]):not([class*="text-green"]):not([class*="text-blue"]):not([class*="text-red"]):not([class*="text-yellow"]),
+.theme-Dark [style*="backgroundColor: #ffffff"]:not(.hoja-recepcion-modal):not(.hoja-recepcion-modal *) *:not([class*="text-white"]):not([class*="text-green"]):not([class*="text-blue"]):not([class*="text-red"]):not([class*="text-yellow"]) {
+  color: #000000 !important;
+}
+
+/* Para theme-dark genÃ©rico, mantener superficie oscura */
+.theme-dark .bg-white,
+.theme-dark .bg-gray-50,
+.theme-dark .bg-gray-100,
+.theme-dark .bg-gray-200 {
+  background-color: var(--color-surface) !important;
+}
+
+/* TODOS los fondos en tema hacker deben ser negros */
+.theme-code .bg-white,
+.theme-code .bg-gray-50,
+.theme-code .bg-gray-100,
+.theme-code .bg-gray-200,
+.theme-code [class*="bg-gray"],
+.theme-code [class*="bg-slate"],
+.theme-code [class*="bg-zinc"],
+.theme-code [class*="bg-white"] {
+  background-color: #000000 !important;
+}
+
+/* Forzar hover states tambiÃ©n */
+.theme-dark .hover\:bg-gray-50:hover,
+.theme-dark .hover\:bg-gray-100:hover {
+  background-color: #334155 !important;
+}
+
+.theme-code .hover\:bg-gray-50:hover,
+.theme-code .hover\:bg-gray-100:hover {
+  background-color: #000000 !important;
+  box-shadow: 0 0 5px rgba(0, 255, 0, 0.3) !important;
+}
+
+/* Forzar que los bordes tambiÃ©n sigan el tema - TODOS grises en oscuro */
+.theme-dark .border-gray-200,
+.theme-dark .border-gray-300,
+.theme-dark .border-gray-400,
+.theme-dark .border-gray-500,
+.theme-dark .border-primary-600,
+.theme-dark .border-blue-600,
+.theme-dark [class*="border-primary"],
+.theme-dark [class*="border-blue"] {
+  border-color: #4b5563 !important;
+}
+
+/* Forzar que TODOS los bordes sean grises en tema oscuro */
+.theme-dark *:not(aside.sidebar-gradient):not(aside.sidebar-gradient *) {
+  border-color: #4b5563 !important;
+}
+
+/* ExcepciÃ³n: sidebar no debe tener bordes */
+.theme-dark aside.sidebar-gradient,
+.theme-Dark aside.sidebar-gradient {
+  border-color: transparent !important;
+}
+.theme-dark aside.sidebar-gradient *,
+.theme-Dark aside.sidebar-gradient * {
+  border-right-color: transparent !important;
+}
+
+.theme-dark .border:not(aside.sidebar-gradient),
+.theme-dark [class*="border"]:not([class*="border-0"]):not(aside.sidebar-gradient) {
+  border-color: #4b5563 !important;
+}
+
+/* TODOS los bordes en tema hacker deben ser verdes */
+.theme-code * {
+  border-color: #00ff00 !important;
+}
+
+.theme-code .border-gray-200,
+.theme-code .border-gray-300,
+.theme-code .border-gray-400,
+.theme-code .border-gray-500,
+.theme-code .border,
+.theme-code [class*="border"] {
+  border-color: #00ff00 !important;
+}
+
+/* Forzar visibilidad de texto en todos los elementos */
+.theme-dark .text-gray-700,
+.theme-dark .text-gray-600,
+.theme-dark .text-gray-500,
+.theme-dark .text-gray-400,
+.theme-dark .text-gray-900 {
+  color: #ffffff !important;
+}
+
+.theme-code .text-gray-700,
+.theme-code .text-gray-600,
+.theme-code .text-gray-500,
+.theme-code .text-gray-400,
+.theme-code .text-gray-900 {
+  color: #00ff00 !important;
+}
+
+@layer components {
+  .card {
+    background-color: var(--color-card);
+    border-color: var(--color-border);
+    color: var(--color-text);
+    @apply rounded-xl shadow-sm border p-6;
+    transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  }
+  
+  .btn-primary {
+    background-color: var(--color-primary-600);
+    color: white;
+    @apply hover:opacity-90 font-medium px-4 py-2 rounded-lg transition-all duration-200;
+  }
+  
+  .btn-secondary {
+    background-color: var(--color-surface);
+    border-color: var(--color-border);
+    color: var(--color-text);
+    @apply border font-medium px-4 py-2 rounded-lg rounded-lg transition-all duration-200 hover:opacity-80;
+  }
+
+  /* Sidebar con gradiente */
+  .sidebar-gradient {
+    background: var(--color-sidebar);
+  }
+
+  /* Hover en filas de tabla - por defecto gris claro */
+  .cotizacion-row:hover {
+    background-color: rgba(0, 0, 0, 0.02);
+  }
+  
+  /* Forzar color blanco y texto negro en la tabla del editor PDF - SIEMPRE */
+  .theme-dark [class*="bg-white"],
+  .theme-Dark [class*="bg-white"],
+  .theme-code [class*="bg-white"] {
+    /* Permitir bg-white en tablas */
+  }
+  
+  /* Tabla del editor PDF - fondo blanco y texto negro SIEMPRE */
+  div[style*="backgroundColor: '#ffffff'"] *,
+  div[style*="background-color: #ffffff"] * {
+    color: #000000 !important;
+  }
+}
+
+/* Hover amarillo para filas de cotizaciones en modo Dark */
+.theme-Dark .cotizacion-row:hover {
+  background-color: rgba(234, 179, 8, 0.15) !important; /* Amarillo dorado transparente */
+}
+
+/* FORZAR texto negro en la tabla del PDF editor en TODOS los temas */
+.theme-dark div[style*="backgroundColor: '#ffffff"] div,
+.theme-dark div[style*="background-color: #ffffff"] div,
+.theme-Dark div[style*="backgroundColor: '#ffffff"] div,
+.theme-Dark div[style*="background-color: #ffffff"] div,
+.theme-code div[style*="backgroundColor: '#ffffff"] div,
+.theme-code div[style*="background-color: #ffffff"] div {
+  color: #000000 !important;
+}
+
+/* ExcepciÃ³n adicional: elementos dentro de contenedores con bg-white */
+.theme-dark [style*="backgroundColor: '#ffffff !important'"] *,
+.theme-dark [style*="background-color: #ffffff !important"] *,
+.theme-Dark [style*="backgroundColor: '#ffffff !important'"] *,
+.theme-Dark [style*="background-color: #ffffff !important"] *,
+.theme-code [style*="backgroundColor: '#ffffff !important'"] *,
+.theme-code [style*="background-color: #ffffff !important"] * {
+  color: #000000 !important;
+}
+
+/* REGLAS SUPER ESPECÃFICAS para la tabla del PDF */
+.theme-dark .pdf-tabla-blanca,
+.theme-dark .pdf-tabla-blanca *,
+.theme-dark .pdf-tabla-titulo,
+.theme-dark .pdf-tabla-headers,
+.theme-dark .pdf-tabla-col,
+.theme-Dark .pdf-tabla-blanca,
+.theme-Dark .pdf-tabla-blanca *,
+.theme-Dark .pdf-tabla-titulo,
+.theme-Dark .pdf-tabla-headers,
+.theme-Dark .pdf-tabla-col,
+.theme-code .pdf-tabla-blanca,
+.theme-code .pdf-tabla-blanca *,
+.theme-code .pdf-tabla-titulo,
+.theme-code .pdf-tabla-headers,
+.theme-code .pdf-tabla-col {
+  color: #000000 !important;
+  background-color: #ffffff !important;
+}
+
+/* REGLAS para el elemento de totales */
+.theme-dark .pdf-totales-box,
+.theme-dark .pdf-totales-box *,
+.theme-Dark .pdf-totales-box,
+.theme-Dark .pdf-totales-box *,
+.theme-code .pdf-totales-box,
+.theme-code .pdf-totales-box * {
+  color: #000000 !important;
+  background-color: #ffffff !important;
+}
+
+/* ASEGURAR que los encabezados de modales sean visibles */
+.theme-dark h2[style*="color: var(--color-text)"],
+.theme-dark h3[style*="color: var(--color-text)"],
+.theme-dark h4[style*="color: var(--color-text)"],
+.theme-Dark h2[style*="color: var(--color-text)"],
+.theme-Dark h3[style*="color: var(--color-text)"],
+.theme-Dark h4[style*="color: var(--color-text)"],
+.theme-code h2[style*="color: var(--color-text)"],
+.theme-code h3[style*="color: var(--color-text)"],
+.theme-code h4[style*="color: var(--color-text)"] {
+  color: var(--color-text) !important;
+  opacity: 1 !important;
+}
+
+/* FORZAR textos visibles en TODOS los elementos que usan variables CSS del tema Dark */
+.theme-Dark *[style*="color: var(--color-text)"]:not(.editor-pdf-modal *) {
+  color: #ffffff !important;
+}
+
+.theme-Dark *[style*="color: var(--color-text-secondary)"]:not(.editor-pdf-modal button) {
+  color: #a3a3a3 !important;
+}
+
+.theme-Dark *[style*="backgroundColor: 'var(--color-surface')"],
+.theme-Dark *[style*="backgroundColor: var(--color-surface)"] {
+  background-color: #1a1a1a !important;
+}
+
+.theme-Dark *[style*="borderColor: 'var(--color-border')"],
+.theme-Dark *[style*="borderColor: var(--color-border)"] {
+  border-color: #2a2a2a !important;
+}
+
+/* FORZAR visibilidad de tÃ­tulos en modal de plantillas */
+.theme-Dark .modal-title-plantillas,
+.theme-Dark .modal-subtitle-plantillas {
+  color: #000000 !important;
+  opacity: 1 !important;
+}
+
+.theme-Dark .modal-plantillas-header {
+  border-color: #ca8a04 !important;
+}
+
+/* Modal de plantillas con fondo amarillo oscuro en tema Dark */
+.theme-Dark .modal-plantillas-container {
+  background-color: #eab308 !important;
+  color: #000000 !important;
+}
+
+/* Asegurar que todo el contenido del modal sea visible con texto negro */
+.theme-Dark .modal-plantillas-container * {
+  color: #000000 !important;
+}
+
+/* Tarjetas de plantillas con fondo amarillo oscuro */
+.theme-Dark .tarjeta-plantilla {
+  background-color: #eab308 !important;
+  border-color: #ca8a04 !important;
+  color: #000000 !important;
+}
+
+.theme-Dark .tarjeta-plantilla:hover {
+  background-color: #eab308 !important;
+  box-shadow: 0 10px 15px -3px rgba(202, 138, 4, 0.3) !important;
+}
+
+/* Mantener colores de botones especÃ­ficos */
+.theme-Dark .modal-plantillas-container button[class*="bg-green"] {
+  color: #ffffff !important;
+}
+
+.theme-Dark .modal-plantillas-container button[class*="bg-blue"] {
+  color: #ffffff !important;
+}
+
+.theme-Dark .modal-plantillas-container button[class*="bg-red"] {
+  color: #ffffff !important;
+}
+
+.theme-Dark .modal-plantillas-container .text-gray-500,
+.theme-Dark .modal-plantillas-container [style*="color: var(--color-text-secondary)"] {
+  color: #666666 !important;
+}
+
+/* SVG icons en el modal de plantillas */
+.theme-Dark .modal-plantillas-container svg {
+  color: inherit !important;
+  fill: currentColor !important;
+}
+
+/* Modal de hoja de recepciÃ³n - Header amarillo oscuro y tabla blanca en modo Dark */
+.theme-Dark {
+  --hoja-recepcion-header-bg: #eab308;
+}
+
+.theme-Dark .hoja-recepcion-modal {
+  background-color: #ffffff !important;
+}
+
+/* Header amarillo oscuro */
+.theme-Dark .hoja-recepcion-modal .bg-white,
+.theme-Dark .hoja-recepcion-modal .bg-gray-100,
+.theme-Dark .hoja-recepcion-modal thead,
+.theme-Dark .hoja-recepcion-modal thead th,
+.theme-Dark .hoja-recepcion-modal .hoja-recepcion-thead,
+.theme-Dark .hoja-recepcion-modal .hoja-recepcion-thead[style] {
+  background-color: #eab308 !important;
+  background: #eab308 !important;
+  color: #000000 !important;
+}
+
+/* Celdas de la tabla con fondo blanco - SELECTORES MÃS ESPECÃFICOS */
+.theme-Dark .hoja-recepcion-modal table tbody,
+.theme-Dark .hoja-recepcion-modal table tbody tr,
+.theme-Dark .hoja-recepcion-modal table tbody tr[class],
+.theme-Dark .hoja-recepcion-modal table tbody td,
+.theme-Dark .hoja-recepcion-modal table tbody td[class],
+.theme-Dark .hoja-recepcion-modal table tbody td[style] {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+.theme-Dark .hoja-recepcion-modal .hoja-recepcion-responsable,
+.theme-Dark .hoja-recepcion-modal .hoja-recepcion-responsable[style] {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Inputs dentro de las celdas */
+.theme-Dark .hoja-recepcion-modal table tbody input,
+.theme-Dark .hoja-recepcion-modal table tbody input[type="text"],
+.theme-Dark .hoja-recepcion-modal table tbody input[type="number"],
+.theme-Dark .hoja-recepcion-modal table tbody input[style] {
+  background-color: transparent !important;
+  background: transparent !important;
+  color: #000000 !important;
+}
+
+.theme-Dark .hoja-recepcion-modal table tbody span,
+.theme-Dark .hoja-recepcion-modal table tbody span[style] {
+  color: #000000 !important;
+}
+
+/* Hover states */
+.theme-Dark .hoja-recepcion-modal table tbody tr:hover,
+.theme-Dark .hoja-recepcion-modal table tbody tr.hover\:bg-gray-50:hover {
+  background-color: #f3f4f6 !important;
+}
+
+.theme-Dark .hoja-recepcion-modal table tbody input:focus,
+.theme-Dark .hoja-recepcion-modal table tbody input:focus-visible,
+.theme-Dark .hoja-recepcion-modal table tbody input.focus\:bg-blue-50:focus {
+  background-color: #dbeafe !important;
+}
+
+.theme-Dark .hoja-recepcion-modal button:hover[class*="hover:bg-gray-100"] {
+  background-color: #f3f4f6 !important;
+}
+
+/* Mantener texto negro en header */
+.theme-Dark .hoja-recepcion-modal thead,
+.theme-Dark .hoja-recepcion-modal thead th,
+.theme-Dark .hoja-recepcion-modal thead * {
+  color: #000000 !important;
+}
+
+.theme-Dark .hoja-recepcion-modal button[class*="bg-blue"],
+.theme-Dark .hoja-recepcion-modal button[class*="bg-green"] {
+  color: #ffffff !important;
+}
+
+/* Sobrescribir cualquier estilo que use var(--color-text) en tbody */
+.theme-Dark .hoja-recepcion-modal table tbody [style*="color: var(--color-text)"],
+.theme-Dark .hoja-recepcion-modal table tbody [style*="color:var(--color-text)"] {
+  color: #000000 !important;
+}
+
+/* Estilos especÃ­ficos para tema Dark - Botones visibles con amarillo dorado */
+.theme-Dark .btn-primary,
+.theme-Dark button[class*="bg-primary"],
+.theme-Dark [class*="bg-primary-600"] {
+  background-color: var(--color-primary-600) !important;
+  color: #000000 !important;
+  border-color: var(--color-primary-600) !important;
+  font-weight: 600 !important;
+}
+
+.theme-Dark .btn-primary:hover,
+.theme-Dark button[class*="bg-primary"]:hover,
+.theme-Dark [class*="bg-primary-600"]:hover {
+  background-color: var(--color-primary-500) !important;
+  color: #000000 !important;
+  opacity: 0.9 !important;
+}
+
+.theme-Dark .btn-secondary:not(.editor-zoom-btn):not(.editor-plantillas-btn):not(.editor-close-btn),
+.theme-Dark button:not([class*="bg-primary"]):not([class*="bg-green"]):not([class*="bg-blue"]):not([class*="bg-red"]):not([class*="bg-yellow"]):not(.editor-zoom-btn):not(.editor-plantillas-btn):not(.editor-close-btn) {
+  background-color: #1a1a1a !important;
+  border-color: #2a2a2a !important;
+  color: #ffffff !important;
+}
+
+.theme-Dark .btn-secondary:hover:not(.editor-zoom-btn):not(.editor-plantillas-btn):not(.editor-close-btn),
+.theme-Dark button:not([class*="bg-primary"]):not([class*="bg-green"]):not([class*="bg-blue"]):not([class*="bg-red"]):not([class*="bg-yellow"]):hover:not(.editor-zoom-btn):not(.editor-plantillas-btn):not(.editor-close-btn) {
+  background-color: #2a2a2a !important;
+  border-color: #3a3a3a !important;
+  color: #ffffff !important;
+}
+
+/* Asegurar que los botones con texto blanco sean visibles en tema Dark */
+.theme-Dark button {
+  color: var(--color-text) !important;
+}
+
+.theme-Dark button[class*="text-white"],
+.theme-Dark .btn-primary[class*="text-white"] {
+  color: #000000 !important;
+}
+
+/* Botones de acciÃ³n especÃ­ficos en tema Dark */
+.theme-Dark button[class*="bg-green"],
+.theme-Dark button[class*="bg-blue"],
+.theme-Dark button[class*="bg-red"],
+.theme-Dark button[class*="bg-yellow"] {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+/* Inputs y selects visibles en tema Dark - Si tienen fondo blanco, cambiarlos a amarillo oscuro */
+.theme-Dark input:not(.hoja-recepcion-modal input):not(.hoja-recepcion-modal table input):not(.hoja-recepcion-modal table tbody input)[class*="bg-white"],
+.theme-Dark input:not(.hoja-recepcion-modal input):not(.hoja-recepcion-modal table input):not(.hoja-recepcion-modal table tbody input).bg-white,
+.theme-Dark select:not(.hoja-recepcion-modal select):not(.hoja-recepcion-modal table select):not(.hoja-recepcion-modal table tbody select)[class*="bg-white"],
+.theme-Dark select:not(.hoja-recepcion-modal select):not(.hoja-recepcion-modal table select):not(.hoja-recepcion-modal table tbody select).bg-white,
+.theme-Dark textarea:not(.hoja-recepcion-modal textarea):not(.hoja-recepcion-modal table textarea):not(.hoja-recepcion-modal table tbody textarea)[class*="bg-white"],
+.theme-Dark textarea:not(.hoja-recepcion-modal textarea):not(.hoja-recepcion-modal table textarea):not(.hoja-recepcion-modal table tbody textarea).bg-white {
+  background-color: #eab308 !important;
+  border-color: var(--color-border) !important;
+  color: #000000 !important;
+}
+
+/* Inputs y selects normales en tema Dark (sin fondo blanco) */
+.theme-Dark input:not(.hoja-recepcion-modal input):not(.hoja-recepcion-modal table input):not(.hoja-recepcion-modal table tbody input):not([class*="bg-white"]):not(.bg-white),
+.theme-Dark select:not(.hoja-recepcion-modal select):not(.hoja-recepcion-modal table select):not(.hoja-recepcion-modal table tbody select):not([class*="bg-white"]):not(.bg-white),
+.theme-Dark textarea:not(.hoja-recepcion-modal textarea):not(.hoja-recepcion-modal table textarea):not(.hoja-recepcion-modal table tbody textarea):not([class*="bg-white"]):not(.bg-white) {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+
+.theme-Dark input:focus,
+.theme-Dark select:focus,
+.theme-Dark textarea:focus {
+  border-color: var(--color-primary-600) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(234, 179, 8, 0.2) !important;
+}
+
+/* Cards y contenedores visibles */
+.theme-Dark .card {
+  background-color: var(--color-card) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+
+/* Si la card tiene fondo blanco o usa var(--color-surface) que sea blanco, cambiarlo a amarillo oscuro */
+.theme-Dark .card[class*="bg-white"],
+.theme-Dark .card.bg-white,
+.theme-Dark div[style*="backgroundColor: var(--color-surface)"]:not([style*="background-color: #1a1a1a"]) {
+  background-color: #eab308 !important;
+  color: #000000 !important;
+}
+
+.theme-Dark div[style*="backgroundColor: var(--color-surface)"]:not([style*="background-color: #1a1a1a"]) *:not([class*="text-white"]):not([class*="text-green"]):not([class*="text-blue"]):not([class*="text-red"]) {
+  color: #000000 !important;
+}
+
+/* Enlaces visibles en tema Dark */
+.theme-Dark a {
+  color: var(--color-primary-500) !important;
+}
+
+.theme-Dark a:hover {
+  color: var(--color-primary-400) !important;
+}
+
+/* Asegurar que los porcentajes y nÃºmeros sean visibles en tema Dark */
+.theme-Dark span[style*="color: var(--color-text)"],
+.theme-Dark span[style*="--color-text"] {
+  color: var(--color-text) !important;
+  font-weight: 600 !important;
+}
+
+.theme-Dark .text-center {
+  color: var(--color-text) !important;
+}
+
+/* Contenedores con fondo blanco en tema Dark deben ser blancos */
+.theme-Dark .bg-white,
+.theme-Dark [class*="bg-white"],
+.theme-Dark .bg-gray-50,
+.theme-Dark .bg-gray-100,
+.theme-Dark .bg-gray-200,
+.theme-Dark .bg-blue-50 {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+}
+
+/* Texto dentro de elementos con fondo amarillo debe ser negro */
+.theme-Dark .bg-white *:not([class*="text-white"]):not([class*="text-green"]):not([class*="text-blue"]):not([class*="text-red"]):not([class*="text-yellow"]),
+.theme-Dark [class*="bg-white"] *:not([class*="text-white"]):not([class*="text-green"]):not([class*="text-blue"]):not([class*="text-red"]):not([class*="text-yellow"]),
+.theme-Dark .bg-gray-50 *:not([class*="text-white"]):not([class*="text-green"]):not([class*="text-blue"]):not([class*="text-red"]):not([class*="text-yellow"]),
+.theme-Dark .bg-gray-100 *:not([class*="text-white"]):not([class*="text-green"]):not([class*="text-blue"]):not([class*="text-red"]):not([class*="text-yellow"]),
+.theme-Dark .bg-gray-200 *:not([class*="text-white"]):not([class*="text-green"]):not([class*="text-blue"]):not([class*="text-red"]):not([class*="text-yellow"]) {
+  color: #000000 !important;
+}
+
+/* Contenedor del logo en tema Dark - usar color especÃ­fico */
+.theme-Dark .logo-container.bg-white,
+.theme-Dark .logo-container[class*="bg-white"] {
+  background-color: #ffbb05 !important;
+  color: #000000 !important;
+}
+
+/* Elementos del Dashboard con bg-white en tema Dark */
+.theme-Dark input.bg-white,
+.theme-Dark tbody.bg-white {
+  background-color: #ffbb05 !important;
+  color: #000000 !important;
+}
+
+/* EXCEPCIÃ“N: El canvas del documento siempre debe ser blanco, sin importar el tema */
+.theme-Dark .canvas-documento,
+.theme-Dark .bg-white.shadow-xl.border-2,
+.theme-Dark .bg-white.shadow-2xl,
+.theme-Dark div[class*="bg-white"][class*="shadow-xl"],
+.theme-Dark div[class*="bg-white"][class*="shadow-2xl"] {
+  background-color: #ffffff !important;
+}
+
+/* EXCEPCIÃ“N: Solo los fondos que usan var(--color-surface) dentro del editor PDF deben ser blancos en modo dark */
+.theme-Dark .editor-pdf-modal [style*="backgroundColor: var(--color-surface)"],
+.theme-Dark .editor-pdf-modal [style*="backgroundColor:var(--color-surface)"],
+.theme-Dark .editor-pdf-modal [style*="background-color: var(--color-surface)"],
+.theme-Dark .editor-pdf-modal [style*="background-color:var(--color-surface)"] {
+  background-color: #ffffff !important;
+}
+
+/* Fondo del contenedor del canvas tambiÃ©n debe ser blanco */
+.theme-Dark .editor-pdf-modal [style*="backgroundColor: '#f5f5f5'"],
+.theme-Dark .editor-pdf-modal [style*="backgroundColor: #f5f5f5"],
+.theme-Dark .editor-pdf-modal [style*="background-color: '#f5f5f5'"],
+.theme-Dark .editor-pdf-modal [style*="background-color: #f5f5f5"] {
+  background-color: #ffffff !important;
+}
+
+/* Ajustar textos dentro del editor PDF para que sean negros sobre fondo blanco */
+.theme-Dark .editor-pdf-modal [style*="color: var(--color-text)"],
+.theme-Dark .editor-pdf-modal [style*="color:var(--color-text)"] {
+  color: #000000 !important;
+}
+
+.theme-Dark .editor-pdf-modal [style*="color: var(--color-text-secondary)"],
+.theme-Dark .editor-pdf-modal [style*="color:var(--color-text-secondary)"] {
+  color: #6b7280 !important;
+}
+
+/* Botones de herramientas del editor PDF deben tener fondo blanco */
+.theme-Dark .editor-pdf-modal button.border.rounded-lg:not([class*="bg-blue"]):not([class*="bg-purple"]):not([class*="bg-green"]):not([class*="bg-red"]):not([class*="bg-yellow"]),
+.theme-Dark .editor-pdf-modal button[class*="hover:bg-gray-100"],
+.theme-Dark .editor-pdf-modal button.border:not([class*="bg-blue"]):not([class*="bg-purple"]):not([class*="bg-green"]):not([class*="bg-red"]):not([class*="bg-yellow"]) {
+  background-color: #ffffff !important;
+  color: #000000 !important;
+  border-color: #d1d5db !important;
+}
+
+/* Botones de zoom (+, -, Reset) deben ser blancos - REGLAS MUY ESPECÃFICAS */
+.theme-Dark .editor-pdf-modal button[title="Alejar (Zoom Out)"],
+.theme-Dark .editor-pdf-modal button[title="Acercar (Zoom In)"],
+.theme-Dark .editor-pdf-modal button[title="Resetear zoom a 100%"],
+.theme-dark .editor-pdf-modal button[title="Alejar (Zoom Out)"],
+.theme-dark .editor-pdf-modal button[title="Acercar (Zoom In)"],
+.theme-dark .editor-pdf-modal button[title="Resetear zoom a 100%"] {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #d1d5db !important;
+}
+
+.theme-Dark .editor-pdf-modal button[title="Alejar (Zoom Out)"] svg,
+.theme-Dark .editor-pdf-modal button[title="Acercar (Zoom In)"] svg,
+.theme-Dark .editor-pdf-modal button[title="Resetear zoom a 100%"] svg,
+.theme-dark .editor-pdf-modal button[title="Alejar (Zoom Out)"] svg,
+.theme-dark .editor-pdf-modal button[title="Acercar (Zoom In)"] svg,
+.theme-dark .editor-pdf-modal button[title="Resetear zoom a 100%"] svg {
+  color: #000000 !important;
+  stroke: #000000 !important;
+  fill: #000000 !important;
+}
+
+.theme-Dark .editor-pdf-modal button[title="Resetear zoom a 100%"],
+.theme-dark .editor-pdf-modal button[title="Resetear zoom a 100%"] {
+  color: #000000 !important;
+}
+
+.theme-Dark .editor-pdf-modal button[title="Alejar (Zoom Out)"]:hover,
+.theme-Dark .editor-pdf-modal button[title="Acercar (Zoom In)"]:hover,
+.theme-Dark .editor-pdf-modal button[title="Resetear zoom a 100%"]:hover,
+.theme-dark .editor-pdf-modal button[title="Alejar (Zoom Out)"]:hover,
+.theme-dark .editor-pdf-modal button[title="Acercar (Zoom In)"]:hover,
+.theme-dark .editor-pdf-modal button[title="Resetear zoom a 100%"]:hover {
+  background-color: #f3f4f6 !important;
+  background: #f3f4f6 !important;
+  color: #000000 !important;
+}
+
+/* BotÃ³n de Plantillas debe ser morado - REGLAS MUY ESPECÃFICAS */
+.theme-Dark .editor-pdf-modal button[title="Gestionar plantillas"],
+.theme-Dark .editor-pdf-modal button.bg-purple-600,
+.theme-Dark .editor-pdf-modal button[class*="bg-purple-600"],
+.theme-dark .editor-pdf-modal button[title="Gestionar plantillas"],
+.theme-dark .editor-pdf-modal button.bg-purple-600,
+.theme-dark .editor-pdf-modal button[class*="bg-purple-600"] {
+  background-color: #9333ea !important;
+  background: #9333ea !important;
+  color: #ffffff !important;
+  border-color: #9333ea !important;
+}
+
+.theme-Dark .editor-pdf-modal button[title="Gestionar plantillas"]:hover,
+.theme-Dark .editor-pdf-modal button.bg-purple-600:hover,
+.theme-Dark .editor-pdf-modal button[class*="bg-purple-600"]:hover,
+.theme-dark .editor-pdf-modal button[title="Gestionar plantillas"]:hover,
+.theme-dark .editor-pdf-modal button.bg-purple-600:hover,
+.theme-dark .editor-pdf-modal button[class*="bg-purple-600"]:hover {
+  background-color: #7e22ce !important;
+  background: #7e22ce !important;
+  color: #ffffff !important;
+  border-color: #7e22ce !important;
+}
+
+.theme-Dark .editor-pdf-modal button[title="Gestionar plantillas"] svg,
+.theme-Dark .editor-pdf-modal button.bg-purple-600 svg,
+.theme-Dark .editor-pdf-modal button[class*="bg-purple-600"] svg,
+.theme-dark .editor-pdf-modal button[title="Gestionar plantillas"] svg,
+.theme-dark .editor-pdf-modal button.bg-purple-600 svg,
+.theme-dark .editor-pdf-modal button[class*="bg-purple-600"] svg {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+.theme-Dark .editor-pdf-modal button[title="Gestionar plantillas"] span,
+.theme-Dark .editor-pdf-modal button.bg-purple-600 span,
+.theme-dark .editor-pdf-modal button[title="Gestionar plantillas"] span,
+.theme-dark .editor-pdf-modal button.bg-purple-600 span {
+  color: #ffffff !important;
+}
+
+/* BotÃ³n de cerrar (X) debe ser blanco - REGLAS MUY ESPECÃFICAS */
+.theme-Dark .editor-pdf-modal button.rounded-full[style*="color: var(--color-text-secondary)"],
+.theme-Dark .editor-pdf-modal button.text-gray-500.rounded-full,
+.theme-dark .editor-pdf-modal button.rounded-full[style*="color: var(--color-text-secondary)"],
+.theme-dark .editor-pdf-modal button.text-gray-500.rounded-full {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+.theme-Dark .editor-pdf-modal button.rounded-full[style*="color: var(--color-text-secondary)"]:hover,
+.theme-Dark .editor-pdf-modal button.text-gray-500.rounded-full:hover,
+.theme-dark .editor-pdf-modal button.rounded-full[style*="color: var(--color-text-secondary)"]:hover,
+.theme-dark .editor-pdf-modal button.text-gray-500.rounded-full:hover {
+  background-color: #f3f4f6 !important;
+  background: #f3f4f6 !important;
+  color: #000000 !important;
+}
+
+.theme-Dark .editor-pdf-modal button.rounded-full[style*="color: var(--color-text-secondary)"] svg,
+.theme-Dark .editor-pdf-modal button.text-gray-500.rounded-full svg,
+.theme-dark .editor-pdf-modal button.rounded-full[style*="color: var(--color-text-secondary)"] svg,
+.theme-dark .editor-pdf-modal button.text-gray-500.rounded-full svg {
+  color: #000000 !important;
+  stroke: #000000 !important;
+  fill: #000000 !important;
+}
+
+/* Fondo blanco para el contenedor principal del editor PDF */
+.theme-Dark div.flex.flex-col[style*="backgroundColor: var(--color-surface)"]:has(.canvas-documento) {
+  background-color: #ffffff !important;
+}
+
+/* Asegurar que el canvas del editor siempre sea blanco - selector mÃ¡s especÃ­fico */
+.theme-Dark div[ref*="canvasRef"],
+.theme-Dark div.bg-white.shadow-xl,
+.theme-Dark div.bg-white.shadow-2xl {
+  background-color: #ffffff !important;
+}
+
+/* Asegurar que el canvas del editor siempre sea blanco en todos los temas */
+.canvas-documento,
+div.bg-white.shadow-xl.border-2,
+div.bg-white.shadow-2xl {
+  background-color: #ffffff !important;
+}
+
+/* Asegurar que el header del editor sea visible en tema Dark */
+.theme-Dark h2[style*="color: var(--color-text)"],
+.theme-Dark h2[style*="--color-text"],
+.theme-Dark .text-base,
+.theme-Dark .text-2xl {
+  color: var(--color-text) !important;
+}
+
+/* Asegurar que todos los textos del modal del editor sean visibles */
+.theme-Dark div[style*="backgroundColor: 'var(--color-surface)'"] h2,
+.theme-Dark div[style*="backgroundColor: 'var(--color-surface)'"] p,
+.theme-Dark div[style*="backgroundColor: 'var(--color-surface)'"] span,
+.theme-Dark div[style*="backgroundColor: 'var(--color-surface)'"] button {
+  color: var(--color-text) !important;
+}
+
+/* Asegurar que los labels y textos en la secciÃ³n de informaciÃ³n de cotizaciÃ³n sean visibles */
+.theme-Dark label.text-gray-700,
+.theme-Dark h3.text-gray-900,
+.theme-Dark .text-gray-700,
+.theme-Dark .text-gray-900 {
+  color: var(--color-text) !important;
+}
+
+/* Asegurar que los valores numÃ©ricos en reportes sean visibles en tema Dark */
+.theme-Dark .text-primary-700,
+.theme-Dark .text-secondary-700,
+.theme-Dark .text-accent-700,
+.theme-Dark p[style*="color: var(--color-primary-600)"],
+.theme-Dark p[style*="color: var(--color-secondary-600)"],
+.theme-Dark p[style*="color: var(--color-accent-600)"] {
+  color: var(--color-primary-500) !important;
+}
+
+/* Valores numÃ©ricos grandes siempre visibles */
+.theme-Dark .text-2xl.font-bold {
+  color: var(--color-text) !important;
+}
+
+/* Estilos especÃ­ficos para tema Salvia - Verde natural y elegante */
+.theme-sage .btn-primary,
+.theme-sage button[class*="bg-primary"],
+.theme-sage [class*="bg-primary-600"] {
+  background-color: var(--color-primary-600) !important;
+  color: #ffffff !important;
+  border-color: var(--color-primary-600) !important;
+  font-weight: 600 !important;
+}
+
+.theme-sage .btn-primary:hover,
+.theme-sage button[class*="bg-primary"]:hover,
+.theme-sage [class*="bg-primary-600"]:hover {
+  background-color: var(--color-primary-500) !important;
+  color: #ffffff !important;
+  opacity: 0.9 !important;
+}
+
+/* Inputs y selects en tema Salvia */
+.theme-sage input,
+.theme-sage select,
+.theme-sage textarea {
+  background-color: var(--color-surface) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+
+.theme-sage input:focus,
+.theme-sage select:focus,
+.theme-sage textarea:focus {
+  border-color: var(--color-primary-500) !important;
+  outline: none !important;
+  box-shadow: 0 0 0 2px rgba(90, 122, 95, 0.2) !important;
+}
+
+/* Cards y contenedores */
+.theme-sage .card {
+  background-color: var(--color-card) !important;
+  border-color: var(--color-border) !important;
+  color: var(--color-text) !important;
+}
+
+/* Enlaces en tema Salvia - FORZAR BLANCO PARA SIDEBAR */
+.theme-sage a {
+  color: #ffffff !important;
+}
+
+.theme-sage a:hover {
+  color: #ffffff !important;
+  opacity: 0.8;
+}
+
+/* ========================================
+   REGLAS ESPECÃFICAS PARA BOTONES DEL EDITOR PDF EN MODO DARK
+   Estas reglas deben tener mÃ¡xima prioridad y estar al final
+   ======================================== */
+
+
+/* Botones de zoom (+, -, Reset) - FORZAR BLANCO - MÃXIMA PRIORIDAD */
+.theme-Dark .editor-pdf-modal button.editor-zoom-btn,
+.theme-dark .editor-pdf-modal button.editor-zoom-btn,
+.theme-Dark button.editor-zoom-btn.editor-zoom-btn,
+.theme-dark button.editor-zoom-btn.editor-zoom-btn {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+  border-color: #d1d5db !important;
+}
+
+.theme-Dark .editor-pdf-modal button.editor-zoom-btn:hover,
+.theme-dark .editor-pdf-modal button.editor-zoom-btn:hover,
+.theme-Dark button.editor-zoom-btn.editor-zoom-btn:hover,
+.theme-dark button.editor-zoom-btn.editor-zoom-btn:hover {
+  background-color: #f3f4f6 !important;
+  background: #f3f4f6 !important;
+  color: #000000 !important;
+}
+
+.theme-Dark .editor-pdf-modal button.editor-zoom-btn svg,
+.theme-dark .editor-pdf-modal button.editor-zoom-btn svg,
+.theme-Dark button.editor-zoom-btn.editor-zoom-btn svg,
+.theme-dark button.editor-zoom-btn.editor-zoom-btn svg,
+.theme-Dark .editor-pdf-modal button.editor-zoom-btn path,
+.theme-dark .editor-pdf-modal button.editor-zoom-btn path,
+.theme-Dark button.editor-zoom-btn.editor-zoom-btn path,
+.theme-dark button.editor-zoom-btn.editor-zoom-btn path {
+  color: #000000 !important;
+  stroke: #000000 !important;
+  fill: #ffffff !important;
+}
+
+/* BotÃ³n de Plantillas - FORZAR MORADO - MÃXIMA PRIORIDAD */
+.theme-Dark .editor-pdf-modal button.editor-plantillas-btn,
+.theme-dark .editor-pdf-modal button.editor-plantillas-btn,
+.theme-Dark button.editor-plantillas-btn.editor-plantillas-btn,
+.theme-dark button.editor-plantillas-btn.editor-plantillas-btn {
+  background-color: #9333ea !important;
+  background: #9333ea !important;
+  color: #ffffff !important;
+  border-color: #9333ea !important;
+}
+
+.theme-Dark .editor-pdf-modal button.editor-plantillas-btn:hover,
+.theme-dark .editor-pdf-modal button.editor-plantillas-btn:hover,
+.theme-Dark button.editor-plantillas-btn.editor-plantillas-btn:hover,
+.theme-dark button.editor-plantillas-btn.editor-plantillas-btn:hover {
+  background-color: #7e22ce !important;
+  background: #7e22ce !important;
+  color: #ffffff !important;
+}
+
+.theme-Dark .editor-pdf-modal button.editor-plantillas-btn svg,
+.theme-dark .editor-pdf-modal button.editor-plantillas-btn svg,
+.theme-Dark button.editor-plantillas-btn.editor-plantillas-btn svg,
+.theme-dark button.editor-plantillas-btn.editor-plantillas-btn svg,
+.theme-Dark .editor-pdf-modal button.editor-plantillas-btn span,
+.theme-dark .editor-pdf-modal button.editor-plantillas-btn span,
+.theme-Dark button.editor-plantillas-btn.editor-plantillas-btn span,
+.theme-dark button.editor-plantillas-btn.editor-plantillas-btn span,
+.theme-Dark .editor-pdf-modal button.editor-plantillas-btn path,
+.theme-dark .editor-pdf-modal button.editor-plantillas-btn path,
+.theme-Dark button.editor-plantillas-btn.editor-plantillas-btn path,
+.theme-dark button.editor-plantillas-btn.editor-plantillas-btn path {
+  color: #ffffff !important;
+  stroke: #ffffff !important;
+  fill: #ffffff !important;
+}
+
+/* BotÃ³n de cerrar (X) - FORZAR BLANCO - MÃXIMA PRIORIDAD */
+.theme-Dark .editor-pdf-modal button.editor-close-btn,
+.theme-dark .editor-pdf-modal button.editor-close-btn,
+.theme-Dark button.editor-close-btn.editor-close-btn,
+.theme-dark button.editor-close-btn.editor-close-btn {
+  background-color: #ffffff !important;
+  background: #ffffff !important;
+  color: #000000 !important;
+}
+
+.theme-Dark .editor-pdf-modal button.editor-close-btn:hover,
+.theme-dark .editor-pdf-modal button.editor-close-btn:hover,
+.theme-Dark button.editor-close-btn.editor-close-btn:hover,
+.theme-dark button.editor-close-btn.editor-close-btn:hover {
+  background-color: #f3f4f6 !important;
+  background: #f3f4f6 !important;
+  color: #000000 !important;
+}
+
+.theme-Dark .editor-pdf-modal button.editor-close-btn svg,
+.theme-dark .editor-pdf-modal button.editor-close-btn svg,
+.theme-Dark button.editor-close-btn.editor-close-btn svg,
+.theme-dark button.editor-close-btn.editor-close-btn svg,
+.theme-Dark .editor-pdf-modal button.editor-close-btn path,
+.theme-dark .editor-pdf-modal button.editor-close-btn path,
+.theme-Dark button.editor-close-btn.editor-close-btn path,
+.theme-dark button.editor-close-btn.editor-close-btn path {
+  color: #000000 !important;
+  stroke: #000000 !important;
+  fill: #000000 !important;
+}
+
+/* ========================================
+   REGLAS ESPECÃFICAS PARA QUITAR BORDE DEL SIDEBAR
+   MÃ¡xima prioridad - debe estar al final
+   ======================================== */
+aside.sidebar-gradient,
+.theme-dark aside.sidebar-gradient,
+.theme-Dark aside.sidebar-gradient {
+  border: 0 !important;
+  border-width: 0 !important;
+  border-style: none !important;
+  border-color: transparent !important;
+  border-right: 0 !important;
+  border-left: 0 !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Quitar cualquier borde en el lado derecho del sidebar */
+aside.sidebar-gradient::after,
+.theme-dark aside.sidebar-gradient::after,
+.theme-Dark aside.sidebar-gradient::after,
+aside.sidebar-gradient::before,
+.theme-dark aside.sidebar-gradient::before,
+.theme-Dark aside.sidebar-gradient::before {
+  display: none !important;
+  content: none !important;
+  border: none !important;
+}
+
+/* Quitar bordes de cualquier elemento dentro del sidebar */
+.theme-dark aside.sidebar-gradient > *,
+.theme-Dark aside.sidebar-gradient > * {
+  border-right: none !important;
+}
+
+/* Quitar borde del contenedor padre que contiene el sidebar */
+.theme-dark .flex.h-screen:has(aside.sidebar-gradient),
+.theme-Dark .flex.h-screen:has(aside.sidebar-gradient) {
+  border: none !important;
+}
+
+/* Quitar cualquier separador visual entre sidebar y contenido */
+.theme-dark aside.sidebar-gradient + *,
+.theme-Dark aside.sidebar-gradient + * {
+  border-left: none !important;
+}
+
+/* Quitar borde del div flex-1 que estÃ¡ despuÃ©s del sidebar */
+.theme-dark .flex-1.flex.flex-col,
+.theme-Dark .flex-1.flex.flex-col {
+  border-left: none !important;
+  border: none !important;
+}
+
+/* Quitar cualquier borde blanco que pueda aparecer */
+.theme-dark aside.sidebar-gradient,
+.theme-Dark aside.sidebar-gradient,
+aside.sidebar-gradient {
+  border-right-color: transparent !important;
+  border-right-width: 0 !important;
+  border-right-style: none !important;
+}
+
+/* Regla general para quitar cualquier borde blanco en modo dark */
+.theme-dark *[style*="border"]:has(aside.sidebar-gradient),
+.theme-Dark *[style*="border"]:has(aside.sidebar-gradient),
+.theme-dark aside.sidebar-gradient[style*="border"],
+.theme-Dark aside.sidebar-gradient[style*="border"] {
+  border-color: transparent !important;
+  border-right-color: transparent !important;
+}
+
+/* =====================================================
+   CUSTO SCROLLBAR PARA MAPAS
+   ===================================================== */
+.custom-scrollbar-horizontal::-webkit-scrollbar {
+  height: 8px;
+}
+
+.custom-scrollbar-horizontal::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 10px;
+}
+
+.custom-scrollbar-horizontal::-webkit-scrollbar-thumb {
+  background: var(--color-primary-300);
+  border-radius: 10px;
+}
+
+.custom-scrollbar-horizontal::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary-500);
+}
+
+.theme-dark .custom-scrollbar-horizontal::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.theme-code .custom-scrollbar-horizontal::-webkit-scrollbar-thumb {
+  background: #00ff00;
+}
+
+/* =====================================================
+   COMPRAS / REPOSICIÃ“N â€” MÃ“VIL
+   ===================================================== */
+@media (max-width: 768px) {
+  /* Scroll vertical en cadena flex */
+  .flex.h-screen > .flex-1.flex.flex-col {
+    min-height: 0 !important;
+  }
+
+  main.flex-1 {
+    min-height: 0 !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding-left: 0.5rem !important;
+    padding-right: 0.5rem !important;
+  }
+
+  /* PÃ¡ginas de compras */
+  .compras-page,
+  main .p-6 {
+    padding: 0.75rem !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .compras-page h1.text-3xl,
+  main .p-6 h1.text-3xl {
+    font-size: 1.5rem !important;
+    line-height: 2rem !important;
+  }
+
+  /* Tablas: scroll horizontal contenido, no en toda la pÃ¡gina */
+  .compras-table-wrap,
+  main .border.rounded-lg.overflow-hidden {
+    overflow-x: auto !important;
+    overflow-y: visible !important;
+    max-width: 100% !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .compras-table-wrap table,
+  main .border.rounded-lg.overflow-hidden table {
+    min-width: 640px;
+  }
+
+  /* Filtros en pills */
+  .compras-page .flex.gap-2.mb-4,
+  main .flex.gap-2.mb-4 {
+    flex-wrap: wrap !important;
+  }
+
+  /* No forzar width 100% en flex dentro de tablas */
+  table .flex,
+  .compras-table-wrap .flex {
+    width: auto !important;
+    max-width: none !important;
+  }
+
+  /* EvaluaciÃ³n proveedores: cards apiladas */
+  .compras-page .flex.items-start.justify-between,
+  main .p-6 .flex.items-start.justify-between {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.75rem !important;
+  }
+
+  .compras-page .border.rounded-lg.p-6,
+  main .p-6 .border.rounded-lg.p-6 {
+    padding: 1rem !important;
+  }
+
+  /* ApliChats / Bolsa de Cobros */
+  .bolsa-cobros-card,
+  .max-w-4xl.mx-auto.space-y-6,
+  .max-w-4xl.mx-auto.space-y-8 {
+    max-width: 100% !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+  }
+
+  .bolsa-cobros-card {
+    padding: 1rem !important;
+  }
+
+  .bolsa-cobros-card .rounded-lg.border.bg-white.p-3 > .flex.flex-col,
+  .bolsa-cobros-card .border-dashed.border-emerald-400 .flex.flex-col {
+    align-items: stretch !important;
+  }
+
+  .bolsa-cobros-card .rounded-lg.border.bg-white.p-3 .flex.flex-col.sm\:flex-row > *,
+  .bolsa-cobros-card .border-dashed.border-emerald-400 .flex.flex-col.sm\:flex-row > * {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+
+  .bolsa-cobros-card .flex.items-center.gap-1.shrink-0 {
+    width: 100% !important;
+    justify-content: flex-end !important;
+  }
+
+  .max-w-4xl .flex.items-center.space-x-4.mb-8 {
+    flex-wrap: wrap !important;
+    gap: 0.75rem !important;
+  }
+
+  .max-w-4xl h1.text-3xl,
+  .bolsa-cobros-card h2.text-2xl {
+    font-size: 1.5rem !important;
+    line-height: 2rem !important;
+  }
+
+  .rounded-xl.border-indigo-100 .flex.items-center.justify-between.gap-2 {
+    flex-wrap: wrap !important;
+  }
+}
+
+
+/* ApliChats / Bolsa de Cobros - layout móvil real */
+.bolsa-cobros-card {
+  border-radius: 1.25rem !important;
+}
+
+.bolsa-cobros-saved {
+  padding: 0.875rem !important;
+}
+
+.bolsa-cobro-item {
+  border-radius: 1rem !important;
+  border-color: #e9defc !important;
+  box-shadow: 0 8px 24px rgba(78, 28, 171, 0.08) !important;
+  overflow: hidden !important;
+}
+
+.bolsa-cobro-item-head {
+  gap: 0.875rem !important;
+}
+
+.bolsa-cobro-item-meta {
+  align-items: center !important;
+  width: 100% !important;
+  min-width: 0 !important;
+}
+
+.bolsa-cobro-item-meta > div:last-child {
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+}
+
+.bolsa-cobro-item-meta p {
+  overflow-wrap: anywhere !important;
+}
+
+.bolsa-cobro-item-actions {
+  display: grid !important;
+  grid-template-columns: 1fr auto !important;
+  gap: 0.5rem !important;
+  width: 100% !important;
+  align-items: stretch !important;
+}
+
+.bolsa-cobro-item-actions > button:first-child {
+  min-height: 2.5rem !important;
+  border-radius: 0.75rem !important;
+  background: #f5f1ff !important;
+  color: #4e1cab !important;
+  border: 1px solid #ddd2fb !important;
+}
+
+.bolsa-cobro-item-actions > button:last-child {
+  min-width: 2.5rem !important;
+  min-height: 2.5rem !important;
+  border-radius: 0.75rem !important;
+  border: 1px solid #fecaca !important;
+  background: #fff5f5 !important;
+}
+
+.bolsa-cobro-link-row {
+  width: 100% !important;
+  gap: 0.625rem !important;
+}
+
+.bolsa-cobro-link-input {
+  width: 100% !important;
+  min-height: 2.75rem !important;
+  font-size: 0.8125rem !important;
+}
+
+.bolsa-cobro-link-row > button,
+.bolsa-cobro-link-row > a {
+  width: 100% !important;
+  min-height: 2.75rem !important;
+  justify-content: center !important;
+  border-radius: 0.75rem !important;
+}
+
+.bolsa-cobro-link-row > a {
+  font-size: 0.8125rem !important;
+}
+
+.bolsa-cobros-card textarea,
+.bolsa-cobros-card input[type="text"] {
+  border-radius: 0.875rem !important;
+}
+
+@media (max-width: 768px) {
+  .bolsa-cobros-card {
+    padding: 0.875rem !important;
+    border-radius: 1rem !important;
+  }
+
+  .bolsa-cobros-card .max-w-xl {
+    max-width: 100% !important;
+  }
+
+  .bolsa-cobros-card h2.text-2xl {
+    font-size: 1.35rem !important;
+    line-height: 1.8rem !important;
+  }
+
+  .bolsa-cobros-saved > .flex.items-center.justify-between.gap-2 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  .bolsa-cobro-item {
+    padding: 0.875rem !important;
+  }
+
+  .bolsa-cobro-item-head {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .bolsa-cobro-item-meta {
+    align-items: flex-start !important;
+  }
+
+  .bolsa-cobro-item-meta > div:first-child {
+    width: 2.75rem !important;
+    height: 2.75rem !important;
+    font-size: 0.9rem !important;
+  }
+
+  .bolsa-cobro-item-meta > div:last-child p:first-child {
+    font-size: 0.95rem !important;
+    line-height: 1.2rem !important;
+  }
+
+  .bolsa-cobro-item-meta > div:last-child p:last-child {
+    margin-top: 0.125rem !important;
+    line-height: 1.1rem !important;
+  }
+
+  .bolsa-cobro-link-row {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+  }
+
+  .bolsa-cobros-card .flex.flex-wrap.items-center.gap-4 {
+    align-items: stretch !important;
+  }
+
+  .bolsa-cobros-card .relative.flex-1.h-16 {
+    min-width: 0 !important;
+    width: 100% !important;
+    flex: 1 1 100% !important;
+  }
+
+  .bolsa-cobros-card .rounded-xl.border-2.border-dashed,
+  .bolsa-cobros-card .rounded-full.border-2.border-dashed {
+    flex-shrink: 0 !important;
+  }
+}
+
+/* ApliChats / Bolsa de Cobros - selectors reales del bundle */
+@media (max-width: 768px) {
+  main .p-8.rounded-2xl.shadow-lg.border.bg-white.border-gray-100.text-gray-800 {
+    padding: 0.875rem !important;
+    border-radius: 1rem !important;
+    max-width: 100% !important;
+    overflow: hidden !important;
+  }
+
+  main .p-8.rounded-2xl.shadow-lg.border.bg-white.border-gray-100.text-gray-800 > .max-w-xl.mx-auto.space-y-6 {
+    max-width: 100% !important;
+    gap: 1rem !important;
+  }
+
+  main .rounded-xl.border.border-indigo-100.bg-indigo-50\/50.p-4.space-y-3 {
+    padding: 0.875rem !important;
+    border-radius: 1rem !important;
+  }
+
+  main .rounded-xl.border.border-indigo-100.bg-indigo-50\/50.p-4.space-y-3 > .flex.items-center.justify-between.gap-2 {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 {
+    padding: 0.875rem !important;
+    border-radius: 1rem !important;
+    border-color: #e9defc !important;
+    box-shadow: 0 8px 24px rgba(78, 28, 171, 0.08) !important;
+  }
+
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 > .flex.items-start.justify-between.gap-3 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.75rem !important;
+  }
+
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 .flex.items-center.gap-3.min-w-0 {
+    width: 100% !important;
+    min-width: 0 !important;
+    align-items: center !important;
+  }
+
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 .flex.items-center.gap-3.min-w-0 > .min-w-0 {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+  }
+
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 .flex.items-center.gap-3.min-w-0 p {
+    overflow-wrap: anywhere !important;
+  }
+
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 .flex.items-center.gap-1.shrink-0 {
+    display: grid !important;
+    grid-template-columns: 1fr auto !important;
+    width: 100% !important;
+    gap: 0.5rem !important;
+    align-items: stretch !important;
+  }
+
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 .flex.items-center.gap-1.shrink-0 > button:first-child {
+    min-height: 2.5rem !important;
+    border-radius: 0.75rem !important;
+    background: #f5f1ff !important;
+    color: #4e1cab !important;
+    border: 1px solid #ddd2fb !important;
+  }
+
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 .flex.items-center.gap-1.shrink-0 > button:last-child {
+    min-width: 2.5rem !important;
+    min-height: 2.5rem !important;
+    border-radius: 0.75rem !important;
+    border: 1px solid #fecaca !important;
+    background: #fff5f5 !important;
+  }
+
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 > .flex.gap-2 {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 0.625rem !important;
+  }
+
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 > .flex.gap-2 > input[type="text"],
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 > .flex.gap-2 > button,
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 > .flex.gap-2 > a {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: 2.75rem !important;
+    justify-content: center !important;
+    border-radius: 0.75rem !important;
+  }
+
+  main .space-y-5 .flex.flex-wrap.items-center.gap-4 {
+    align-items: stretch !important;
+  }
+
+  main .space-y-5 .relative.flex-1.h-16 {
+    width: 100% !important;
+    min-width: 0 !important;
+    flex: 1 1 100% !important;
+  }
+}
+
+/* ApliChats / Bolsa de Cobros - corrección final móvil */
+@media (max-width: 768px) {
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 > .flex.items-start.justify-between.gap-3 {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+  }
+
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 .flex.items-center.gap-3.min-w-0 {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 .flex.items-center.gap-3.min-w-0 > .min-w-0 {
+    flex: 1 1 auto !important;
+    width: auto !important;
+    max-width: none !important;
+    min-width: 0 !important;
+  }
+
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 .flex.items-center.gap-3.min-w-0 p {
+    white-space: normal !important;
+    word-break: normal !important;
+    overflow-wrap: normal !important;
+    writing-mode: horizontal-tb !important;
+  }
+
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 .flex.items-center.gap-1.shrink-0 {
+    display: flex !important;
+    flex-direction: row !important;
+    width: auto !important;
+    max-width: 100% !important;
+    align-self: flex-start !important;
+    justify-content: flex-start !important;
+  }
+
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 .flex.items-center.gap-1.shrink-0 > button:first-child {
+    width: auto !important;
+    padding-left: 0.875rem !important;
+    padding-right: 0.875rem !important;
+  }
+
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 .flex.gap-2 {
+    margin-top: 0.125rem !important;
+  }
+
+  main .rounded-lg.border.border-white.bg-white.p-3.shadow-sm.space-y-2 .flex.gap-2 > input[type="text"] {
+    font-size: 0.75rem !important;
+  }
+}
+
+
+/* Mesas: scroll horizontal de categorías */
+.mesa-categorias-scroll {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+  max-width: 100% !important;
+  width: 100% !important;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: #94a3b8 transparent;
+}
+.mesa-categorias-scroll::-webkit-scrollbar {
+  height: 6px;
+  display: block !important;
+}
+.mesa-categorias-scroll::-webkit-scrollbar-thumb {
+  background: #94a3b8;
+  border-radius: 999px;
+}
+.mesa-categorias-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.mesa-categoria-chip,
+.mesa-categorias-scroll > button {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: none !important;
+  min-width: max-content !important;
+  white-space: nowrap !important;
+}
+
+/* Color picker nativo (móvil): no debe aplastar el campo de nombre */
+.apli-color-swatch {
+  width: 40px;
+  height: 40px;
+  min-width: 40px;
+  max-width: 40px;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 0.5rem;
+  border: 1px solid #d1d5db;
+  background: #fff;
+}
+.apli-color-swatch input[type="color"] {
+  display: block;
+  width: 150%;
+  height: 150%;
+  margin: -25%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  background: transparent;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+/* Quitar spinbox: solo escribir el número (sin flechas ni rueda) */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  margin: 0 !important;
+  display: none !important;
+}
+input[type="number"] {
+  -moz-appearance: textfield !important;
+  appearance: textfield !important;
+}
+
+@keyframes apli-welcome-pop {
+  0% { opacity: 0; transform: scale(2.35) rotate(-10deg) translateY(-10px); filter: blur(8px); }
+  58% { opacity: 1; transform: scale(0.86) rotate(3deg) translateY(0); filter: blur(0); }
+  100% { opacity: 1; transform: scale(1) rotate(0) translateY(0); }
+}
+@keyframes apli-welcome-blink {
+  50% { opacity: 0; }
+}
+.apli-welcome-line {
+  letter-spacing: 0.015em;
+  line-height: 1.3;
+}
+.apli-welcome-letter {
+  display: inline-block;
+  animation: apli-welcome-pop 0.34s cubic-bezier(0.16, 1.45, 0.32, 1) both;
+}
+.apli-welcome-name {
+  font-weight: 800;
+  color: var(--color-text);
+}
+.apli-welcome-caret {
+  display: none !important;
+}
+
+/* Editor visual PDF: recorrer toda la hoja A4 */
+.editor-pdf-modal > .flex-1 {
+  min-height: 0 !important;
+}
+.editor-pdf-modal .editor-canvas-scroll,
+.editor-pdf-modal .flex-1.flex.justify-center.overflow-auto {
+  min-height: 0 !important;
+  min-width: 0 !important;
+  align-items: flex-start !important;
+  overflow: auto !important;
+  overflow-y: scroll !important;
+  -webkit-overflow-scrolling: touch;
+}
+.editor-pdf-modal .canvas-documento {
+  overflow: visible !important;
+}
+.editor-pdf-modal .editor-canvas-scroll > .relative,
+.editor-pdf-modal .flex-1.flex.justify-center.overflow-auto > .relative {
+  overflow: visible !important;
+  padding-bottom: 80px !important;
+}
+
+/* Mobile bottom nav safe area */
+.pb-safe {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (orientation: landscape) and (max-height: 520px) {
+  .layout-main-mobile {
+    padding-bottom: 3.25rem !important;
+  }
+  .mobile-bottom-nav-bar {
+    height: 3rem;
+  }
+  .mobile-bottom-nav-bar .mobile-bottom-nav-account {
+    width: 4.25rem;
+    min-width: 4.25rem;
+    max-width: 4.25rem;
+  }
+}
+
+/* Gestión de Mesas: contadores y números en horizontal en celular */
+.apli-mesas-stats{
+  display:flex !important;
+  flex-direction:row !important;
+  flex-wrap:nowrap !important;
+  align-items:flex-start !important;
+  justify-content:space-between !important;
+  gap:.35rem !important;
+  width:100% !important;
+  max-width:100% !important;
+}
+.apli-mesas-stats > div{
+  width:auto !important;
+  max-width:none !important;
+  flex:1 1 0 !important;
+  min-width:0 !important;
+}
+.apli-mesas-grid{
+  display:grid !important;
+  grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+  gap:.75rem !important;
+  width:100% !important;
+}
+@media (min-width:768px){
+  .apli-mesas-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr)) !important;
+    gap:1.5rem !important;
+  }
+}
+@media (min-width:1024px){
+  .apli-mesas-grid{
+    grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+  }
+}

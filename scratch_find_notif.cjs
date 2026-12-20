@@ -1,0 +1,6 @@
+const fs = require('fs')
+const s = fs.readFileSync('dist/assets/index-DUTGS3zH.js', 'utf8')
+const i = s.indexOf('No hay notificaciones')
+const k = s.lastIndexOf('w-80', i)
+console.log('w-80', k)
+console.log(s.slice(k - 200, k + 280))

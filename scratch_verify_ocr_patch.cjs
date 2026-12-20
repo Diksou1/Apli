@@ -1,0 +1,8 @@
+const fs = require('fs')
+const s = fs.readFileSync('dist/assets/index-DUTGS3zH.js', 'utf8')
+const i = s.indexOf('Datos de OCR cargados en la venta')
+console.log('alert at', i)
+console.log(s.slice(i - 1800, i + 200))
+console.log('\n--- empty modal ---')
+console.log('disabled empty?', s.includes('!1&&a.jsx(wte,{onClose:()=>V(!1),onProcess:Ne=>V(!1)})'))
+console.log('live empty?', s.includes('L&&a.jsx(wte,{onClose:()=>V(!1),onProcess:Ne=>V(!1)})'))

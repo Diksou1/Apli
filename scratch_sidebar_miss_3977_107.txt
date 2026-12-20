@@ -1,0 +1,12 @@
+=== OLD ===
+                    </div>
+                  </div>
+
+                  {[...menuItems]
+
+=== NEW ===
+                    </div>
+                  </div>
+                  )}
+
+                  {[...menuItems]

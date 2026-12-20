@@ -1,0 +1,9 @@
+steps:
+- name: 'gcr.io/cloud-builders/docker'
+  entrypoint: 'bash'
+  args:
+    - '-c'
+    - |
+      set -e
+      docker pull southamerica-east1-docker.pkg.dev/cubic-9dfb1/cloud-run-source-deploy/iconos-crm-backend@sha256:1104780e4b67e2a331906344909dd0ea55b5e3fb751689c9ec6624162b27a8d8
+      docker run --rm --entrypoint sh southamerica-east1-docker.pkg.dev/cubic-9dfb1/cloud-run-source-deploy/iconos-crm-backend@sha256:1104780e4b67e2a331906344909dd0ea55b5e3fb751689c9ec6624162b27a8d8 -c "ls /app/dist/services | sort; echo ====BOT====; wc -l /app/dist/services/botService.js; grep -n 'static async\|export \|processIncoming\|processBuffered\|sendBotReply\|class Bot' /app/dist/services/botService.js | head -60; echo ====EXISTS====; ls -la /app/dist/services/mesasLinkService.js /app/dist/services/catalogWelcomeService.js /app/dist/services/pixVariableService.js /app/dist/services/botMessageBuffer.js /app/dist/utils/reservationIntent.js 2>&1; echo ====WEBHOOK====; grep -n 'BotService\|processIncoming\|mesas\|catalog\|PixVariable' /app/dist/controllers/webhookController.js | head -40"

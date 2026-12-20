@@ -1,0 +1,5 @@
+const fs = require('fs')
+const s = fs.readFileSync('public/assets/index-apli-main.js', 'utf8')
+const i = s.indexOf('a.jsx(SXe,{})')
+console.log('count', (s.match(/a\.jsx\(SXe,\{\}\)/g) || []).length)
+console.log(JSON.stringify(s.substring(i - 40, i + 30)))

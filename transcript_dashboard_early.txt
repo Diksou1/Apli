@@ -1,0 +1,440 @@
+﻿
+C:\Users\Marihuana\.gemini\antigravity\brain\5d5c1857-da58-46e0-be3d-96ce2c0221a0\.system_generated\logs\transcript.jso
+nl:35:{"step_index":35,"source":"MODEL","type":"VIEW_FILE","status":"DONE","created_at":"2026-06-07T06:24:15Z","content
+":"Created At: 2026-06-07T06:24:15Z\nCompleted At: 2026-06-07T06:24:15Z\nFile Path: `file:///C:/Users/Marihuana/.gemini
+/antigravity/brain/5d5c1857-da58-46e0-be3d-96ce2c0221a0/.system_generated/tasks/task-26.log`\nTotal Lines: 88\nTotal 
+Bytes: 14055\nShowing lines 1 to 88\nThe following code has been modified to include a line number before every line, 
+in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove 
+the line number, colon, and leading space.\n1: \n2: > okey-crm@1.0.0 build\n3: > vite build\n4: \n5: 🔧 Build config: 
+{\n6:   isVercel: undefined,\n7:   isNetlify: false,\n8:   isGitHubPages: undefined,\n9:   isCapacitor: false,\n10:   
+basePath: '/',\n11:   VERCEL: undefined,\n12:   VERCEL_ENV: undefined,\n13:   CAPACITOR_BUILD: undefined\n14: }\n15: 
+vite v5.4.21 building for production...\n16: [baseline-browser-mapping] The data in this module is over two months 
+old.  To ensure accurate Baseline data, please update: `npm i baseline-browser-mapping@latest -D`\n17: 
+transforming...\n18: Browserslist: browsers data (caniuse-lite) is 7 months old. Please run:\n19:   npx 
+update-browserslist-db@latest\n20:   Why you should do it regularly: 
+https://github.com/browserslist/update-db#readme\n21: [plugin:vite:esbuild] [plugin vite:esbuild] 
+src/pages/Calendario.jsx: Duplicate key \"notes\" in object literal\n22: 262|      duration: '60',\n23: 263|      
+notes: '',\n24: 264|      notes: '',\n25:    |      ^\n26: 265|      status: 'pending',\n27: 266|      almacenId: 
+currentLocation?.id === 'all' ? '' : (currentLocation?.id || ''),\n28: \n29: [plugin:vite:esbuild] [plugin 
+vite:esbuild] src/pages/Calendario.jsx: Duplicate key \"notes\" in object literal\n30: 313|        duration: 
+'60',\n31: 314|        notes: '',\n32: 315|        notes: '',\n33:    |        ^\n34: 316|        status: 
+'pending',\n35: 317|        almacenId: currentLocation?.id === 'all' ? '' : (currentLocation?.id || ''),\n36: \n37: 
+[plugin:vite:esbuild] [plugin vite:esbuild] src/pages/Calendario.jsx: Duplicate key \"notes\" in object literal\n38: 
+33\n<truncated 10891 bytes>\nchunk.\n64: \n65: [plugin:vite:reporter] [plugin vite:reporter] \n66: (!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/html2canvas/dist/html2canvas.esm.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n67: \n68: [plugin:vite:reporter] [plugin vite:reporter] \n69: (!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cotizaciones.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n70: \n71: computing gzip size...\n72: dist/index.html                         4.46 kB │ gzip:   1.64 
+kB\n73: dist/assets/icono_login.png            69.63 kB\n74: dist/assets/fondo_login.png           123.39 kB\n75: 
+dist/assets/nudo.png                  444.57 kB\n76: dist/assets/index.css                 145.26 kB │ gzip:  20.63 
+kB\n77: dist/assets/emailUtils-D1zW-HoF.js      5.48 kB │ gzip:   2.08 kB\n78: dist/assets/purify.es-B9ZVCkUG.js      
+22.64 kB │ gzip:   8.75 kB\n79: dist/assets/index.es-Xd-MEWcS.js      150.01 kB │ gzip:  51.31 kB\n80: 
+dist/assets/index-DJxGQbMn.js       3,795.86 kB │ gzip: 868.84 kB\n81: \n82: (!) Some chunks are larger than 1000 kB 
+after minification. Consider:\n83: - Using dynamic import() to code-split the application\n84: - Use 
+build.rollupOptions.output.manualChunks to improve chunking: 
+https://rollupjs.org/configuration-options/#output-manualchunks\n85: - Adjust chunk size limit for this warning via 
+build.chunkSizeWarningLimit.\n86: ✓ built in 30.67s\n87: ✅ 404.html creado exitosamente\n88: \nThe above content shows 
+the entire, complete file contents of the requested file.\n"}
+C:\Users\Marihuana\.gemini\antigravity\brain\5d5c1857-da58-46e0-be3d-96ce2c0221a0\.system_generated\logs\transcript.jso
+nl:54:{"step_index":54,"source":"SYSTEM","type":"SYSTEM_MESSAGE","status":"DONE","created_at":"2026-06-07T06:26:24Z","c
+ontent":"The following is a <SYSTEM_MESSAGE> not actually sent by the user. It is provided by the system as important 
+information to pay attention to.\n\n<SYSTEM_MESSAGE>\n[Message] timestamp=2026-06-07T06:25:28Z 
+sender=5d5c1857-da58-46e0-be3d-96ce2c0221a0/task-26 priority=MESSAGE_PRIORITY_HIGH content=Task id 
+\"5d5c1857-da58-46e0-be3d-96ce2c0221a0/task-26\" finished with result:\n\n\t\t\t\tThe command completed 
+successfully.\n\t\t\t\tOutput:\n\t\t\t\t<truncated 60 lines>\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/src/services/api.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/AdminPanel.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/components/Header.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/components/Sidebar.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cerebro.jsx, C:/Users/Marihuana/Downloads/Cubic/src/pages/Login.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Register.jsx, dynamic import will not move module into another 
+chunk.\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/html2canvas/dist/html2canvas.esm.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cotizaciones.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n\ncomputing gzip size...\ndist/index.html                         4.46 kB │ gzip:   1.64 
+kB\ndist/assets/icono_login.png            69.63 kB\ndist/assets/fondo_login.png           123.39 
+kB\ndist/assets/nudo.png                  444.57 kB\ndist/assets/index.css                 145.26 kB │ gzip:  20.63 
+kB\ndist/assets/emailUtils-D1zW-HoF.js      5.48 kB │ gzip:   2.08 kB\ndist/assets/purify.es-B9ZVCkUG.js      22.64 kB 
+│ gzip:   8.75 kB\ndist/assets/index.es-Xd-MEWcS.js      150.01 kB │ gzip:  51.31 kB\ndist/assets/index-DJxGQbMn.js    
+   3,795.86 kB │ gzip: 868.84 kB\n\n(!) Some chunks are larger than 1000 kB after minification. Consider:\n- Using 
+dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: 
+https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via 
+build.chunkSizeWarningLimit.\n✓ built in 30.67s\n✅ 404.html creado exitosamente\n\r\n=== Deploying to 
+'cubic-9dfb1'...\r\n\r\ni  deploying storage, hosting\r\ni  storage: ensuring required API 
+firebasestorage.googleapis.com is enabled...\r\ni  firebase.storage: checking storage.rules for compilation 
+errors...\r\n+  firebase.storage: rules file storage.rules compiled successfully\r\ni  storage: latest version of 
+storage.rules already up to date, skipping upload...\r\ni  hosting[iconos-sistema-erp]: beginning deploy...\r\ni  
+hosting[iconos-sistema-erp]: found 16 files in dist\r\ni  hosting: uploading new files [0/4] (0%)\r\ni  hosting: 
+upload complete\r\n+  hosting[iconos-sistema-erp]: file upload complete\r\n+  storage: released rules storage.rules to 
+firebase.storage\r\ni  hosting[iconos-sistema-erp]: finalizing version...\r\n+  hosting[iconos-sistema-erp]: version 
+finalized\r\ni  hosting[iconos-sistema-erp]: releasing new version...\r\n+  hosting[iconos-sistema-erp]: release 
+complete\r\n\r\n+  Deploy complete!\r\n\r\nProject Console: 
+https://console.firebase.google.com/project/cubic-9dfb1/overview\r\nHosting URL: 
+https://iconos-sistema-erp.web.app\r\n\n\nLog: file:///C:/Users/Marihuana/.gemini/antigravity/brain/5d5c1857-da58-46e0-
+be3d-96ce2c0221a0/.system_generated/tasks/task-26.log\n</SYSTEM_MESSAGE>"}
+C:\Users\Marihuana\.gemini\antigravity\brain\5d5c1857-da58-46e0-be3d-96ce2c0221a0\.system_generated\logs\transcript.jso
+nl:96:{"step_index":97,"source":"SYSTEM","type":"SYSTEM_MESSAGE","status":"DONE","created_at":"2026-06-07T06:42:25Z","c
+ontent":"The following is a <SYSTEM_MESSAGE> not actually sent by the user. It is provided by the system as important 
+information to pay attention to.\n\n<SYSTEM_MESSAGE>\n[Message] timestamp=2026-06-07T06:42:24Z 
+sender=5d5c1857-da58-46e0-be3d-96ce2c0221a0/task-90 priority=MESSAGE_PRIORITY_HIGH content=Task id 
+\"5d5c1857-da58-46e0-be3d-96ce2c0221a0/task-90\" finished with result:\n\n\t\t\t\tThe command completed 
+successfully.\n\t\t\t\tOutput:\n\t\t\t\t<truncated 60 lines>\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/src/services/api.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/AdminPanel.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/components/Header.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/components/Sidebar.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cerebro.jsx, C:/Users/Marihuana/Downloads/Cubic/src/pages/Login.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Register.jsx, dynamic import will not move module into another 
+chunk.\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/html2canvas/dist/html2canvas.esm.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cotizaciones.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n\ncomputing gzip size...\ndist/index.html                         4.46 kB │ gzip:   1.64 
+kB\ndist/assets/icono_login.png            69.63 kB\ndist/assets/fondo_login.png           123.39 
+kB\ndist/assets/nudo.png                  444.57 kB\ndist/assets/index.css                 145.63 kB │ gzip:  20.67 
+kB\ndist/assets/emailUtils-D1zW-HoF.js      5.48 kB │ gzip:   2.08 kB\ndist/assets/purify.es-B9ZVCkUG.js      22.64 kB 
+│ gzip:   8.75 kB\ndist/assets/index.es-BLvh3jmG.js      150.01 kB │ gzip:  51.31 kB\ndist/assets/index-Bn07B_T5.js    
+   3,797.37 kB │ gzip: 869.28 kB\n\n(!) Some chunks are larger than 1000 kB after minification. Consider:\n- Using 
+dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: 
+https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via 
+build.chunkSizeWarningLimit.\n✓ built in 12.20s\n✅ 404.html creado exitosamente\n\r\n=== Deploying to 
+'cubic-9dfb1'...\r\n\r\ni  deploying storage, hosting\r\ni  storage: ensuring required API 
+firebasestorage.googleapis.com is enabled...\r\ni  firebase.storage: checking storage.rules for compilation 
+errors...\r\n+  firebase.storage: rules file storage.rules compiled successfully\r\ni  storage: latest version of 
+storage.rules already up to date, skipping upload...\r\ni  hosting[iconos-sistema-erp]: beginning deploy...\r\ni  
+hosting[iconos-sistema-erp]: found 16 files in dist\r\ni  hosting: uploading new files [0/5] (0%)\r\ni  hosting: 
+upload complete\r\n+  hosting[iconos-sistema-erp]: file upload complete\r\n+  storage: released rules storage.rules to 
+firebase.storage\r\ni  hosting[iconos-sistema-erp]: finalizing version...\r\n+  hosting[iconos-sistema-erp]: version 
+finalized\r\ni  hosting[iconos-sistema-erp]: releasing new version...\r\n+  hosting[iconos-sistema-erp]: release 
+complete\r\n\r\n+  Deploy complete!\r\n\r\nProject Console: 
+https://console.firebase.google.com/project/cubic-9dfb1/overview\r\nHosting URL: 
+https://iconos-sistema-erp.web.app\r\n\n\nLog: file:///C:/Users/Marihuana/.gemini/antigravity/brain/5d5c1857-da58-46e0-
+be3d-96ce2c0221a0/.system_generated/tasks/task-90.log\n</SYSTEM_MESSAGE>"}
+C:\Users\Marihuana\.gemini\antigravity\brain\5d5c1857-da58-46e0-be3d-96ce2c0221a0\.system_generated\logs\transcript.jso
+nl:128:{"step_index":129,"source":"SYSTEM","type":"SYSTEM_MESSAGE","status":"DONE","created_at":"2026-06-07T06:54:45Z",
+"content":"The following is a <SYSTEM_MESSAGE> not actually sent by the user. It is provided by the system as 
+important information to pay attention to.\n\n<SYSTEM_MESSAGE>\n[Message] timestamp=2026-06-07T06:54:35Z 
+sender=5d5c1857-da58-46e0-be3d-96ce2c0221a0/task-119 priority=MESSAGE_PRIORITY_HIGH content=Task id 
+\"5d5c1857-da58-46e0-be3d-96ce2c0221a0/task-119\" finished with result:\n\n\t\t\t\tThe command completed 
+successfully.\n\t\t\t\tOutput:\n\t\t\t\t<truncated 60 lines>\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/src/services/api.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/AdminPanel.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/components/Header.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/components/Sidebar.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cerebro.jsx, C:/Users/Marihuana/Downloads/Cubic/src/pages/Login.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Register.jsx, dynamic import will not move module into another 
+chunk.\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/html2canvas/dist/html2canvas.esm.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cotizaciones.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n\ncomputing gzip size...\ndist/index.html                         4.46 kB │ gzip:   1.64 
+kB\ndist/assets/icono_login.png    \n<truncated 30 bytes>\nondo_login.png           123.39 kB\ndist/assets/nudo.png    
+              444.57 kB\ndist/assets/index.css                 145.63 kB │ gzip:  20.67 
+kB\ndist/assets/emailUtils-D1zW-HoF.js      5.48 kB │ gzip:   2.08 kB\ndist/assets/purify.es-B9ZVCkUG.js      22.64 kB 
+│ gzip:   8.75 kB\ndist/assets/index.es-BhDIOHmM.js      150.01 kB │ gzip:  51.30 kB\ndist/assets/index-3ZczzHum.js    
+   3,797.78 kB │ gzip: 869.43 kB\n\n(!) Some chunks are larger than 1000 kB after minification. Consider:\n- Using 
+dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: 
+https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via 
+build.chunkSizeWarningLimit.\n✓ built in 13.64s\n✅ 404.html creado exitosamente\n\r\n=== Deploying to 
+'cubic-9dfb1'...\r\n\r\ni  deploying storage, hosting\r\ni  storage: ensuring required API 
+firebasestorage.googleapis.com is enabled...\r\ni  firebase.storage: checking storage.rules for compilation 
+errors...\r\n+  firebase.storage: rules file storage.rules compiled successfully\r\ni  storage: latest version of 
+storage.rules already up to date, skipping upload...\r\ni  hosting[iconos-sistema-erp]: beginning deploy...\r\ni  
+hosting[iconos-sistema-erp]: found 16 files in dist\r\ni  hosting: uploading new files [0/4] (0%)\r\ni  hosting: 
+uploading new files [3/4] (75%)\r\ni  hosting: upload complete\r\n+  hosting[iconos-sistema-erp]: file upload 
+complete\r\n+  storage: released rules storage.rules to firebase.storage\r\ni  hosting[iconos-sistema-erp]: finalizing 
+version...\r\n+  hosting[iconos-sistema-erp]: version finalized\r\ni  hosting[iconos-sistema-erp]: releasing new 
+version...\r\n+  hosting[iconos-sistema-erp]: release complete\r\n\r\n+  Deploy complete!\r\n\r\nProject Console: 
+https://console.firebase.google.com/project/cubic-9dfb1/overview\r\nHosting URL: 
+https://iconos-sistema-erp.web.app\r\n\n\nLog: file:///C:/Users/Marihuana/.gemini/antigravity/brain/5d5c1857-da58-46e0-
+be3d-96ce2c0221a0/.system_generated/tasks/task-119.log\n</SYSTEM_MESSAGE>"}
+C:\Users\Marihuana\.gemini\antigravity\brain\5d5c1857-da58-46e0-be3d-96ce2c0221a0\.system_generated\logs\transcript.jso
+nl:162:{"step_index":163,"source":"SYSTEM","type":"SYSTEM_MESSAGE","status":"DONE","created_at":"2026-06-07T07:04:16Z",
+"content":"The following is a <SYSTEM_MESSAGE> not actually sent by the user. It is provided by the system as 
+important information to pay attention to.\n\n<SYSTEM_MESSAGE>\n[Message] timestamp=2026-06-07T07:04:12Z 
+sender=5d5c1857-da58-46e0-be3d-96ce2c0221a0/task-156 priority=MESSAGE_PRIORITY_HIGH content=Task id 
+\"5d5c1857-da58-46e0-be3d-96ce2c0221a0/task-156\" finished with result:\n\n\t\t\t\tThe command completed 
+successfully.\n\t\t\t\tOutput:\n\t\t\t\t<truncated 60 lines>\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/src/services/api.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/AdminPanel.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/components/Header.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/components/Sidebar.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cerebro.jsx, C:/Users/Marihuana/Downloads/Cubic/src/pages/Login.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Register.jsx, dynamic import will not move module into another 
+chunk.\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/html2canvas/dist/html2canvas.esm.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cotizaciones.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n\ncomputing gzip size...\ndist/index.html                         4.46 kB │ gzip:   1.64 
+kB\ndist/assets/icono_login.png            69.63 kB\ndist/assets/fondo_login.png           123.39 
+kB\ndist/assets/nudo.png                  444.57 kB\ndist/assets/index.css                 145.63 kB │ gzip:  20.67 
+kB\ndist/assets/emailUtils-D1zW-HoF.js      5.48 kB │ gzip:   2.08 kB\ndist/assets/purify.es-B9ZVCkUG.js      22.64 kB 
+│ gzip:   8.75 kB\ndist/assets/index.es-CWm2PwAK.js      150.01 kB │ gzip:  51.31 kB\ndist/assets/index-BAycrhop.js    
+   3,797.94 kB │ gzip: 869.51 kB\n\n(!) Some chunks are larger than 1000 kB after minification. Consider:\n- Using 
+dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: 
+https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via 
+build.chunkSizeWarningLimit.\n✓ built in 12.23s\n✅ 404.html creado exitosamente\n\r\n=== Deploying to 
+'cubic-9dfb1'...\r\n\r\ni  deploying storage, hosting\r\ni  storage: ensuring required API 
+firebasestorage.googleapis.com is enabled...\r\ni  firebase.storage: checking storage.rules for compilation 
+errors...\r\n+  firebase.storage: rules file storage.rules compiled successfully\r\ni  storage: latest version of 
+storage.rules already up to date, skipping upload...\r\ni  hosting[iconos-sistema-erp]: beginning deploy...\r\ni  
+hosting[iconos-sistema-erp]: found 16 files in dist\r\ni  hosting: uploading new files [0/4] (0%)\r\ni  hosting: 
+upload complete\r\n+  hosting[iconos-sistema-erp]: file upload complete\r\n+  storage: released rules storage.rules to 
+firebase.storage\r\ni  hosting[iconos-sistema-erp]: finalizing version...\r\n+  hosting[iconos-sistema-erp]: version 
+finalized\r\ni  hosting[iconos-sistema-erp]: releasing new version...\r\n+  hosting[iconos-sistema-erp]: release 
+complete\r\n\r\n+  Deploy complete!\r\n\r\nProject Console: 
+https://console.firebase.google.com/project/cubic-9dfb1/overview\r\nHosting URL: 
+https://iconos-sistema-erp.web.app\r\n\n\nLog: file:///C:/Users/Marihuana/.gemini/antigravity/brain/5d5c1857-da58-46e0-
+be3d-96ce2c0221a0/.system_generated/tasks/task-156.log\n</SYSTEM_MESSAGE>"}
+C:\Users\Marihuana\.gemini\antigravity\brain\5d5c1857-da58-46e0-be3d-96ce2c0221a0\.system_generated\logs\transcript.jso
+nl:185:{"step_index":186,"source":"SYSTEM","type":"SYSTEM_MESSAGE","status":"DONE","created_at":"2026-06-07T07:10:54Z",
+"content":"The following is a <SYSTEM_MESSAGE> not actually sent by the user. It is provided by the system as 
+important information to pay attention to.\n\n<SYSTEM_MESSAGE>\n[Message] timestamp=2026-06-07T07:10:40Z 
+sender=5d5c1857-da58-46e0-be3d-96ce2c0221a0/task-179 priority=MESSAGE_PRIORITY_HIGH content=Task id 
+\"5d5c1857-da58-46e0-be3d-96ce2c0221a0/task-179\" finished with result:\n\n\t\t\t\tThe command completed 
+successfully.\n\t\t\t\tOutput:\n\t\t\t\t<truncated 60 lines>\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/src/services/api.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/AdminPanel.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/components/Header.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/components/Sidebar.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cerebro.jsx, C:/Users/Marihuana/Downloads/Cubic/src/pages/Login.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Register.jsx, dynamic import will not move module into another 
+chunk.\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/html2canvas/dist/html2canvas.esm.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cotizaciones.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n\ncomputing gzip size...\ndist/index.html                         4.46 kB │ gzip:   1.64 
+kB\ndist/assets/icono_login.png            69.63 kB\ndist/assets/fondo_login.png           123.39 
+kB\ndist/assets/nudo.png                  444.57 kB\ndist/assets/index.css                 145.63 kB │ gzip:  20.67 
+kB\ndist/assets/emailUtils-D1zW-HoF.js      5.48 kB │ gzip:   2.08 kB\ndist/assets/purify.es-B9ZVCkUG.js      22.64 kB 
+│ gzip:   8.75 kB\ndist/assets/index.es-BvDCiD7d.js      150.01 kB │ gzip:  51.31 kB\ndist/assets/index-C6A4I4si.js    
+   3,797.81 kB │ gzip: 869.48 kB\n\n(!) Some chunks are larger than 1000 kB after minification. Consider:\n- Using 
+dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: 
+https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via 
+build.chunkSizeWarningLimit.\n✓ built in 12.09s\n✅ 404.html creado exitosamente\n\r\n=== Deploying to 
+'cubic-9dfb1'...\r\n\r\ni  deploying storage, hosting\r\ni  storage: ensuring required API 
+firebasestorage.googleapis.com is enabled...\r\ni  firebase.storage: checking storage.rules for compilation 
+errors...\r\n+  firebase.storage: rules file storage.rules compiled successfully\r\ni  storage: latest version of 
+storage.rules already up to date, skipping upload...\r\ni  hosting[iconos-sistema-erp]: beginning deploy...\r\ni  
+hosting[iconos-sistema-erp]: found 16 files in dist\r\ni  hosting: uploading new files [0/4] (0%)\r\ni  hosting: 
+upload complete\r\n+  hosting[iconos-sistema-erp]: file upload complete\r\n+  storage: released rules storage.rules to 
+firebase.storage\r\ni  hosting[iconos-sistema-erp]: finalizing version...\r\n+  hosting[iconos-sistema-erp]: version 
+finalized\r\ni  hosting[iconos-sistema-erp]: releasing new version...\r\n+  hosting[iconos-sistema-erp]: release 
+complete\r\n\r\n+  Deploy complete!\r\n\r\nProject Console: 
+https://console.firebase.google.com/project/cubic-9dfb1/overview\r\nHosting URL: 
+https://iconos-sistema-erp.web.app\r\n\n\nLog: file:///C:/Users/Marihuana/.gemini/antigravity/brain/5d5c1857-da58-46e0-
+be3d-96ce2c0221a0/.system_generated/tasks/task-179.log\n</SYSTEM_MESSAGE>"}
+C:\Users\Marihuana\.gemini\antigravity\brain\5d5c1857-da58-46e0-be3d-96ce2c0221a0\.system_generated\logs\transcript.jso
+nl:230:{"step_index":232,"source":"SYSTEM","type":"SYSTEM_MESSAGE","status":"DONE","created_at":"2026-06-07T07:17:29Z",
+"content":"The following is a <SYSTEM_MESSAGE> not actually sent by the user. It is provided by the system as 
+important information to pay attention to.\n\n<SYSTEM_MESSAGE>\n[Message] timestamp=2026-06-07T07:17:26Z 
+sender=5d5c1857-da58-46e0-be3d-96ce2c0221a0/task-225 priority=MESSAGE_PRIORITY_HIGH content=Task id 
+\"5d5c1857-da58-46e0-be3d-96ce2c0221a0/task-225\" finished with result:\n\n\t\t\t\tThe command completed 
+successfully.\n\t\t\t\tOutput:\n\t\t\t\t<truncated 60 lines>\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/src/services/api.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/AdminPanel.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/components/Header.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/components/Sidebar.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cerebro.jsx, C:/Users/Marihuana/Downloads/Cubic/src/pages/Login.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Register.jsx, dynamic import will not move module into another 
+chunk.\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/html2canvas/dist/html2canvas.esm.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cotizaciones.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n\ncomputing gzip size...\ndist/index.html                         4.46 kB │ gzip:   1.64 
+kB\ndist/assets/icono_login.png    \n<truncated 30 bytes>\nondo_login.png           123.39 kB\ndist/assets/nudo.png    
+              444.57 kB\ndist/assets/index.css                 145.63 kB │ gzip:  20.67 
+kB\ndist/assets/emailUtils-D1zW-HoF.js      5.48 kB │ gzip:   2.08 kB\ndist/assets/purify.es-B9ZVCkUG.js      22.64 kB 
+│ gzip:   8.75 kB\ndist/assets/index.es-CJHhrZko.js      150.01 kB │ gzip:  51.31 kB\ndist/assets/index-BDawk9qD.js    
+   3,798.64 kB │ gzip: 869.62 kB\n\n(!) Some chunks are larger than 1000 kB after minification. Consider:\n- Using 
+dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: 
+https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via 
+build.chunkSizeWarningLimit.\n✓ built in 12.63s\n✅ 404.html creado exitosamente\n\r\n=== Deploying to 
+'cubic-9dfb1'...\r\n\r\ni  deploying storage, hosting\r\ni  storage: ensuring required API 
+firebasestorage.googleapis.com is enabled...\r\ni  firebase.storage: checking storage.rules for compilation 
+errors...\r\n+  firebase.storage: rules file storage.rules compiled successfully\r\ni  storage: latest version of 
+storage.rules already up to date, skipping upload...\r\ni  hosting[iconos-sistema-erp]: beginning deploy...\r\ni  
+hosting[iconos-sistema-erp]: found 16 files in dist\r\ni  hosting: uploading new files [0/4] (0%)\r\ni  hosting: 
+uploading new files [3/4] (75%)\r\ni  hosting: upload complete\r\n+  hosting[iconos-sistema-erp]: file upload 
+complete\r\n+  storage: released rules storage.rules to firebase.storage\r\ni  hosting[iconos-sistema-erp]: finalizing 
+version...\r\n+  hosting[iconos-sistema-erp]: version finalized\r\ni  hosting[iconos-sistema-erp]: releasing new 
+version...\r\n+  hosting[iconos-sistema-erp]: release complete\r\n\r\n+  Deploy complete!\r\n\r\nProject Console: 
+https://console.firebase.google.com/project/cubic-9dfb1/overview\r\nHosting URL: 
+https://iconos-sistema-erp.web.app\r\n\n\nLog: file:///C:/Users/Marihuana/.gemini/antigravity/brain/5d5c1857-da58-46e0-
+be3d-96ce2c0221a0/.system_generated/tasks/task-225.log\n</SYSTEM_MESSAGE>"}
+C:\Users\Marihuana\.gemini\antigravity\brain\5d5c1857-da58-46e0-be3d-96ce2c0221a0\.system_generated\logs\transcript.jso
+nl:259:{"step_index":261,"source":"SYSTEM","type":"SYSTEM_MESSAGE","status":"DONE","created_at":"2026-06-07T07:22:52Z",
+"content":"The following is a <SYSTEM_MESSAGE> not actually sent by the user. It is provided by the system as 
+important information to pay attention to.\n\n<SYSTEM_MESSAGE>\n[Message] timestamp=2026-06-07T07:22:44Z 
+sender=5d5c1857-da58-46e0-be3d-96ce2c0221a0/task-254 priority=MESSAGE_PRIORITY_HIGH content=Task id 
+\"5d5c1857-da58-46e0-be3d-96ce2c0221a0/task-254\" finished with result:\n\n\t\t\t\tThe command completed 
+successfully.\n\t\t\t\tOutput:\n\t\t\t\t<truncated 60 lines>\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/src/services/api.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/AdminPanel.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/components/Header.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/components/Sidebar.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cerebro.jsx, C:/Users/Marihuana/Downloads/Cubic/src/pages/Login.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Register.jsx, dynamic import will not move module into another 
+chunk.\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/html2canvas/dist/html2canvas.esm.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cotizaciones.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n\ncomputing gzip size...\ndist/index.html                         4.46 kB │ gzip:   1.64 
+kB\ndist/assets/icono_login.png            69.63 kB\ndist/assets/fondo_login.png           123.39 
+kB\ndist/assets/nudo.png                  444.57 kB\ndist/assets/index.css                 145.63 kB │ gzip:  20.67 
+kB\ndist/assets/emailUtils-D1zW-HoF.js      5.48 kB │ gzip:   2.08 kB\ndist/assets/purify.es-B9ZVCkUG.js      22.64 kB 
+│ gzip:   8.75 kB\ndist/assets/index.es-CdPyiN0P.js      150.01 kB │ gzip:  51.31 kB\ndist/assets/index-CHwNux8o.js    
+   3,798.73 kB │ gzip: 869.64 kB\n\n(!) Some chunks are larger than 1000 kB after minification. Consider:\n- Using 
+dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: 
+https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via 
+build.chunkSizeWarningLimit.\n✓ built in 12.19s\n✅ 404.html creado exitosamente\n\r\n=== Deploying to 
+'cubic-9dfb1'...\r\n\r\ni  deploying storage, hosting\r\ni  storage: ensuring required API 
+firebasestorage.googleapis.com is enabled...\r\ni  firebase.storage: checking storage.rules for compilation 
+errors...\r\n+  firebase.storage: rules file storage.rules compiled successfully\r\ni  storage: latest version of 
+storage.rules already up to date, skipping upload...\r\ni  hosting[iconos-sistema-erp]: beginning deploy...\r\ni  
+hosting[iconos-sistema-erp]: found 16 files in dist\r\ni  hosting: uploading new files [0/4] (0%)\r\ni  hosting: 
+upload complete\r\n+  hosting[iconos-sistema-erp]: file upload complete\r\n+  storage: released rules storage.rules to 
+firebase.storage\r\ni  hosting[iconos-sistema-erp]: finalizing version...\r\n+  hosting[iconos-sistema-erp]: version 
+finalized\r\ni  hosting[iconos-sistema-erp]: releasing new version...\r\n+  hosting[iconos-sistema-erp]: release 
+complete\r\n\r\n+  Deploy complete!\r\n\r\nProject Console: 
+https://console.firebase.google.com/project/cubic-9dfb1/overview\r\nHosting URL: 
+https://iconos-sistema-erp.web.app\r\n\n\nLog: file:///C:/Users/Marihuana/.gemini/antigravity/brain/5d5c1857-da58-46e0-
+be3d-96ce2c0221a0/.system_generated/tasks/task-254.log\n</SYSTEM_MESSAGE>"}
+C:\Users\Marihuana\.gemini\antigravity\brain\5d5c1857-da58-46e0-be3d-96ce2c0221a0\.system_generated\logs\transcript.jso
+nl:279:{"step_index":281,"source":"SYSTEM","type":"SYSTEM_MESSAGE","status":"DONE","created_at":"2026-06-07T07:41:57Z",
+"content":"The following is a <SYSTEM_MESSAGE> not actually sent by the user. It is provided by the system as 
+important information to pay attention to.\n\n<SYSTEM_MESSAGE>\n[Message] timestamp=2026-06-07T07:41:43Z 
+sender=5d5c1857-da58-46e0-be3d-96ce2c0221a0/task-274 priority=MESSAGE_PRIORITY_HIGH content=Task id 
+\"5d5c1857-da58-46e0-be3d-96ce2c0221a0/task-274\" finished with result:\n\n\t\t\t\tThe command completed 
+successfully.\n\t\t\t\tOutput:\n\t\t\t\t<truncated 60 lines>\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/src/services/api.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/AdminPanel.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/components/Header.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/components/Sidebar.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cerebro.jsx, C:/Users/Marihuana/Downloads/Cubic/src/pages/Login.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Register.jsx, dynamic import will not move module into another 
+chunk.\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/html2canvas/dist/html2canvas.esm.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cotizaciones.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n\ncomputing gzip size...\ndist/index.html                         4.46 kB │ gzip:   1.64 
+kB\ndist/assets/icono_login.png            69.63 kB\ndist/assets/fondo_login.png           123.39 
+kB\ndist/assets/nudo.png                  444.57 kB\ndist/assets/index.css                 145.81 kB │ gzip:  20.70 
+kB\ndist/assets/emailUtils-D1zW-HoF.js      5.48 kB │ gzip:   2.08 kB\ndist/assets/purify.es-B9ZVCkUG.js      22.64 kB 
+│ gzip:   8.75 kB\ndist/assets/index.es-DM0h_v0M.js      150.01 kB │ gzip:  51.31 kB\ndist/assets/index-Cttpl3H0.js    
+   3,798.93 kB │ gzip: 869.71 kB\n\n(!) Some chunks are larger than 1000 kB after minification. Consider:\n- Using 
+dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: 
+https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via 
+build.chunkSizeWarningLimit.\n✓ built in 12.29s\n✅ 404.html creado exitosamente\n\r\n=== Deploying to 
+'cubic-9dfb1'...\r\n\r\ni  deploying storage, hosting\r\ni  storage: ensuring required API 
+firebasestorage.googleapis.com is enabled...\r\ni  firebase.storage: checking storage.rules for compilation 
+errors...\r\n+  firebase.storage: rules file storage.rules compiled successfully\r\ni  storage: latest version of 
+storage.rules already up to date, skipping upload...\r\ni  hosting[iconos-sistema-erp]: beginning deploy...\r\ni  
+hosting[iconos-sistema-erp]: found 16 files in dist\r\ni  hosting: uploading new files [0/5] (0%)\r\ni  hosting: 
+upload complete\r\n+  hosting[iconos-sistema-erp]: file upload complete\r\n+  storage: released rules storage.rules to 
+firebase.storage\r\ni  hosting[iconos-sistema-erp]: finalizing version...\r\n+  hosting[iconos-sistema-erp]: version 
+finalized\r\ni  hosting[iconos-sistema-erp]: releasing new version...\r\n+  hosting[iconos-sistema-erp]: release 
+complete\r\n\r\n+  Deploy complete!\r\n\r\nProject Console: 
+https://console.firebase.google.com/project/cubic-9dfb1/overview\r\nHosting URL: 
+https://iconos-sistema-erp.web.app\r\n\n\nLog: file:///C:/Users/Marihuana/.gemini/antigravity/brain/5d5c1857-da58-46e0-
+be3d-96ce2c0221a0/.system_generated/tasks/task-274.log\n</SYSTEM_MESSAGE>"}
+C:\Users\Marihuana\.gemini\antigravity\brain\5d5c1857-da58-46e0-be3d-96ce2c0221a0\.system_generated\logs\transcript.jso
+nl:293:{"step_index":295,"source":"SYSTEM","type":"SYSTEM_MESSAGE","status":"DONE","created_at":"2026-06-07T07:52:14Z",
+"content":"The following is a <SYSTEM_MESSAGE> not actually sent by the user. It is provided by the system as 
+important information to pay attention to.\n\n<SYSTEM_MESSAGE>\n[Message] timestamp=2026-06-07T07:52:12Z 
+sender=5d5c1857-da58-46e0-be3d-96ce2c0221a0/task-291 priority=MESSAGE_PRIORITY_HIGH content=Task id 
+\"5d5c1857-da58-46e0-be3d-96ce2c0221a0/task-291\" finished with result:\n\n\t\t\t\tThe command completed 
+successfully.\n\t\t\t\tOutput:\n\t\t\t\t<truncated 60 lines>\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/src/services/api.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/AdminPanel.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/components/Header.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/components/Sidebar.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cerebro.jsx, C:/Users/Marihuana/Downloads/Cubic/src/pages/Login.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Register.jsx, dynamic import will not move module into another 
+chunk.\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/html2canvas/dist/html2canvas.esm.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n\n[plugin:vite:reporter] [plugin vite:reporter] \n(!) 
+C:/Users/Marihuana/Downloads/Cubic/node_modules/jspdf/dist/jspdf.es.min.js is dynamically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Dashboard.jsx but also statically imported by 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/Cotizaciones.jsx, 
+C:/Users/Marihuana/Downloads/Cubic/src/pages/FacturacionElectronica.jsx, dynamic import will not move module into 
+another chunk.\n\ncomputing gzip size...\ndist/index.html                         4.46 kB │ gzip:   1.64 
+kB\ndist/assets/icono_login.png            69.63 kB\ndist/assets/fondo_login.png           123.39 
+kB\ndist/assets/nudo.png                  444.57 kB\ndist/assets/index.css                 145.63 kB │ gzip:  20.67 
+kB\ndist/assets/emailUtils-D1zW-HoF.js      5.48 kB │ gzip:   2.08 kB\ndist/assets/purify.es-B9ZVCkUG.js      22.64 kB 
+│ gzip:   8.75 kB\ndist/assets/index.es-CdPyiN0P.js      150.01 kB │ gzip:  51.31 kB\ndist/assets/index-CHwNux8o.js    
+   3,798.73 kB │ gzip: 869.64 kB\n\n(!) Some chunks are larger than 1000 kB after minification. Consider:\n- Using 
+dynamic import() to code-split the application\n- Use build.rollupOptions.output.manualChunks to improve chunking: 
+https://rollupjs.org/configuration-options/#output-manualchunks\n- Adjust chunk size limit for this warning via 
+build.chunkSizeWarningLimit.\n✓ built in 11.76s\n✅ 404.html creado exitosamente\n\r\n=== Deploying to 
+'cubic-9dfb1'...\r\n\r\ni  deploying storage, hosting\r\ni  storage: ensuring required API 
+firebasestorage.googleapis.com is enabled...\r\ni  firebase.storage: checking storage.rules for compilation 
+errors...\r\n+  firebase.storage: rules file storage.rules compiled successfully\r\ni  storage: latest version of 
+storage.rules already up to date, skipping upload...\r\ni  hosting[iconos-sistema-erp]: beginning deploy...\r\ni  
+hosting[iconos-sistema-erp]: found 16 files in dist\r\ni  hosting: upload complete\r\n+  hosting[iconos-sistema-erp]: 
+file upload complete\r\n+  storage: released rules storage.rules to firebase.storage\r\ni  
+hosting[iconos-sistema-erp]: finalizing version...\r\n+  hosting[iconos-sistema-erp]: version finalized\r\ni  
+hosting[iconos-sistema-erp]: releasing new version...\r\n+  hosting[iconos-sistema-erp]: release complete\r\n\r\n+  
+Deploy complete!\r\n\r\nProject Console: https://console.firebase.google.com/project/cubic-9dfb1/overview\r\nHosting 
+URL: https://iconos-sistema-erp.web.app\r\n\n\nLog: file:///C:/Users/Marihuana/.gemini/antigravity/brain/5d5c1857-da58-
+46e0-be3d-96ce2c0221a0/.system_generated/tasks/task-291.log\n</SYSTEM_MESSAGE>"}
+
+

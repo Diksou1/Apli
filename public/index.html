@@ -1,0 +1,863 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/apli_logo.png" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover, shrink-to-fit=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style>
+    /* Forzar viewport inmediatamente antes de que cargue React */
+    html,
+    body {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-height: 100vh !important;
+      height: auto !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
+      box-sizing: border-box !important;
+    }
+
+    * {
+      box-sizing: border-box !important;
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none !important;
+      appearance: none !important;
+      margin: 0 !important;
+      display: none !important;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield !important;
+      appearance: textfield !important;
+    }
+
+    @keyframes apli-welcome-pop {
+      0% { opacity: 0; transform: scale(2.35) rotate(-10deg) translateY(-10px); filter: blur(8px); }
+      58% { opacity: 1; transform: scale(0.86) rotate(3deg) translateY(0); filter: blur(0); }
+      100% { opacity: 1; transform: scale(1) rotate(0) translateY(0); }
+    }
+    @keyframes apli-welcome-blink {
+      50% { opacity: 0; }
+    }
+    .apli-welcome-line {
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+      color: var(--color-text-secondary);
+    }
+    @media (min-width: 768px) {
+      .apli-welcome-line { font-size: 1.6rem; }
+    }
+    .apli-welcome-letter {
+      display: inline-block;
+      animation: apli-welcome-pop 0.34s cubic-bezier(0.16, 1.45, 0.32, 1) both;
+    }
+    .apli-welcome-name {
+      font-weight: 800;
+      color: var(--color-text);
+    }
+    .apli-welcome-caret {
+      display: none !important;
+    }
+
+    @media (max-width: 639px) {
+      .apli-cotiz-overlay {
+        align-items: flex-end !important;
+        padding: 0 !important;
+      }
+      .apli-cotiz-sheet {
+        max-width: 100% !important;
+        width: 100% !important;
+        max-height: 100dvh !important;
+        border-radius: 16px 16px 0 0 !important;
+        margin: 0 !important;
+      }
+      .apli-cotiz-sheet > div:first-child {
+        padding: 12px 14px !important;
+        border-radius: 16px 16px 0 0 !important;
+      }
+      .apli-cotiz-sheet h2 {
+        font-size: 1rem !important;
+        line-height: 1.25 !important;
+      }
+      .apli-cotiz-sheet > div:nth-child(2) {
+        padding: 14px !important;
+      }
+      .apli-cotiz-sheet table {
+        min-width: 520px;
+      }
+      .apli-cotiz-sheet .overflow-hidden {
+        overflow-x: auto !important;
+      }
+      .apli-cotiz-sheet > div:last-child {
+        display: flex !important;
+        flex-direction: column-reverse !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+        padding: 12px 14px !important;
+      }
+      .apli-cotiz-sheet > div:last-child > div {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 8px !important;
+      }
+      .apli-cotiz-sheet > div:last-child button {
+        width: 100% !important;
+        justify-content: center !important;
+        min-height: 44px !important;
+      }
+      body.apli-xfer-page {
+        overflow-x: hidden;
+      }
+      .apli-xfer-page,
+      .apli-xfer-root {
+        overflow-x: hidden !important;
+        max-width: 100% !important;
+      }
+      .apli-xfer-results-head {
+        display: none !important;
+      }
+      .apli-xfer-row {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 6px !important;
+        padding: 12px 14px !important;
+        grid-template-columns: none !important;
+      }
+      .apli-xfer-row > div {
+        border-left: none !important;
+        padding: 0 !important;
+        min-width: 0 !important;
+      }
+      .apli-xfer-row > div:nth-child(2),
+      .apli-xfer-row > div:nth-child(3),
+      .apli-xfer-row > div:nth-child(4) {
+        padding-left: 22px !important;
+      }
+      .apli-xfer-row > div[data-label]::before {
+        content: attr(data-label) " � ";
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        opacity: .5;
+      }
+      .apli-xfer-row button {
+        min-height: 36px !important;
+        padding: 6px 12px !important;
+      }
+      .apli-xfer-avail-head {
+        flex-wrap: wrap !important;
+        align-items: flex-start !important;
+        gap: 4px !important;
+      }
+      .apli-xfer-avail {
+        overflow-x: auto !important;
+        max-width: 100% !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      .apli-xfer-avail table {
+        min-width: 480px;
+      }
+      .apli-xfer-tabs {
+        overflow-x: auto !important;
+      }
+      .apli-xfer-tabs button {
+        flex: 1 1 0 !important;
+        justify-content: center !important;
+        padding: 10px 6px !important;
+        font-size: 10px !important;
+        white-space: nowrap !important;
+        gap: 4px !important;
+      }
+      .apli-xfer-new-btn {
+        width: 100% !important;
+        justify-content: center !important;
+        min-height: 42px !important;
+      }
+      body.apli-xfer-page .grid.grid-cols-4 {
+        grid-template-columns: 1fr 1fr !important;
+      }
+      body.apli-xfer-page h1 + p,
+      body.apli-xfer-page button {
+        max-width: 100%;
+      }
+      .apli-xfer-modal-overlay {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        align-items: stretch !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: calc(4.85rem + env(safe-area-inset-bottom, 0px)) !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 80 !important;
+      }
+      .apli-xfer-modal {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        max-height: calc(100dvh - 4.85rem - env(safe-area-inset-bottom, 0px)) !important;
+        border-radius: 16px 16px 0 0 !important;
+        align-self: stretch !important;
+      }
+      .apli-xfer-modal-footer {
+        position: sticky !important;
+        bottom: 0 !important;
+        z-index: 6 !important;
+        padding-bottom: 12px !important;
+      }
+      .apli-xfer-modal .grid.grid-cols-2,
+      .apli-xfer-modal .grid.grid-cols-1 {
+        grid-template-columns: 1fr !important;
+      }
+      .apli-xfer-modal .p-4,
+      .apli-xfer-modal .p-6,
+      .apli-xfer-modal .px-5 {
+        padding: 12px 14px !important;
+      }
+      .apli-xfer-modal h2 {
+        font-size: 1.15rem !important;
+        line-height: 1.25 !important;
+      }
+      .apli-xfer-modal input,
+      .apli-xfer-modal select {
+        min-height: 42px !important;
+      }
+      .apli-xfer-modal > div:last-child {
+        display: flex !important;
+        flex-direction: column-reverse !important;
+        gap: 8px !important;
+      }
+      .apli-xfer-modal > div:last-child button,
+      .apli-xfer-modal button {
+        min-height: 44px !important;
+      }
+      .apli-xfer-modal > div:last-child button {
+        width: 100% !important;
+        justify-content: center !important;
+      }
+      .apli-notif-mobile {
+        position: fixed !important;
+        left: 12px !important;
+        right: 12px !important;
+        top: 4.35rem !important;
+        width: auto !important;
+        max-width: none !important;
+        max-height: min(72vh, 28rem) !important;
+        z-index: 70 !important;
+        border-radius: 1rem !important;
+        box-shadow: 0 18px 40px rgba(0,0,0,.22) !important;
+      }
+      .apli-notif-empty { padding: 1.4rem 1.1rem !important; }
+      .apli-notif-empty svg {
+        width: 28px !important;
+        height: 28px !important;
+        margin-bottom: 0.4rem !important;
+      }
+      .apli-notif-empty-title {
+        font-weight: 600 !important;
+        font-size: 0.9rem !important;
+        color: var(--color-text, #111827) !important;
+      }
+      .apli-notif-empty-sub {
+        margin-top: 0.25rem !important;
+        font-size: 0.75rem !important;
+        color: var(--color-text-secondary, #6b7280) !important;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .apli-xfer-modal-footer {
+        position: static !important;
+        bottom: auto !important;
+      }
+      body.apli-xfer-page .grid.grid-cols-4 {
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      }
+    }
+
+    body.apli-xfer-page .apli-xfer-head .bg-indigo-600 {
+      border-radius: 10px;
+    }
+    body.apli-xfer-page .apli-xfer-stats {
+      gap: 12px !important;
+      border: 0 !important;
+      margin: 16px 0 14px !important;
+      background: transparent !important;
+    }
+    body.apli-xfer-page .apli-xfer-stats > div {
+      border: 1px solid var(--color-border, #e7e9ef) !important;
+      border-radius: 16px !important;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+    }
+    body.apli-xfer-page .apli-xfer-stats span {
+      letter-spacing: .06em !important;
+      opacity: .72 !important;
+    }
+    body.apli-xfer-page .apli-xfer-finder {
+      border: 1px solid var(--color-border, #e7e9ef) !important;
+      border-radius: 16px !important;
+      overflow: hidden;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, .04);
+    }
+    body.apli-xfer-page .apli-xfer-tabs {
+      background: color-mix(in srgb, var(--color-text, #0f172a) 4%, transparent);
+      padding: 8px;
+      gap: 6px;
+      border-bottom: 0 !important;
+    }
+    body.apli-xfer-page .apli-xfer-tabs button {
+      border-radius: 10px !important;
+      border-bottom-width: 0 !important;
+      letter-spacing: .03em !important;
+    }
+    body.apli-xfer-page .apli-xfer-finder input:not([type="checkbox"]):not([type="radio"]),
+    body.apli-xfer-page .apli-xfer-finder select {
+      border-radius: 12px !important;
+      min-height: 42px;
+    }
+    body.apli-xfer-page .apli-xfer-finder .p-4.border-b {
+      padding: 14px 16px !important;
+    }
+
+    /* Editor visual: recorrer toda la hoja A4 */
+    .editor-pdf-modal > .flex-1 { min-height: 0 !important; }
+    .editor-pdf-modal .editor-canvas-scroll,
+    .editor-pdf-modal .flex-1.flex.justify-center.overflow-auto {
+      min-height: 0 !important;
+      min-width: 0 !important;
+      align-items: flex-start !important;
+      overflow: auto !important;
+      overflow-y: scroll !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    .editor-pdf-modal .canvas-documento { overflow: visible !important; }
+    .editor-pdf-modal .flex-1.flex.justify-center.overflow-auto > .relative {
+      overflow: visible !important;
+      padding-bottom: 80px !important;
+    }
+    button[title="Configurar dise?o del PDF"] {
+      display: none !important;
+    }
+
+    /* Men?: texto visible (el sidebar tiene class text-white sobre fondo claro) */
+    .sidebar-gradient a,
+    .sidebar-gradient button,
+    .sidebar-gradient p,
+    .sidebar-gradient span,
+    #apli-nav-presentacion,
+    [data-apli-boleta-nav] {
+      color: #0f172a !important;
+      -webkit-text-fill-color: #0f172a !important;
+      opacity: 1 !important;
+    }
+    .sidebar-gradient a svg,
+    .sidebar-gradient button svg,
+    #apli-nav-presentacion svg,
+    [data-apli-boleta-nav] svg {
+      color: #0f172a !important;
+      stroke: #0f172a !important;
+    }
+    a[data-apli-one="1"],
+    a[data-apli-one="1"] span {
+      color: #0369a1 !important;
+      -webkit-text-fill-color: #0369a1 !important;
+      background-color: #e0f2fe !important;
+    }
+    /* Solo una opci?n: React no ve /ventas/boleta ni /presentacion */
+    body.apli-sb-lock .sidebar-gradient a,
+    body.apli-sb-lock .sidebar-gradient button {
+      background-color: transparent !important;
+      background-image: none !important;
+      box-shadow: none !important;
+    }
+    body.apli-sb-lock a[data-apli-one="1"] {
+      background-color: #e0f2fe !important;
+    }
+    /* El quest blanco cubre con z-index; NO ocultar #root (dejaba pantalla blanca al salir). */
+
+    /* Evitar html/body colapsados a 0px */
+    html, body, #root {
+      min-height: 100%;
+      min-height: 100dvh;
+    }
+
+    /* NO usar display:none !important sobre main>* (dejaba el ERP en blanco si la clase overlay se pegaba).
+       Boleta/Factura/Presentaci?n ocultan hermanos con JS (style.display). */
+
+    #root {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    @media screen and (max-width: 768px) {
+      html {
+        font-size: 16px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        -webkit-text-size-adjust: 100% !important;
+        -ms-text-size-adjust: 100% !important;
+      }
+
+      body {
+        font-size: 16px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      #root {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      #root>div {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="/assets/index.css?v=erp3">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <title>Apli</title>
+  <script>
+    /* Muro multiempresa: las llamadas REST a Firestore viajan con el token de Firebase de la sesión. */
+    (function () {
+      if (window.__apliFsFetchWrapped) return;
+      window.__apliFsFetchWrapped = true;
+      var nativeFetch = window.fetch.bind(window);
+      function waitIdTokenFn(ms) {
+        return new Promise(function (resolve) {
+          var t0 = Date.now();
+          (function poll() {
+            if (typeof window.__apliFbIdToken === 'function') return resolve(window.__apliFbIdToken);
+            if (Date.now() - t0 > ms) return resolve(null);
+            setTimeout(poll, 100);
+          })();
+        });
+      }
+      window.fetch = function (input, init) {
+        var url = typeof input === 'string' ? input : (input && input.url) || '';
+        if (url.indexOf('firestore.googleapis.com/') === -1) return nativeFetch(input, init);
+        var headers = new Headers((init && init.headers) || (input && input.headers) || {});
+        if (headers.has('Authorization')) return nativeFetch(input, init);
+        return waitIdTokenFn(8000)
+          .then(function (fn) { return fn ? fn() : null; })
+          .then(function (idToken) {
+            if (!idToken) return nativeFetch(input, init);
+            headers.set('Authorization', 'Bearer ' + idToken);
+            return nativeFetch(input, Object.assign({}, init || {}, { headers: headers }));
+          });
+      };
+    })();
+  </script>
+  <script>
+    /* Entrada limpia: sin ?v=boot-N. Solo reglas reales de sesi?n. */
+    (function () {
+      try {
+        try { localStorage.setItem('cubic-theme', 'dark') } catch (eTheme) {}
+        // Quitar basura ?v=boot-* de la barra de direcciones
+        try {
+          var qs0 = new URLSearchParams(location.search)
+          if (/^boot-/i.test(String(qs0.get('v') || ''))) {
+            qs0.delete('v')
+            var clean = location.pathname + (qs0.toString() ? '?' + qs0.toString() : '') + (location.hash || '')
+            history.replaceState(history.state, '', clean || '/')
+          }
+        } catch (eClean) {}
+
+        try {
+          document.documentElement.classList.remove('apli-quest-active')
+          document.body.classList.remove('apli-quest-active')
+          var stuck = document.getElementById('apli-quest-overlay')
+          if (stuck && stuck.parentNode) stuck.parentNode.removeChild(stuck)
+        } catch (e0) {}
+
+        function hasToken() {
+          try {
+            var t = localStorage.getItem('token')
+            return !!(t && t !== 'undefined' && t !== 'null')
+          } catch (e) {
+            return false
+          }
+        }
+
+        function leaveSetupIfLoggedIn() {
+          if (!hasToken()) return
+          try {
+            var extraRaw = sessionStorage.getItem('apli_quest_extra')
+            if (extraRaw) {
+              localStorage.setItem('apli_negocio_ficha', extraRaw)
+              var extra = JSON.parse(extraRaw)
+              var company = JSON.parse(localStorage.getItem('company') || 'null')
+              if (company && extra && typeof extra === 'object') {
+                company.ai_business_context = Object.assign({}, company.ai_business_context || {}, {
+                  salesChannel: extra.canal || null,
+                  salesChannelLabel: extra.canalLabel || null,
+                  businessHours: extra.hours || extra.hoursLabel || null,
+                  summary: extra.summary || null,
+                })
+                if (extra.hoursLabel) company.horario_atencion = extra.hoursLabel
+                localStorage.setItem('company', JSON.stringify(company))
+              }
+            }
+            sessionStorage.removeItem('apli_pending_onboarding')
+            sessionStorage.removeItem('apli_quest_extra')
+          } catch (e1) {}
+          if (/\/setup-business/i.test(location.pathname || '')) {
+            history.replaceState(history.state, '', '/')
+            try { window.dispatchEvent(new PopStateEvent('popstate')) } catch (e2) {}
+          }
+        }
+
+        leaveSetupIfLoggedIn()
+
+        var _push = history.pushState.bind(history)
+        var _replace = history.replaceState.bind(history)
+        function blockSetup(url) {
+          if (!hasToken() || url == null || url === '') return url
+          try {
+            var u = new URL(String(url), location.origin)
+            if (u.origin === location.origin && /\/setup-business/i.test(u.pathname)) return '/'
+          } catch (e) {}
+          return url
+        }
+        history.pushState = function (state, title, url) {
+          return _push(state, title, blockSetup(url))
+        }
+        history.replaceState = function (state, title, url) {
+          return _replace(state, title, blockSetup(url))
+        }
+
+        setInterval(function () {
+          try {
+            leaveSetupIfLoggedIn()
+            if (!hasToken()) return
+            var root = document.getElementById('root')
+            if (root && /Entrenando a tu asistente|se dedica tu empresa/i.test(root.textContent || '')) {
+              history.replaceState(history.state, '', '/')
+              try { window.dispatchEvent(new PopStateEvent('popstate')) } catch (e3) {}
+            }
+          } catch (e) {}
+        }, 250)
+
+        try {
+          document.documentElement.classList.remove('apli-overlay-pres', 'apli-overlay-boleta', 'apli-overlay-factura')
+          document.body.classList.remove('apli-overlay-pres', 'apli-overlay-boleta', 'apli-overlay-factura')
+        } catch (e) {}
+
+        if ('serviceWorker' in navigator) {
+          navigator.serviceWorker.register('/sw.js?v=erp2').catch(function () {})
+        }
+      } catch (e) {}
+    })()
+  </script>
+  <script src="https://apis.google.com/js/api.js" async defer></script>
+  <script>
+    // Guardar la ruta actual en sessionStorage ANTES de que React se cargue
+    (function () {
+      if (window.location.hostname.includes('github.io')) {
+        var currentPath = window.location.pathname;
+        if (currentPath && !currentPath.includes('index.html') && !currentPath.includes('404.html')) {
+          try { sessionStorage.setItem('ghp_404_redirect', currentPath); } catch (e) {}
+        }
+      }
+    })();
+    window.addEventListener('load', function () {
+      if (!window.location.hash) return
+      var hash = window.location.hash.substring(1)
+      var params = new URLSearchParams(hash)
+      var accessToken = params.get('access_token')
+      var error = params.get('error')
+      if (accessToken && window.opener) {
+        window.opener.postMessage({ type: 'OUTLOOK_OAUTH_SUCCESS', accessToken: accessToken }, window.location.origin)
+        window.close()
+      } else if (error && window.opener) {
+        window.opener.postMessage({ type: 'OUTLOOK_OAUTH_ERROR', error: error }, window.location.origin)
+        window.close()
+      }
+    })
+    function apliShowErr(msg) {
+      try {
+        var box = document.getElementById('apli-fatal-error')
+        if (!box) {
+          box = document.createElement('div')
+          box.id = 'apli-fatal-error'
+          box.setAttribute('style', 'position:fixed;left:8px;right:8px;bottom:8px;z-index:2147483647;max-height:40vh;overflow:auto;padding:10px 12px;background:#7f1d1d;color:#fff;border-radius:8px;font:12px/1.4 system-ui,sans-serif;white-space:pre-wrap')
+          document.body.appendChild(box)
+        }
+        box.style.display = 'block'
+        box.textContent = String(msg || 'error').slice(0, 2000)
+        var boot = document.getElementById('apli-boot-error')
+        if (boot) { boot.style.display = 'block'; boot.textContent = String(msg || '').slice(0, 500) }
+      } catch (err) {}
+    }
+    window.addEventListener('error', function (e) {
+      apliShowErr('Error JS: ' + (e && e.message ? e.message : 'desconocido'))
+    })
+    window.addEventListener('unhandledrejection', function (e) {
+      var r = e && e.reason
+      apliShowErr('Promise: ' + (r && r.message ? r.message : String(r || '')))
+    })
+    ;(function () {
+      var orig = console.error
+      console.error = function () {
+        try { orig.apply(console, arguments) } catch (e) {}
+        try {
+          var parts = []
+          for (var i = 0; i < arguments.length; i++) {
+            var a = arguments[i]
+            parts.push(a && a.stack ? a.stack : (a && a.message ? a.message : String(a)))
+          }
+          var t = parts.join(' ')
+          if (/Minified React error|Error:|TypeError|ReferenceError|Cannot read/i.test(t)) apliShowErr(t)
+        } catch (e2) {}
+      }
+    })()
+  </script>
+</head>
+
+<body>
+  <div id="fb-root"></div>
+  <div id="apli-fatal-error" style="display:none"></div>
+  <script>
+    window.fbAsyncInit = function () {
+      console.log('Facebook SDK cargado y listo para inicializar');
+    };
+    (function (d, s, id) {
+      var js, fjs = d.getElementsByTagName(s)[0];
+      if (d.getElementById(id)) return;
+      js = d.createElement(s); js.id = id;
+      js.src = "https://connect.facebook.net/es_ES/sdk.js";
+      js.async = true;
+      js.defer = true;
+      js.crossOrigin = "anonymous";
+      fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'facebook-jssdk'));
+  </script>
+
+  <div id="root">
+    <div id="apli-boot" style="min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;font-family:system-ui,sans-serif;color:#111827;background:#f9fafb">
+      <div style="width:40px;height:40px;border:4px solid #6366f1;border-top-color:transparent;border-radius:50%;animation:apli-spin .8s linear infinite"></div>
+      <div style="font-size:15px;font-weight:600">Cargando Apli...</div>
+      <div id="apli-boot-error" style="display:none;max-width:420px;padding:10px 12px;background:#fef2f2;color:#991b1b;border-radius:8px;font-size:13px"></div>
+    </div>
+    <style>@keyframes apli-spin{to{transform:rotate(360deg)}}</style>
+  </div>
+
+  <!-- App classic (sin export) -->
+  <script>
+    (function () {
+      var ROOT_JS = '/assets/index-apli-main-classic.js?v=erp63-xfer-text'
+      var OVERLAYS = [
+        '/assets/apli-watch.js?v=erp2',
+        '/assets/apli-orders.js?v=erp2',
+        '/assets/pix-actions.js?v=2',
+        '/assets/apli-ai.js?pool-ia-pix-34',
+        '/assets/pix-welcome.js?v=3',
+        '/assets/pix-voice.js?v=10',
+        '/assets/pix-live-call.js?v=50',
+        '/assets/pix-composer-fix.js?v=23',
+        '/assets/pix-audio-msg.js?v=57',
+        '/assets/plantillas-factura-visual.js?v=27',
+        '/assets/presentacion-ventas.js?v=erp2',
+        '/assets/ocr-pdf.js?v=2',
+        '/assets/ocr-usar-venta.js?v=5',
+        '/assets/notif-mobile.js?v=4',
+        '/assets/dashboard-export.js?v=2',
+        '/assets/cotiz-mobile.js?v=3',
+        '/assets/xfer-mobile.js?v=7',
+        '/assets/boleta-nav.js?v=14',
+        '/assets/boleta-page.js?v=13',
+        '/assets/factura-page.js?v=3',
+        '/assets/sidebar-one-active.js?v=4',
+        '/assets/erp-oficio.js?v=2',
+        '/assets/apk-native.js?v=3',
+        '/assets/mobile-apk-lock.js?v=9',
+        '/assets/arp-gate.js?v=10',
+        '/assets/asistente-deudas.js?v=3',
+        '/assets/crm-avatar-bot.js?v=7',
+        '/assets/apiperu-cliente.js?v=2',
+        '/assets/quest-negocio.js?v=erp4',
+        '/assets/hotel-reserva.js?v=3',
+        '/assets/cerebro-neural.js?v=5',
+        '/assets/bom-page.js?v=1',
+        '/assets/mp-foto.js?v=1'
+      ]
+      var overlaysLoaded = false
+
+      // Solo limpiar pending si YA hay empresa (sesi?n completa). No borrar quest a medias.
+      try {
+        var tok = localStorage.getItem('token')
+        var company = localStorage.getItem('company')
+        if (tok && company && company !== 'undefined' && sessionStorage.getItem('apli_pending_onboarding')) {
+          sessionStorage.removeItem('apli_pending_onboarding')
+        }
+      } catch (e) {}
+
+      function loadOverlays() {
+        if (overlaysLoaded) return
+        overlaysLoaded = true
+        OVERLAYS.forEach(function (src) {
+          var s = document.createElement('script')
+          s.src = src
+          s.defer = true
+          document.body.appendChild(s)
+        })
+      }
+
+      function checkMounted() {
+        var root = document.getElementById('root')
+        if (!root) return false
+        var html = root.innerHTML || ''
+        return html.length > 800 && html.indexOf('apli-boot') === -1
+      }
+
+      setInterval(function () {
+        if (checkMounted()) loadOverlays()
+      }, 300)
+
+      var s = document.createElement('script')
+      s.src = ROOT_JS
+      s.async = false
+      s.onload = function () {
+        setTimeout(function () { if (checkMounted()) loadOverlays() }, 500)
+      }
+      document.body.appendChild(s)
+    })()
+  </script>
+
+  <script>
+    /* Anti-pantalla-blanca: limpia overlay pegado fuera de Boleta/Factura/Presentaci?n */
+    (function () {
+      function unblank() {
+        try {
+          var p = String(location.pathname || '')
+          if (/\/ventas\/(boleta|facturacion|presentacion)/i.test(p)) return
+          if (/\/produccion\/bom/i.test(p)) return
+          var b = document.body
+          if (!b) return
+          b.classList.remove('apli-overlay-boleta', 'apli-overlay-factura', 'apli-overlay-pres')
+          var nodes = document.querySelectorAll('[data-apli-hidden-for-pres]')
+          for (var i = 0; i < nodes.length; i++) {
+            nodes[i].style.display = ''
+            nodes[i].removeAttribute('data-apli-hidden-for-pres')
+          }
+          var main = document.querySelector('main')
+          if (!main) return
+          for (var j = 0; j < main.children.length; j++) {
+            var ch = main.children[j]
+            if (ch.id === 'apli-presentacion-page' || ch.id === 'apli-boleta-root' || ch.id === 'apli-factura-root') {
+              if (ch.style.display !== 'none') ch.style.display = 'none'
+              continue
+            }
+            if (ch.style && ch.style.display === 'none') ch.style.display = ''
+          }
+        } catch (e) {}
+      }
+      setInterval(unblank, 800)
+      document.addEventListener('DOMContentLoaded', unblank)
+      window.addEventListener('load', unblank)
+    })()
+  </script>
+
+  <!-- Overlays se inyectan despu?s de que React monte -->
+
+  <script>
+    (function () {
+      document.addEventListener('wheel', function (e) {
+        var t = e.target
+        if (t && t.tagName === 'INPUT' && t.type === 'number') e.preventDefault()
+      }, { passive: false })
+      document.addEventListener('keydown', function (e) {
+        var t = e.target
+        if (t && t.tagName === 'INPUT' && t.type === 'number' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) e.preventDefault()
+      })
+      var burstTimer = null
+      function onDash() {
+        var p = location.pathname || '/'
+        return p === '/' || p === '' || /dashboard/i.test(p)
+      }
+      function welcomeBurst() {
+        if (!onDash()) return
+        var src = document.getElementById('apli-dash-welcome')
+        if (!src || !src.parentNode) return
+        var nameEl = src.querySelector('span:not(.apli-welcome-letter):not(.apli-welcome-caret)')
+        var name = nameEl ? String(nameEl.textContent || '').trim() : ''
+        if (!name) {
+          var raw = String(src.textContent || '').replace(/\s+/g, ' ').trim()
+          if (raw.indexOf('Bienvenidos a ') === 0) name = raw.slice(14)
+        }
+        var full = 'Bienvenidos a ' + name
+        if (!name) return
+        var live = document.getElementById('apli-dash-welcome-live')
+        if (!live) {
+          live = document.createElement('p')
+          live.id = 'apli-dash-welcome-live'
+          live.className = 'apli-welcome-line'
+          src.parentNode.insertBefore(live, src)
+        }
+        src.style.position = 'absolute'
+        src.style.width = '1px'
+        src.style.height = '1px'
+        src.style.overflow = 'hidden'
+        src.style.clip = 'rect(0,0,0,0)'
+        if (live.dataset.burstDone === full) return
+        live.dataset.burstDone = full
+        if (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) {
+          live.textContent = full
+          return
+        }
+        if (burstTimer) clearTimeout(burstTimer)
+        live.textContent = ''
+        var prefix = 'Bienvenidos a '
+        var i = 0
+        function tick() {
+          if (i >= full.length) return
+          var ch = full.charAt(i)
+          var s = document.createElement('span')
+          s.className = 'apli-welcome-letter' + (i >= prefix.length ? ' apli-welcome-name' : '')
+          s.textContent = ch === ' ' ? '\u00a0' : ch
+          live.appendChild(s)
+          i += 1
+          burstTimer = setTimeout(tick, 40)
+        }
+        tick()
+      }
+      var burstWait = null
+      var burstMo = new MutationObserver(function () {
+        if (burstWait) return
+        burstWait = setTimeout(function () {
+          burstWait = null
+          welcomeBurst()
+        }, 400)
+      })
+      burstMo.observe(document.getElementById('root') || document.documentElement, { childList: true, subtree: true })
+    })()
+  </script>
+</body>
+
+</html>

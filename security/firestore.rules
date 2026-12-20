@@ -1,0 +1,62 @@
+rules_version = '2';
+
+// Muro multiempresa.
+// El backend del CRM emite un token de Firebase con el claim `companyIds`
+// (empresas del usuario) y `platformOwner` (dueño de la plataforma).
+// Nadie sin ese token puede leer ni escribir nada.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null && request.auth.token.companyIds is list;
+    }
+
+    function isOwner() {
+      return request.auth != null && request.auth.token.platformOwner == true;
+    }
+
+    function isMine(companyId) {
+      return signedIn() && companyId in request.auth.token.companyIds;
+    }
+
+    // Empresa y todo lo que vive dentro (productos, usuarios, pedidos, mesas, ajustes, chats IA…)
+    match /companies/{companyId} {
+      allow get: if isMine(companyId) || isOwner();
+      allow list: if isOwner();
+      allow create, update: if isMine(companyId) || isOwner();
+      allow delete: if isOwner();
+
+      match /{sub=**} {
+        allow read, write: if isMine(companyId) || isOwner();
+      }
+    }
+
+    // Colecciones raíz con campo companyId (almacenes, stock_almacen, kardex, tiendas,
+    // asientos_contables, ventas, pedidos, leads, emailConfig, unidades_medida, …).
+    // Cualquier colección nueva queda cubierta por esta misma regla.
+    match /{collection}/{docId} {
+      allow get: if collection != 'companies' && (
+        isOwner() ||
+        (signedIn() && (resource == null || isMine(resource.data.companyId)))
+      );
+      allow list: if collection != 'companies' && (
+        isOwner() || isMine(resource.data.companyId)
+      );
+      allow create: if collection != 'companies' && (
+        isOwner() || isMine(request.resource.data.companyId)
+      );
+      allow update: if collection != 'companies' && (
+        isOwner() ||
+        (isMine(resource.data.companyId) && isMine(request.resource.data.companyId))
+      );
+      allow delete: if collection != 'companies' && (
+        isOwner() || isMine(resource.data.companyId)
+      );
+    }
+
+    // Panel del dueño de plataforma: lista global de usuarios (collectionGroup)
+    match /{path=**}/users/{userId} {
+      allow read: if isOwner();
+    }
+  }
+}

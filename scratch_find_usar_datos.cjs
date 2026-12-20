@@ -1,0 +1,6 @@
+const fs = require('fs')
+const s = fs.readFileSync('dist/assets/index-DUTGS3zH.js', 'utf8')
+const start = s.indexOf('HVe=()=>{var Xt,Yt;const{formatCurrency:t}=ga()')
+console.log('HVe', start)
+const chunk = s.slice(start, start + 2200)
+console.log(chunk)

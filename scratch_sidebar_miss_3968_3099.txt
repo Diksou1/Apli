@@ -1,0 +1,94 @@
+=== OLD ===
+          {/* Logo y Botón Hamburger - Estilo YouTube */}
+          <div className="flex items-center justify-start px-4 lg:px-6 h-16 lg:h-20 border-b gap-4" style={{ borderColor: 'rgba(255, 255, 255, 0.05)' }}>
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="p-2 rounded-lg transition-colors touch-manipulation"
+              style={{ color: 'var(--color-logo-text)', backgroundColor: 'transparent' }}
+              title={isOpen ? "Ocultar menú" : "Mostrar menú"}
+              aria-label={isOpen ? "Ocultar menú" : "Mostrar menú"}
+            >
+              <Menu size={24} />
+            </button>
+
+            <div className="flex items-center space-x-3">
+              <div
+                className="w-10 h-10 bg-transparent logo-container rounded-full flex items-center justify-center overflow-hidden cursor-pointer transition-transform duration-300 hover:scale-110"
+                onClick={() => setLogoRotation(prev => prev + 360)}
+                title="Haz clic para girar"
+              >
+                <img
+                  src={logoIcon}
+                  alt="Iconos Logo"
+                  className="w-full h-full object-contain transition-transform duration-700 ease-in-out"
+                  style={{ transform: `rotate(${logoRotation}deg)` }}
+                />
+              </div>
+              <span className="text-3xl font-bold tracking-wide inline-block ml-1" style={{ color: 'var(--color-logo-text)' }}>Apli</span>
+            </div>
+          </div>
+
+=== NEW ===
+          {/* Logo y hamburguesa — solo escritorio */}
+          {!isMobile && (
+          <div className="flex items-center justify-start px-4 lg:px-6 h-16 lg:h-20 border-b gap-4" style={{ borderColor: 'rgba(255, 255, 255, 0.05)' }}>
+            <button
+              onClick={() => setIsOpen(!isOpen)}
+              className="p-2 rounded-lg transition-colors touch-manipulation"
+              style={{ color: 'var(--color-logo-text)', backgroundColor: 'transparent' }}
+              title={isOpen ? "Ocultar menú" : "Mostrar menú"}
+              aria-label={isOpen ? "Ocultar menú" : "Mostrar menú"}
+            >
+              <Menu size={24} />
+            </button>
+
+            <div className="flex items-center space-x-3">
+              <div
+                className="w-10 h-10 bg-transparent logo-container rounded-full flex items-center justify-center overflow-hidden cursor-pointer transition-transform duration-300 hover:scale-110"
+                onClick={() => setLogoRotation(prev => prev + 360)}
+                title="Haz clic para girar"
+              >
+                <img
+                  src={logoIcon}
+                  alt="Iconos Logo"
+                  className="w-full h-full object-contain transition-transform duration-700 ease-in-out"
+                  style={{ transform: `rotate(${logoRotation}deg)` }}
+                />
+              </div>
+              <span className="text-3xl font-bold tracking-wide inline-block ml-1" style={{ color: 'var(--color-logo-text)' }}>Apli</span>
+            </div>
+          </div>
+          )}
+
+          {isMobile && (
+            <div className="px-4 pt-5 pb-3 border-b border-gray-100">
+              <div className="flex items-center gap-3">
+                <div className="w-12 h-12 rounded-full overflow-hidden bg-gray-100 flex items-center justify-center flex-shrink-0">
+                  {user?.photo_url ? (
+                    <img src={user.photo_url} alt={user.name} className="w-full h-full object-cover" />
+                  ) : (
+                    <Users size={22} className="text-gray-500" />
+                  )}
+                </div>
+                <div className="flex-1 min-w-0">
+                  <p className="font-bold text-[15px] truncate text-gray-900">{user?.name || 'Usuario'}</p>
+                  <p className="text-xs text-gray-500 truncate">@{user?.email?.split('@')[0] || user?.role || 'usuario'}</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setModalType('user')
+                    setShowProfileModal(true)
+                  }}
+                  className="text-[10px] font-semibold px-2 py-1 rounded-full bg-gray-100 text-gray-600"
+                >
+                  Perfil
+                </button>
+              </div>
+              {currentLocation && (
+                <p className="mt-2 text-xs font-medium text-gray-500 truncate">
+                  Viendo: <span className="text-gray-800">{currentLocation.name}</span>
+                </p>
+              )}
+            </div>
+          )}

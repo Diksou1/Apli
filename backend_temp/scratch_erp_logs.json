@@ -1,0 +1,140 @@
+﻿[
+  {
+    "httpRequest": {
+      "latency": "0.003212736s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "2600:1900:0:2a01::500",
+      "requestMethod": "POST",
+      "requestSize": "614",
+      "requestUrl": "https://iconos-erp-backend-678007643078.southamerica-east1.run.app/api/webhooks/bot-crm",
+      "responseSize": "251",
+      "serverIp": "2600:1901:81d4:200::",
+      "status": 200,
+      "userAgent": "axios/1.15.2"
+    },
+    "insertId": "6a9e76b600038d0628be71c7",
+    "labels": {
+      "instanceId": "00a41e8c1d617ec690aa6c736a441876cd644debc8833d72e187c3a3ca871f224520c5d6bc83d00beddf92c07cba49660e61f9d14ea7fb7abebd1857521d9c19b915e4fb8ac2f971a88f70"
+    },
+    "logName": "projects/cubic-9dfb1/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-09-07T08:32:54.539193072Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "iconos-erp-backend",
+        "location": "southamerica-east1",
+        "project_id": "cubic-9dfb1",
+        "revision_name": "iconos-erp-backend-00010-djw",
+        "service_name": "iconos-erp-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "spanId": "0116f3af4d786d7a",
+    "timestamp": "2026-09-07T08:32:54.227442Z",
+    "trace": "projects/cubic-9dfb1/traces/af0d3485eb46a93ce74a9acfb87a3887"
+  },
+  {
+    "httpRequest": {
+      "latency": "2.416823120s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "2600:1900:0:2a01::500",
+      "requestMethod": "POST",
+      "requestSize": "1149",
+      "requestUrl": "https://iconos-erp-backend-678007643078.southamerica-east1.run.app/api/webhooks/bot-crm",
+      "responseSize": "235",
+      "serverIp": "2600:1901:81d4:200::",
+      "status": 200,
+      "userAgent": "axios/1.15.2"
+    },
+    "insertId": "6a9e76b600031ab67acf9079",
+    "labels": {
+      "instanceId": "00a41e8c1d617ec690aa6c736a441876cd644debc8833d72e187c3a3ca871f224520c5d6bc83d00beddf92c07cba49660e61f9d14ea7fb7abebd1857521d9c19b915e4fb8ac2f971a88f70"
+    },
+    "logName": "projects/cubic-9dfb1/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-09-07T08:32:54.206062863Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "iconos-erp-backend",
+        "location": "southamerica-east1",
+        "project_id": "cubic-9dfb1",
+        "revision_name": "iconos-erp-backend-00010-djw",
+        "service_name": "iconos-erp-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "spanId": "c7d82a6621ef1857",
+    "timestamp": "2026-09-07T08:32:51.779388Z",
+    "trace": "projects/cubic-9dfb1/traces/8c3dedf3acba725de74a9acfb87a3e88",
+    "traceSampled": true
+  },
+  {
+    "httpRequest": {
+      "latency": "0.003146263s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "2600:1900:0:2a01::500",
+      "requestMethod": "POST",
+      "requestSize": "1696",
+      "requestUrl": "https://iconos-erp-backend-678007643078.southamerica-east1.run.app/api/webhooks/bot-crm",
+      "responseSize": "251",
+      "serverIp": "2600:1900:4243:200::",
+      "status": 200,
+      "userAgent": "axios/1.15.2"
+    },
+    "insertId": "6a9e75f0000d409b8c862033",
+    "labels": {
+      "instanceId": "00a41e8c1d617ec690aa6c736a441876cd644debc8833d72e187c3a3ca871f224520c5d6bc83d00beddf92c07cba49660e61f9d14ea7fb7abebd1857521d9c19b915e4fb8ac2f971a88f70"
+    },
+    "logName": "projects/cubic-9dfb1/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-09-07T08:29:37.170576472Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "iconos-erp-backend",
+        "location": "southamerica-east1",
+        "project_id": "cubic-9dfb1",
+        "revision_name": "iconos-erp-backend-00010-djw",
+        "service_name": "iconos-erp-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "spanId": "e351327bd7f1035c",
+    "timestamp": "2026-09-07T08:29:36.863865Z",
+    "trace": "projects/cubic-9dfb1/traces/1451329161270c303f3859785f93c733"
+  },
+  {
+    "httpRequest": {
+      "latency": "0.003749469s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "2600:1900:0:2a01::500",
+      "requestMethod": "POST",
+      "requestSize": "616",
+      "requestUrl": "https://iconos-erp-backend-678007643078.southamerica-east1.run.app/api/webhooks/bot-crm",
+      "responseSize": "251",
+      "serverIp": "2600:1900:4243:200::",
+      "status": 200,
+      "userAgent": "axios/1.15.2"
+    },
+    "insertId": "6a9e75f0000caa43c264c875",
+    "labels": {
+      "instanceId": "00a41e8c1d617ec690aa6c736a441876cd644debc8833d72e187c3a3ca871f224520c5d6bc83d00beddf92c07cba49660e61f9d14ea7fb7abebd1857521d9c19b915e4fb8ac2f971a88f70"
+    },
+    "logName": "projects/cubic-9dfb1/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-09-07T08:29:36.833814232Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "iconos-erp-backend",
+        "location": "southamerica-east1",
+        "project_id": "cubic-9dfb1",
+        "revision_name": "iconos-erp-backend-00010-djw",
+        "service_name": "iconos-erp-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "spanId": "1e39b057f3a64091",
+    "timestamp": "2026-09-07T08:29:36.818346Z",
+    "trace": "projects/cubic-9dfb1/traces/d9a97552cd16d15a3f3859785f93ca1f",
+    "traceSampled": true
+  }
+]

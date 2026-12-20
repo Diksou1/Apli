@@ -1,0 +1,17 @@
+=== OLD ===
+                      className={`w-full flex items-center justify-between px-4 py-3 rounded-lg transition-all duration-200 touch-manipulation ${active || submenuActive
+                        ? 'bg-white shadow-lg'
+                        : 'hover:opacity-80'
+                        }`}
+                      style={{ 
+                        color: active || submenuActive ? 'var(--color-sidebar-text-active)' : 'var(--color-sidebar-text)',
+                        backgroundColor: active || submenuActive ? 'var(--color-sidebar-item-active-bg)' : 'transparent'
+                      }}
+
+=== NEW ===
+                      className={`w-full flex items-center justify-between px-4 py-3 rounded-lg transition-all duration-200 touch-manipulation ${
+                        isMobile
+                          ? (active || submenuActive ? 'font-semibold' : 'hover:bg-gray-50')
+                          : (active || submenuActive ? 'bg-white shadow-lg' : 'hover:opacity-80')
+                      }`}
+                      style={getNavStyle(active || submenuActive)}

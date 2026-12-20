@@ -1,0 +1,5 @@
+$c = [IO.File]::ReadAllText('C:\Users\Marihuana\Downloads\Apli\dist\assets\index-apli-main.js')
+Write-Output ("Maestro tabs: " + $c.Contains('s("clientes","Maestro de Clientes")'))
+Write-Output ("Inicio tab btn: " + $c.Contains('s("home","Inicio ApliChats")'))
+Write-Output ("IR button: " + $c.Contains('IR A ApliChats'))
+Write-Output ("subtitle: " + $c.Contains('Centro de comunicaciones omnicanal'))

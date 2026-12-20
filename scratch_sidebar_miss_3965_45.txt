@@ -1,0 +1,5 @@
+=== OLD ===
+  const { company, user } = useAuth()
+
+=== NEW ===
+  const { company, user, logout } = useAuth()

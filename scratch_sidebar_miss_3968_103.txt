@@ -1,0 +1,11 @@
+=== OLD ===
+          style={{
+            zIndex: 999,
+            left: '256px' // No cubrir el sidebar (w-64 = 256px)
+          }}
+
+=== NEW ===
+          style={{
+            zIndex: 999,
+            left: isMobile ? '300px' : '256px'
+          }}

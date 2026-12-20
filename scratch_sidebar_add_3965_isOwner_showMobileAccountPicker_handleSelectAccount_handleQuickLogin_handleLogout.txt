@@ -1,0 +1,26 @@
+=== OLD ===
+  const { currentLocation, setCurrentLocation, locations, setLocations } = useStoreLocation()
+
+=== NEW ===
+  const { currentLocation, setCurrentLocation, locations, setLocations } = useStoreLocation()
+  const [showMobileAccountPicker, setShowMobileAccountPicker] = useState(false)
+
+  const isOwner = user?.role === 'owner' || user?.roleId === 'owner' || isCompanyOwner(user)
+
+  const handleSelectAccount = (loc) => {
+    setCurrentLocation(loc)
+    setShowMobileAccountPicker(false)
+    if (isMobile) setIsOpen(false)
+  }
+
+  const handleQuickLogin = () => {
+    setShowMobileAccountPicker(false)
+    if (isMobile) setIsOpen(false)
+    navigate('/login')
+  }
+
+  const handleLogout = () => {
+    setShowMobileAccountPicker(false)
+    if (isMobile) setIsOpen(false)
+    logout()
+  }

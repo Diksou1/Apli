@@ -1,0 +1,17 @@
+const fs = require('fs')
+const s = fs.readFileSync('public/assets/index-apli-main.js', 'utf8')
+const a = s.indexOf('function SXe(){')
+const b = s.indexOf('function BolsaCobrosPage')
+const body = s.substring(a, b)
+const i = body.indexOf('Ge=async')
+console.log('Ge idx', i)
+console.log(JSON.stringify(body.substring(i - 80, i + 120)))
+console.log('\n--- onclick Ge ---')
+const j = body.indexOf('onClick:Ge')
+console.log(JSON.stringify(body.substring(j - 40, j + 40)))
+
+// How are Ae/se declared - look for const or comma before Ae
+const ae = body.indexOf('Ae=async')
+console.log('\nAe context', JSON.stringify(body.substring(ae - 30, ae + 40)))
+const se = body.lastIndexOf('se=async', i)
+console.log('\nse end', JSON.stringify(body.substring(body.indexOf('finally{B("")}', se), body.indexOf('finally{B("")}', se) + 80)))

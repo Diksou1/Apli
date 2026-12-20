@@ -1,0 +1,1310 @@
+﻿commit 9409ac04b4f0d3c9d1f22a16fbf505b0d6a5c260
+Author: cjonas1900 <cjonas1900@gmail.com>
+Date:   Fri May 8 12:19:38 2026 -0500
+
+    Implementar persistencia de moneda y tema y desplegar a producci├│n
+
+diff --git a/src/pages/Dashboard.jsx b/src/pages/Dashboard.jsx
+index 5eb4b2e..06de1d6 100644
+--- a/src/pages/Dashboard.jsx
++++ b/src/pages/Dashboard.jsx
+@@ -1,6 +1,5 @@
+ import { useState, useEffect, useRef } from 'react'
+-import { 
+-  Users, 
++import { Sparkles, Users, 
+   DollarSign, 
+   TrendingUp, 
+   ShoppingCart,
+@@ -18,12 +17,16 @@ import {
+   Search,
+   X
+ } from 'lucide-react'
++import AIChatPanel from '../components/AIChatPanel'
+ import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from 'recharts'
+ import { useCurrency } from '../contexts/CurrencyContext'
+ import { getNetworkTime, getLastMonths, formatDate, getCurrentDateSync } from '../utils/dateUtils'
+ import { getVentas } from '../utils/firebaseUtils'
+-import { format, startOfMonth, endOfMonth, addMonths, subMonths, startOfWeek, endOfWeek, eachDayOfInterval, isSameMonth, isSameDay, isWithinInterval, parseISO } from 'date-fns'
++import { format, startOfMonth, endOfMonth, addMonths, subMonths, startOfWeek, endOfWeek, eachDayOfInterval, isSameMonth, isSameDay, isWithinInterval, parseISO, isAfter } from 'date-fns'
+ import { es } from 'date-fns/locale'
++import { useAuth } from '../contexts/AuthContext'
++import { TAX_REGIMES } from '../utils/taxConstants'
++import { getSunatDeadline } from '../utils/fiscalUtils'
+ 
+ // Componente de Calendario Mensual
+ const CalendarMonth = ({ month, fechaInicio, fechaFin, onDateClick, currentDate }) => {
+@@ -111,6 +114,7 @@ const CalendarMonth = ({ month, fechaInicio, fechaFin, onDateClick, currentDate
+ 
+ const Dashboard = () => {
+   const { formatCurrency, convertValue } = useCurrency()
++  const { company } = useAuth()
+   const [ventas, setVentas] = useState([])
+   const [loading, setLoading] = useState(true)
+   const [currentDate, setCurrentDate] = useState(new Date())
+@@ -454,24 +458,41 @@ const Dashboard = () => {
+     { tipo: 'Compras', monto: convertValue(totalCompras), color: '#0ea5e9' }
+   ]
+ 
+-  // Obtener fecha l├¡mite (3 d├¡as h├íbiles desde hoy)
+-  const getFechaLimite = () => {
+-    const fecha = new Date(currentDate)
+-    let diasHabiles = 0
+-    let diasAgregados = 0
++  // Obtener fecha l├¡mite oficial de SUNAT seg├║n RUC
++  const getFechaLimiteReal = () => {
++    if (!company?.ruc) return '---'
+     
+-    while (diasHabiles < 3) {
+-      fecha.setDate(fecha.getDate() + 1)
+-      diasAgregados++
+-      const diaSemana = fecha.getDay()
+-      if (diaSemana !== 0 && diaSemana !== 6) { // No es domingo ni s├íbado
+-        diasHabiles++
+-      }
++    // El periodo a declarar es el mes anterior al actual
++    const mesActual = currentDate.getMonth() // 0-11
++    const a├▒oActual = currentDate.getFullYear()
++    
++    // Si estamos en Enero (0), el periodo es Diciembre (11) del a├▒o anterior
++    let mesPeriodo = mesActual
++    let a├▒oPeriodo = a├▒oActual
++    
++    if (mesActual === 0) {
++      mesPeriodo = 12
++      a├▒oPeriodo = a├▒oActual - 1
+     }
+     
+-    return formatDate(fecha)
++    const deadlineStr = getSunatDeadline(company.ruc, mesPeriodo, a├▒oPeriodo)
++    if (!deadlineStr) return '---'
++
++    const deadline = parseISO(deadlineStr)
++    const isPast = isAfter(new Date(), deadline)
++    
++    // Obtener nombre del mes del periodo
++    const nombreMesPeriodo = format(new Date(a├▒oPeriodo, mesPeriodo - 1), 'MMMM', { locale: es })
++
++    return {
++      fecha: format(deadline, "dd 'de' MMMM", { locale: es }),
++      vencida: isPast,
++      periodo: `${nombreMesPeriodo} ${a├▒oPeriodo}`
++    }
+   }
+ 
++  const deadlineInfo = getFechaLimiteReal()
++
+   const statCards = [
+     {
+       title: 'RECHAZADOS',
+@@ -546,18 +567,32 @@ const Dashboard = () => {
+       }}
+     >
+       {/* Header */}
+-      <div className="flex flex-col gap-3 md:gap-4 w-full">
+-        <div className="w-full">
+-          <h1 className="text-2xl md:text-3xl font-bold break-words" style={{ color: 'var(--color-text)' }}>Dashboard</h1>
+-          <p className="text-sm md:text-base mt-1" style={{ color: 'var(--color-text-secondary)' }}>Panel de control y estad├¡sticas</p>
+-        </div>
+-        <div className="flex items-center space-x-2 text-xs md:text-sm" style={{ color: 'var(--color-text-secondary)' }}>
+-          <Calendar size={16} className="md:w-[18px] md:h-[18px]" />
+-          <span className="break-words">Usted tiene hasta el {getFechaLimite()}</span>
++      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 w-full">
++        <div className="flex flex-col gap-3 md:gap-4 flex-1">
++          <div className="w-full">
++            <h1 className="text-2xl md:text-3xl font-bold break-words" style={{ color: 'var(--color-text)' }}>Dashboard</h1>
++            <p className="text-sm md:text-base mt-1" style={{ color: 'var(--color-text-secondary)' }}>Panel de control y estad├¡sticas</p>
++          </div>
++          <div className="flex items-center space-x-2 text-xs md:text-sm" style={{ color: 'var(--color-text-secondary)' }}>
++            <Calendar size={16} className="md:w-[18px] md:h-[18px]" />
++            <span className="break-words">
++              {company?.ruc ? (
++                <>
++                  Vencimiento {deadlineInfo.periodo} (RUC ...{company.ruc.slice(-1)}): 
++                  <span className={`ml-1 font-bold ${deadlineInfo.vencida ? 'text-red-500' : 'text-primary-600'}`}>
++                    {deadlineInfo.fecha}
++                  </span>
++                </>
++              ) : (
++                "Configure su RUC para ver fechas de vencimiento"
++              )}
++            </span>
++          </div>
+         </div>
+       </div>
+ 
+-      {/* Selector de Rango de Fechas */}
++      {/* Contenido Principal */}
++      <div className="space-y-4 md:space-y-6 w-full min-w-0">
+       <div className="card p-4 md:p-6 w-full" style={{ width: '100%', maxWidth: '100%', boxSizing: 'border-box' }}>
+         <div className="flex flex-col gap-4 md:gap-6 w-full">
+           {/* Filtros */}
+@@ -1015,8 +1050,11 @@ const Dashboard = () => {
+           </p>
+         </div>
+       </div>
++
++      {/* Panel de Chat IA Flotante */}
+     </div>
+-  )
++  </div>
++)
+ }
+ 
+ export default Dashboard
+
+commit 04b127a98b95e8e15e5269fa90d90923c189d943
+Author: cubico-fast <jeampier@niuspace-com.net>
+Date:   Sat Dec 27 00:04:52 2025 -0500
+
+    Actualizaci├â┬│n completa del proyecto: nuevas funcionalidades, estructura Firebase y mejoras
+    
+    - Integraci├â┬│n con nueva estructura anidada de Firebase (companies/{companyId}/...)
+    - Nuevas p├â┬íginas y m├â┬│dulos del ERP (CRM, Compras, Producci├â┬│n, RRHH, etc.)
+    - Configuraci├â┬│n de Android/Capacitor para app h├â┬¡brida
+    - Componentes nuevos: GlobalSearch, NotificationPanel
+    - Contextos nuevos: NotificationContext
+    - Utilidades nuevas: firebasePaths, fiscalUtils, roles
+    - Documentaci├â┬│n completa de migraci├â┬│n y gu├â┬¡as
+    - Mejoras en UI/UX y correcciones de bugs
+    - Actualizaci├â┬│n de dependencias y configuraci├â┬│n
+
+diff --git a/src/pages/Dashboard.jsx b/src/pages/Dashboard.jsx
+index 8bbd24f..5eb4b2e 100644
+--- a/src/pages/Dashboard.jsx
++++ b/src/pages/Dashboard.jsx
+@@ -61,7 +61,7 @@ const CalendarMonth = ({ month, fechaInicio, fechaFin, onDateClick, currentDate
+     <div className="w-full">
+       <div className="grid grid-cols-7 gap-1 mb-2">
+         {diasSemana.map((dia) => (
+-          <div key={dia} className="text-center text-xs font-semibold text-gray-600 py-2">
++          <div key={dia} className="text-center text-xs font-semibold py-2" style={{ color: 'var(--color-text-secondary)' }}>
+             {dia}
+           </div>
+         ))}
+@@ -74,6 +74,19 @@ const CalendarMonth = ({ month, fechaInicio, fechaFin, onDateClick, currentDate
+           const isEnd = isEndDate(day)
+           const isFuture = isFutureDate(day)
+ 
++          const getDayStyle = () => {
++            if (isStart || isEnd) {
++              return { backgroundColor: '#2563eb', color: '#ffffff' }
++            }
++            if (inRange) {
++              return { backgroundColor: 'rgba(59, 130, 246, 0.2)' }
++            }
++            if (!isCurrentMonth || isFuture) {
++              return { color: 'var(--color-text-secondary)', opacity: 0.5 }
++            }
++            return { color: 'var(--color-text)' }
++          }
++
+           return (
+             <button
+               key={idx}
+@@ -81,13 +94,11 @@ const CalendarMonth = ({ month, fechaInicio, fechaFin, onDateClick, currentDate
+               disabled={isFuture}
+               className={`
+                 h-10 text-sm rounded-lg transition-colors
+-                ${!isCurrentMonth ? 'text-gray-300' : isFuture ? 'text-gray-300 cursor-not-allowed opacity-50' : 'text-gray-900 hover:bg-gray-100'}
+-                ${inRange ? 'bg-blue-100' : ''}
+-                ${isStart ? 'bg-blue-600 text-white font-semibold' : ''}
+-                ${isEnd ? 'bg-blue-600 text-white font-semibold' : ''}
++                ${isStart || isEnd ? 'font-semibold' : ''}
+                 ${isStart && isEnd ? 'rounded-full' : ''}
+                 ${isFuture ? 'cursor-not-allowed' : 'cursor-pointer'}
+               `}
++              style={getDayStyle()}
+             >
+               {format(day, 'd')}
+             </button>
+@@ -645,13 +656,14 @@ const Dashboard = () => {
+             setShowCalendar(false)
+           }
+         }}>
+-          <div className="bg-white rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto" ref={calendarRef} onClick={(e) => e.stopPropagation()}>
++          <div className="rounded-lg shadow-xl max-w-4xl w-full max-h-[90vh] overflow-y-auto" style={{ backgroundColor: 'var(--color-surface)' }} ref={calendarRef} onClick={(e) => e.stopPropagation()}>
+             <div className="p-4 md:p-6">
+               <div className="flex items-center justify-between mb-4">
+                 <h3 className="text-lg font-semibold" style={{ color: 'var(--color-text)' }}>Seleccionar Per├¡odo</h3>
+                 <button
+                   onClick={() => setShowCalendar(false)}
+-                  className="text-gray-400 hover:text-gray-600"
++                  className="transition-colors"
++                  style={{ color: 'var(--color-text-secondary)' }}
+                 >
+                   <X size={24} />
+                 </button>
+@@ -672,11 +684,12 @@ const Dashboard = () => {
+                         setTempFechaFin(null)
+                         setLastSelectedMonth(null)
+                       }}
+-                      className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
++                      className="p-2 rounded-lg transition-colors"
++                      style={{ color: 'var(--color-text)' }}
+                     >
+                       <ChevronLeft size={20} />
+                     </button>
+-                    <h4 className="text-sm font-semibold" style={{ color: 'var(--color-text)' }}>
++                    <h4 className="text-sm font-semibold capitalize" style={{ color: 'var(--color-text)' }}>
+                       {format(currentMonthLeft, 'MMMM yyyy', { locale: es })}
+                     </h4>
+                     <button
+@@ -690,7 +703,8 @@ const Dashboard = () => {
+                         setTempFechaFin(null)
+                         setLastSelectedMonth(null)
+                       }}
+-                      className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
++                      className="p-2 rounded-lg transition-colors"
++                      style={{ color: 'var(--color-text)' }}
+                     >
+                       <ChevronRight size={20} />
+                     </button>
+@@ -741,11 +755,12 @@ const Dashboard = () => {
+                         setTempFechaFin(null)
+                         setLastSelectedMonth(null)
+                       }}
+-                      className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
++                      className="p-2 rounded-lg transition-colors"
++                      style={{ color: 'var(--color-text)' }}
+                     >
+                       <ChevronLeft size={20} />
+                     </button>
+-                    <h4 className="text-sm font-semibold" style={{ color: 'var(--color-text)' }}>
++                    <h4 className="text-sm font-semibold capitalize" style={{ color: 'var(--color-text)' }}>
+                       {format(currentMonthRight, 'MMMM yyyy', { locale: es })}
+                     </h4>
+                     <button
+@@ -759,7 +774,8 @@ const Dashboard = () => {
+                         setTempFechaFin(null)
+                         setLastSelectedMonth(null)
+                       }}
+-                      className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
++                      className="p-2 rounded-lg transition-colors"
++                      style={{ color: 'var(--color-text)' }}
+                     >
+                       <ChevronRight size={20} />
+                     </button>
+@@ -797,14 +813,19 @@ const Dashboard = () => {
+                 </div>
+               </div>
+ 
+-              <div className="flex justify-end gap-3 mt-6 pt-4 border-t border-gray-200">
++              <div className="flex justify-end gap-3 mt-6 pt-4" style={{ borderTop: '1px solid var(--color-border)' }}>
+                 <button
+                   onClick={() => {
+                     setTempFechaInicio(null)
+                     setTempFechaFin(null)
+                     setShowCalendar(false)
+                   }}
+-                  className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors text-sm font-medium"
++                  className="px-4 py-2 rounded-lg transition-colors text-sm font-medium"
++                  style={{ 
++                    border: '1px solid var(--color-border)', 
++                    color: 'var(--color-text)',
++                    backgroundColor: 'var(--color-surface)'
++                  }}
+                 >
+                   Cancelar
+                 </button>
+
+commit 6045c5303c8d8d6675b3be24655309d228b98ca6
+Author: cubico-fast <jeampier@niuspace-com.net>
+Date:   Tue Dec 2 22:05:08 2025 -0500
+
+    Excluir ventas anuladas del c├ílculo de totales en Dashboard
+
+diff --git a/src/pages/Dashboard.jsx b/src/pages/Dashboard.jsx
+index 914a662..8bbd24f 100644
+--- a/src/pages/Dashboard.jsx
++++ b/src/pages/Dashboard.jsx
+@@ -188,20 +188,35 @@ const Dashboard = () => {
+     var ventasFiltradas = []
+   } else {
+     // Log inicial para ver qu├® fechas se est├ín usando
++    const ventasAnuladas = ventas.filter(v => v.estado === 'Anulada')
+     console.log('­ƒöì Iniciando filtro de ventas:', {
+       fechaInicio,
+       fechaFin,
+       totalVentas: ventas.length,
++      ventasAnuladas: ventasAnuladas.length,
++      ventasAnuladasDetalle: ventasAnuladas.map(v => ({
++        id: v.id,
++        fecha: v.fecha,
++        total: v.total,
++        estado: v.estado
++      })),
+       ventas: ventas.map(v => ({ 
+         id: v.id, 
+         fecha: v.fecha, 
+         total: v.total,
++        estado: v.estado,
+         tipoFecha: typeof v.fecha
+       }))
+     })
+ 
+     // Filtrar ventas por rango de fechas seleccionado usando el campo 'fecha' de Firestore
++    // IMPORTANTE: Excluir ventas anuladas del c├ílculo
+     var ventasFiltradas = ventas.filter(venta => {
++      // Excluir ventas anuladas
++      if (venta.estado === 'Anulada') {
++        return false
++      }
++      
+       // Usar el campo 'fecha' que se guarda en Firestore, NO createdAt ni updatedAt
+       if (!venta.fecha) {
+         console.warn('Venta sin campo fecha:', venta.id)
+
+commit ad7e2be8eb3db12da356f5c3eb76395a3d44da49
+Author: cubico-fast <jeampier@niuspace-com.net>
+Date:   Tue Dec 2 21:28:18 2025 -0500
+
+    Mejorar validaci├│n de fechas en Dashboard: agregar validaci├│n por mes para evitar ventas de meses anteriores
+
+diff --git a/src/pages/Dashboard.jsx b/src/pages/Dashboard.jsx
+index 8e96602..914a662 100644
+--- a/src/pages/Dashboard.jsx
++++ b/src/pages/Dashboard.jsx
+@@ -192,7 +192,12 @@ const Dashboard = () => {
+       fechaInicio,
+       fechaFin,
+       totalVentas: ventas.length,
+-      ventas: ventas.map(v => ({ id: v.id, fecha: v.fecha, total: v.total }))
++      ventas: ventas.map(v => ({ 
++        id: v.id, 
++        fecha: v.fecha, 
++        total: v.total,
++        tipoFecha: typeof v.fecha
++      }))
+     })
+ 
+     // Filtrar ventas por rango de fechas seleccionado usando el campo 'fecha' de Firestore
+@@ -280,39 +285,53 @@ const Dashboard = () => {
+         return false
+       }
+       
++      // Extraer a├▒o y mes de las fechas para validaci├│n adicional
++      const [ventaYear, ventaMonth] = fechaVentaNormalizada.split('-').map(Number)
++      const [inicioYear, inicioMonth] = fechaInicioNormalizada.split('-').map(Number)
++      const [finYear, finMonth] = fechaFinNormalizada.split('-').map(Number)
++      
++      // Validaci├│n estricta: la venta debe estar en el mismo mes que el rango seleccionado
++      // Esto previene que ventas de meses anteriores se cuenten
+       const estaEnRango = fechaVentaNormalizada >= fechaInicioNormalizada && fechaVentaNormalizada <= fechaFinNormalizada
+       
+-      // Log detallado solo para ventas que est├ín en el rango o tienen problemas
+-      if (estaEnRango) {
+-        console.log(`Ô£à Venta ${venta.id} incluida en rango:`, {
++      // Validaci├│n adicional: asegurar que el mes de la venta est├® dentro del rango de meses del filtro
++      // Si el rango abarca m├║ltiples meses, verificar que la venta est├® en alguno de esos meses
++      const mesesEnRango = []
++      let currentDate = new Date(inicioYear, inicioMonth - 1, 1)
++      const endDate = new Date(finYear, finMonth - 1, 1)
++      while (currentDate <= endDate) {
++        mesesEnRango.push(`${currentDate.getFullYear()}-${String(currentDate.getMonth() + 1).padStart(2, '0')}`)
++        currentDate = new Date(currentDate.getFullYear(), currentDate.getMonth() + 1, 1)
++      }
++      const mesVenta = `${ventaYear}-${String(ventaMonth).padStart(2, '0')}`
++      const mesValido = mesesEnRango.includes(mesVenta)
++      
++      // Solo incluir si est├í en el rango Y el mes es v├ílido
++      const resultadoFinal = estaEnRango && mesValido
++      
++      // Log detallado para debugging
++      if (resultadoFinal) {
++        console.log(`Ô£à Venta ${venta.id} incluida:`, {
+           fechaVentaOriginal: venta.fecha,
+           fechaVentaNormalizada,
++          mesVenta,
+           fechaInicio: fechaInicioNormalizada,
+           fechaFin: fechaFinNormalizada,
++          mesesEnRango,
++          total: venta.total
++        })
++      } else if (!mesValido && estaEnRango) {
++        // Si est├í en el rango pero el mes no es v├ílido, es un problema
++        console.warn(`ÔÜá´©Å Venta ${venta.id} en rango pero mes inv├ílido:`, {
++          fechaVentaOriginal: venta.fecha,
++          fechaVentaNormalizada,
++          mesVenta,
++          mesesEnRango,
+           total: venta.total
+         })
+-      } else if (fechaVentaNormalizada && fechaInicioNormalizada && fechaFinNormalizada) {
+-        // Solo loggear si la fecha est├í cerca del rango (dentro de 5 d├¡as) para debugging
+-        const fechaVentaDate = new Date(fechaVentaNormalizada)
+-        const fechaInicioDate = new Date(fechaInicioNormalizada)
+-        const fechaFinDate = new Date(fechaFinNormalizada)
+-        const diasDiferenciaInicio = Math.abs((fechaVentaDate - fechaInicioDate) / (1000 * 60 * 60 * 24))
+-        const diasDiferenciaFin = Math.abs((fechaVentaDate - fechaFinDate) / (1000 * 60 * 60 * 24))
+-        
+-        if (diasDiferenciaInicio <= 5 || diasDiferenciaFin <= 5) {
+-          console.log(`ÔÜá´©Å Venta ${venta.id} cerca del rango pero excluida:`, {
+-            fechaVentaOriginal: venta.fecha,
+-            fechaVentaNormalizada,
+-            fechaInicio: fechaInicioNormalizada,
+-            fechaFin: fechaFinNormalizada,
+-            diasDiferenciaInicio: Math.round(diasDiferenciaInicio),
+-            diasDiferenciaFin: Math.round(diasDiferenciaFin),
+-            total: venta.total
+-          })
+-        }
+       }
+       
+-      return estaEnRango
++      return resultadoFinal
+     })
+   }
+ 
+
+commit db78ed8fa86ca309fd5469ac3dcd3bc232cefe9d
+Author: cubico-fast <jeampier@niuspace-com.net>
+Date:   Tue Dec 2 21:24:56 2025 -0500
+
+    Corregir filtrado de fechas en Dashboard: evitar que ventas de meses anteriores se cuenten en el mes actual
+
+diff --git a/src/pages/Dashboard.jsx b/src/pages/Dashboard.jsx
+index 8f5f69a..8e96602 100644
+--- a/src/pages/Dashboard.jsx
++++ b/src/pages/Dashboard.jsx
+@@ -205,6 +205,7 @@ const Dashboard = () => {
+       
+       // Normalizar la fecha de la venta (puede venir en diferentes formatos)
+       let fechaVenta = venta.fecha
++      let fechaVentaNormalizada = null
+       
+       // Si es string, asegurarse de que est├® en formato YYYY-MM-DD
+       if (typeof fechaVenta === 'string') {
+@@ -212,35 +213,104 @@ const Dashboard = () => {
+         if (fechaVenta.includes('T')) {
+           fechaVenta = fechaVenta.split('T')[0]
+         }
+-        // Si ya est├í en formato YYYY-MM-DD, mantenerlo as├¡
+-        // Validar formato b├ísico (debe tener al menos YYYY-MM-DD)
+-        if (!/^\d{4}-\d{2}-\d{2}/.test(fechaVenta)) {
++        // Si tiene espacios, tomar solo la parte antes del espacio
++        if (fechaVenta.includes(' ')) {
++          fechaVenta = fechaVenta.split(' ')[0]
++        }
++        // Validar y normalizar formato YYYY-MM-DD
++        const fechaMatch = fechaVenta.match(/^(\d{4})-(\d{2})-(\d{2})/)
++        if (fechaMatch) {
++          const [, year, month, day] = fechaMatch
++          // Asegurar formato correcto con padding de ceros
++          fechaVentaNormalizada = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`
++        } else {
+           console.warn('Formato de fecha inv├ílido:', fechaVenta, 'en venta:', venta.id)
+           return false
+         }
+       } else if (fechaVenta?.toDate) {
+         // Si es un Timestamp de Firestore (no deber├¡a pasar si se guarda como string)
+-        fechaVenta = fechaVenta.toDate().toISOString().split('T')[0]
++        const date = fechaVenta.toDate()
++        const year = date.getFullYear()
++        const month = String(date.getMonth() + 1).padStart(2, '0')
++        const day = String(date.getDate()).padStart(2, '0')
++        fechaVentaNormalizada = `${year}-${month}-${day}`
+       } else if (fechaVenta instanceof Date) {
+         // Si es un objeto Date
+-        fechaVenta = fechaVenta.toISOString().split('T')[0]
++        const year = fechaVenta.getFullYear()
++        const month = String(fechaVenta.getMonth() + 1).padStart(2, '0')
++        const day = String(fechaVenta.getDate()).padStart(2, '0')
++        fechaVentaNormalizada = `${year}-${month}-${day}`
+       } else {
+         console.warn('Tipo de fecha no reconocido:', typeof fechaVenta, 'en venta:', venta.id)
+         return false
+       }
+       
++      // Asegurar que fechaInicio y fechaFin tambi├®n est├®n en formato YYYY-MM-DD correcto
++      // Normalizar tambi├®n las fechas de inicio y fin para asegurar consistencia
++      let fechaInicioNormalizada = fechaInicio
++      let fechaFinNormalizada = fechaFin
++      
++      // Validar formato de fechaInicio
++      if (fechaInicioNormalizada && typeof fechaInicioNormalizada === 'string') {
++        const inicioMatch = fechaInicioNormalizada.match(/^(\d{4})-(\d{2})-(\d{2})/)
++        if (inicioMatch) {
++          const [, year, month, day] = inicioMatch
++          fechaInicioNormalizada = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`
++        }
++      }
++      
++      // Validar formato de fechaFin
++      if (fechaFinNormalizada && typeof fechaFinNormalizada === 'string') {
++        const finMatch = fechaFinNormalizada.match(/^(\d{4})-(\d{2})-(\d{2})/)
++        if (finMatch) {
++          const [, year, month, day] = finMatch
++          fechaFinNormalizada = `${year}-${month.padStart(2, '0')}-${day.padStart(2, '0')}`
++        }
++      }
++      
+       // Comparar fechas en formato YYYY-MM-DD (comparaci├│n lexicogr├ífica funciona para este formato)
+-      const estaEnRango = fechaVenta >= fechaInicio && fechaVenta <= fechaFin
++      // IMPORTANTE: Solo incluir si la fecha est├í estrictamente dentro del rango
++      // Validar que todas las fechas est├®n normalizadas antes de comparar
++      if (!fechaVentaNormalizada || !fechaInicioNormalizada || !fechaFinNormalizada) {
++        console.warn('Fechas no normalizadas correctamente:', {
++          fechaVenta: fechaVentaNormalizada,
++          fechaInicio: fechaInicioNormalizada,
++          fechaFin: fechaFinNormalizada
++        })
++        return false
++      }
++      
++      const estaEnRango = fechaVentaNormalizada >= fechaInicioNormalizada && fechaVentaNormalizada <= fechaFinNormalizada
+       
+-      // Log detallado para debugging - mostrar TODAS las ventas que se est├ín evaluando
+-      console.log(`­ƒöì Evaluando venta ${venta.id}:`, {
+-        fechaVenta,
+-        fechaInicio,
+-        fechaFin,
+-        comparacion: `${fechaVenta} >= ${fechaInicio} = ${fechaVenta >= fechaInicio}, ${fechaVenta} <= ${fechaFin} = ${fechaVenta <= fechaFin}`,
+-        estaEnRango,
+-        total: venta.total
+-      })
++      // Log detallado solo para ventas que est├ín en el rango o tienen problemas
++      if (estaEnRango) {
++        console.log(`Ô£à Venta ${venta.id} incluida en rango:`, {
++          fechaVentaOriginal: venta.fecha,
++          fechaVentaNormalizada,
++          fechaInicio: fechaInicioNormalizada,
++          fechaFin: fechaFinNormalizada,
++          total: venta.total
++        })
++      } else if (fechaVentaNormalizada && fechaInicioNormalizada && fechaFinNormalizada) {
++        // Solo loggear si la fecha est├í cerca del rango (dentro de 5 d├¡as) para debugging
++        const fechaVentaDate = new Date(fechaVentaNormalizada)
++        const fechaInicioDate = new Date(fechaInicioNormalizada)
++        const fechaFinDate = new Date(fechaFinNormalizada)
++        const diasDiferenciaInicio = Math.abs((fechaVentaDate - fechaInicioDate) / (1000 * 60 * 60 * 24))
++        const diasDiferenciaFin = Math.abs((fechaVentaDate - fechaFinDate) / (1000 * 60 * 60 * 24))
++        
++        if (diasDiferenciaInicio <= 5 || diasDiferenciaFin <= 5) {
++          console.log(`ÔÜá´©Å Venta ${venta.id} cerca del rango pero excluida:`, {
++            fechaVentaOriginal: venta.fecha,
++            fechaVentaNormalizada,
++            fechaInicio: fechaInicioNormalizada,
++            fechaFin: fechaFinNormalizada,
++            diasDiferenciaInicio: Math.round(diasDiferenciaInicio),
++            diasDiferenciaFin: Math.round(diasDiferenciaFin),
++            total: venta.total
++          })
++        }
++      }
+       
+       return estaEnRango
+     })
+
+commit 2cda37ed85899b2647d36e943c7c7a5c1a5ccbce
+Author: cubico-fast <jeampier@niuspace-com.net>
+Date:   Tue Dec 2 02:56:00 2025 -0500
+
+    Fix: Esperar inicializaci├│n de fechas antes de filtrar ventas - Ahora muestra 0 cuando no hay ventas en el mes actual
+
+diff --git a/src/pages/Dashboard.jsx b/src/pages/Dashboard.jsx
+index a340bc8..8f5f69a 100644
+--- a/src/pages/Dashboard.jsx
++++ b/src/pages/Dashboard.jsx
+@@ -104,16 +104,10 @@ const Dashboard = () => {
+   const [loading, setLoading] = useState(true)
+   const [currentDate, setCurrentDate] = useState(new Date())
+   
+-  // Estado para el rango de fechas seleccionado (inicializado con fecha actual de la red)
+-  const [fechaInicio, setFechaInicio] = useState(() => {
+-    const hoy = new Date()
+-    const primerDiaMes = new Date(hoy.getFullYear(), hoy.getMonth(), 1)
+-    return primerDiaMes.toISOString().split('T')[0]
+-  })
+-  const [fechaFin, setFechaFin] = useState(() => {
+-    const hoy = new Date()
+-    return hoy.toISOString().split('T')[0] // Usar el d├¡a actual en lugar del ├║ltimo d├¡a del mes
+-  })
++  // Estado para el rango de fechas seleccionado (inicializado como null hasta obtener fecha de red)
++  const [fechaInicio, setFechaInicio] = useState(null)
++  const [fechaFin, setFechaFin] = useState(null)
++  const [fechasInicializadas, setFechasInicializadas] = useState(false)
+   
+   // Estado para el calendario
+   const [showCalendar, setShowCalendar] = useState(false)
+@@ -158,6 +152,7 @@ const Dashboard = () => {
+         // Siempre actualizar las fechas con la fecha de la red (m├ís confiable)
+         setFechaInicio(fechaInicioStr)
+         setFechaFin(fechaFinStr)
++        setFechasInicializadas(true) // Marcar que las fechas est├ín inicializadas
+         
+         // Actualizar tambi├®n los meses del calendario
+         setCurrentMonthLeft(startOfMonth(networkDate))
+@@ -178,6 +173,7 @@ const Dashboard = () => {
+         const primerDiaMes = new Date(hoy.getFullYear(), hoy.getMonth(), 1)
+         setFechaInicio(primerDiaMes.toISOString().split('T')[0])
+         setFechaFin(hoy.toISOString().split('T')[0])
++        setFechasInicializadas(true)
+       }
+     }
+     updateDate()
+@@ -185,63 +181,70 @@ const Dashboard = () => {
+     return () => clearInterval(interval)
+   }, []) // Sin dependencias para ejecutar solo al montar
+ 
+-  // Log inicial para ver qu├® fechas se est├ín usando
+-  console.log('­ƒöì Iniciando filtro de ventas:', {
+-    fechaInicio,
+-    fechaFin,
+-    totalVentas: ventas.length,
+-    ventas: ventas.map(v => ({ id: v.id, fecha: v.fecha, total: v.total }))
+-  })
++  // No filtrar hasta que las fechas est├®n inicializadas
++  if (!fechasInicializadas || !fechaInicio || !fechaFin) {
++    console.log('ÔÅ│ Esperando inicializaci├│n de fechas...')
++    // Retornar array vac├¡o hasta que las fechas est├®n listas
++    var ventasFiltradas = []
++  } else {
++    // Log inicial para ver qu├® fechas se est├ín usando
++    console.log('­ƒöì Iniciando filtro de ventas:', {
++      fechaInicio,
++      fechaFin,
++      totalVentas: ventas.length,
++      ventas: ventas.map(v => ({ id: v.id, fecha: v.fecha, total: v.total }))
++    })
+ 
+-  // Filtrar ventas por rango de fechas seleccionado usando el campo 'fecha' de Firestore
+-  const ventasFiltradas = ventas.filter(venta => {
+-    // Usar el campo 'fecha' que se guarda en Firestore, NO createdAt ni updatedAt
+-    if (!venta.fecha) {
+-      console.warn('Venta sin campo fecha:', venta.id)
+-      return false
+-    }
+-    
+-    // Normalizar la fecha de la venta (puede venir en diferentes formatos)
+-    let fechaVenta = venta.fecha
+-    
+-    // Si es string, asegurarse de que est├® en formato YYYY-MM-DD
+-    if (typeof fechaVenta === 'string') {
+-      // Si tiene hora (formato ISO), tomar solo la parte de la fecha
+-      if (fechaVenta.includes('T')) {
+-        fechaVenta = fechaVenta.split('T')[0]
++    // Filtrar ventas por rango de fechas seleccionado usando el campo 'fecha' de Firestore
++    var ventasFiltradas = ventas.filter(venta => {
++      // Usar el campo 'fecha' que se guarda en Firestore, NO createdAt ni updatedAt
++      if (!venta.fecha) {
++        console.warn('Venta sin campo fecha:', venta.id)
++        return false
+       }
+-      // Si ya est├í en formato YYYY-MM-DD, mantenerlo as├¡
+-      // Validar formato b├ísico (debe tener al menos YYYY-MM-DD)
+-      if (!/^\d{4}-\d{2}-\d{2}/.test(fechaVenta)) {
+-        console.warn('Formato de fecha inv├ílido:', fechaVenta, 'en venta:', venta.id)
++      
++      // Normalizar la fecha de la venta (puede venir en diferentes formatos)
++      let fechaVenta = venta.fecha
++      
++      // Si es string, asegurarse de que est├® en formato YYYY-MM-DD
++      if (typeof fechaVenta === 'string') {
++        // Si tiene hora (formato ISO), tomar solo la parte de la fecha
++        if (fechaVenta.includes('T')) {
++          fechaVenta = fechaVenta.split('T')[0]
++        }
++        // Si ya est├í en formato YYYY-MM-DD, mantenerlo as├¡
++        // Validar formato b├ísico (debe tener al menos YYYY-MM-DD)
++        if (!/^\d{4}-\d{2}-\d{2}/.test(fechaVenta)) {
++          console.warn('Formato de fecha inv├ílido:', fechaVenta, 'en venta:', venta.id)
++          return false
++        }
++      } else if (fechaVenta?.toDate) {
++        // Si es un Timestamp de Firestore (no deber├¡a pasar si se guarda como string)
++        fechaVenta = fechaVenta.toDate().toISOString().split('T')[0]
++      } else if (fechaVenta instanceof Date) {
++        // Si es un objeto Date
++        fechaVenta = fechaVenta.toISOString().split('T')[0]
++      } else {
++        console.warn('Tipo de fecha no reconocido:', typeof fechaVenta, 'en venta:', venta.id)
+         return false
+       }
+-    } else if (fechaVenta?.toDate) {
+-      // Si es un Timestamp de Firestore (no deber├¡a pasar si se guarda como string)
+-      fechaVenta = fechaVenta.toDate().toISOString().split('T')[0]
+-    } else if (fechaVenta instanceof Date) {
+-      // Si es un objeto Date
+-      fechaVenta = fechaVenta.toISOString().split('T')[0]
+-    } else {
+-      console.warn('Tipo de fecha no reconocido:', typeof fechaVenta, 'en venta:', venta.id)
+-      return false
+-    }
+-    
+-    // Comparar fechas en formato YYYY-MM-DD (comparaci├│n lexicogr├ífica funciona para este formato)
+-    const estaEnRango = fechaVenta >= fechaInicio && fechaVenta <= fechaFin
+-    
+-    // Log detallado para debugging - mostrar TODAS las ventas que se est├ín evaluando
+-    console.log(`­ƒöì Evaluando venta ${venta.id}:`, {
+-      fechaVenta,
+-      fechaInicio,
+-      fechaFin,
+-      comparacion: `${fechaVenta} >= ${fechaInicio} = ${fechaVenta >= fechaInicio}, ${fechaVenta} <= ${fechaFin} = ${fechaVenta <= fechaFin}`,
+-      estaEnRango,
+-      total: venta.total
++      
++      // Comparar fechas en formato YYYY-MM-DD (comparaci├│n lexicogr├ífica funciona para este formato)
++      const estaEnRango = fechaVenta >= fechaInicio && fechaVenta <= fechaFin
++      
++      // Log detallado para debugging - mostrar TODAS las ventas que se est├ín evaluando
++      console.log(`­ƒöì Evaluando venta ${venta.id}:`, {
++        fechaVenta,
++        fechaInicio,
++        fechaFin,
++        comparacion: `${fechaVenta} >= ${fechaInicio} = ${fechaVenta >= fechaInicio}, ${fechaVenta} <= ${fechaFin} = ${fechaVenta <= fechaFin}`,
++        estaEnRango,
++        total: venta.total
++      })
++      
++      return estaEnRango
+     })
+-    
+-    return estaEnRango
+-  })
++  }
+ 
+   // Calcular estad├¡sticas de comprobantes (solo para el rango seleccionado)
+   const comprobantesStats = {
+
+commit ac3d0ff9c63e6055afd48dba01b3ba6ed220b1d4
+Author: cubico-fast <jeampier@niuspace-com.net>
+Date:   Tue Dec 2 02:43:47 2025 -0500
+
+    Debug: Agregar logs detallados para diagnosticar problema de filtrado de fechas - Muestra fechas usadas y evaluaci├│n de cada venta
+
+diff --git a/src/pages/Dashboard.jsx b/src/pages/Dashboard.jsx
+index 02fbead..a340bc8 100644
+--- a/src/pages/Dashboard.jsx
++++ b/src/pages/Dashboard.jsx
+@@ -155,23 +155,43 @@ const Dashboard = () => {
+         const fechaInicioStr = primerDiaMes.toISOString().split('T')[0]
+         const fechaFinStr = networkDate.toISOString().split('T')[0]
+         
+-        // Solo actualizar si las fechas son diferentes (para evitar loops infinitos)
+-        if (fechaInicio !== fechaInicioStr || fechaFin !== fechaFinStr) {
+-          setFechaInicio(fechaInicioStr)
+-          setFechaFin(fechaFinStr)
+-          
+-          // Actualizar tambi├®n los meses del calendario
+-          setCurrentMonthLeft(startOfMonth(networkDate))
+-          setCurrentMonthRight(startOfMonth(addMonths(networkDate, 1)))
+-        }
++        // Siempre actualizar las fechas con la fecha de la red (m├ís confiable)
++        setFechaInicio(fechaInicioStr)
++        setFechaFin(fechaFinStr)
++        
++        // Actualizar tambi├®n los meses del calendario
++        setCurrentMonthLeft(startOfMonth(networkDate))
++        setCurrentMonthRight(startOfMonth(addMonths(networkDate, 1)))
++        
++        // Log para debugging
++        console.log('­ƒôà Fechas actualizadas:', {
++          fechaInicio: fechaInicioStr,
++          fechaFin: fechaFinStr,
++          fechaRed: networkDate.toISOString().split('T')[0],
++          mes: networkDate.getMonth() + 1,
++          a├▒o: networkDate.getFullYear()
++        })
+       } catch (error) {
+         console.error('Error al obtener fecha de la red:', error)
++        // Fallback: usar fecha local si falla la red
++        const hoy = new Date()
++        const primerDiaMes = new Date(hoy.getFullYear(), hoy.getMonth(), 1)
++        setFechaInicio(primerDiaMes.toISOString().split('T')[0])
++        setFechaFin(hoy.toISOString().split('T')[0])
+       }
+     }
+     updateDate()
+     const interval = setInterval(updateDate, 60000) // Actualizar cada minuto
+     return () => clearInterval(interval)
+-  }, [])
++  }, []) // Sin dependencias para ejecutar solo al montar
++
++  // Log inicial para ver qu├® fechas se est├ín usando
++  console.log('­ƒöì Iniciando filtro de ventas:', {
++    fechaInicio,
++    fechaFin,
++    totalVentas: ventas.length,
++    ventas: ventas.map(v => ({ id: v.id, fecha: v.fecha, total: v.total }))
++  })
+ 
+   // Filtrar ventas por rango de fechas seleccionado usando el campo 'fecha' de Firestore
+   const ventasFiltradas = ventas.filter(venta => {
+@@ -210,22 +230,15 @@ const Dashboard = () => {
+     // Comparar fechas en formato YYYY-MM-DD (comparaci├│n lexicogr├ífica funciona para este formato)
+     const estaEnRango = fechaVenta >= fechaInicio && fechaVenta <= fechaFin
+     
+-    // Log para debugging - mostrar informaci├│n ├║til
+-    if (process.env.NODE_ENV === 'development') {
+-      if (ventas.length > 0 && ventas.indexOf(venta) === 0) {
+-        console.log('­ƒöì Filtro de fechas:', {
+-          fechaVenta,
+-          fechaInicio,
+-          fechaFin,
+-          estaEnRango,
+-          totalVentas: ventas.length,
+-          ventasFiltradas: ventas.filter(v => {
+-            const f = typeof v.fecha === 'string' ? v.fecha.split('T')[0] : v.fecha
+-            return f >= fechaInicio && f <= fechaFin
+-          }).length
+-        })
+-      }
+-    }
++    // Log detallado para debugging - mostrar TODAS las ventas que se est├ín evaluando
++    console.log(`­ƒöì Evaluando venta ${venta.id}:`, {
++      fechaVenta,
++      fechaInicio,
++      fechaFin,
++      comparacion: `${fechaVenta} >= ${fechaInicio} = ${fechaVenta >= fechaInicio}, ${fechaVenta} <= ${fechaFin} = ${fechaVenta <= fechaFin}`,
++      estaEnRango,
++      total: venta.total
++    })
+     
+     return estaEnRango
+   })
+@@ -300,19 +313,23 @@ const Dashboard = () => {
+   const totalCompras = 0 // Por ahora no hay compras
+ 
+   // Log para debugging - mostrar informaci├│n del rango y totales
+-  if (process.env.NODE_ENV === 'development') {
+-    console.log('­ƒôè Resumen de ventas filtradas:', {
+-      fechaInicio,
+-      fechaFin,
+-      totalVentasEnRango: ventasFiltradas.length,
+-      totalMonto: totalVentas,
+-      ventas: ventasFiltradas.map(v => ({
+-        id: v.id,
+-        fecha: v.fecha,
+-        total: v.total
+-      }))
+-    })
+-  }
++  console.log('­ƒôè Resumen de ventas filtradas:', {
++    fechaInicio,
++    fechaFin,
++    totalVentasEnRango: ventasFiltradas.length,
++    totalMonto: totalVentas,
++    totalVentasEnBD: ventas.length,
++    ventasFiltradas: ventasFiltradas.map(v => ({
++      id: v.id,
++      fecha: v.fecha,
++      total: v.total
++    })),
++    todasLasVentas: ventas.map(v => ({
++      id: v.id,
++      fecha: v.fecha,
++      total: v.total
++    }))
++  })
+ 
+   const ventasComprasData = [
+     { tipo: 'Ventas', monto: convertValue(totalVentas), color: '#f59e0b' },
+
+commit cbed5fe773b6513bca79e4bf1f4f966670367fcc
+Author: cubico-fast <jeampier@niuspace-com.net>
+Date:   Tue Dec 2 02:40:16 2025 -0500
+
+    Fix: Eliminar datos mock del Dashboard - Ahora muestra datos reales (0 cuando no hay ventas, totales reales cuando s├¡ hay)
+
+diff --git a/src/pages/Dashboard.jsx b/src/pages/Dashboard.jsx
+index 356fb8d..02fbead 100644
+--- a/src/pages/Dashboard.jsx
++++ b/src/pages/Dashboard.jsx
+@@ -210,15 +210,19 @@ const Dashboard = () => {
+     // Comparar fechas en formato YYYY-MM-DD (comparaci├│n lexicogr├ífica funciona para este formato)
+     const estaEnRango = fechaVenta >= fechaInicio && fechaVenta <= fechaFin
+     
+-    // Log para debugging (comentar en producci├│n si es necesario)
++    // Log para debugging - mostrar informaci├│n ├║til
+     if (process.env.NODE_ENV === 'development') {
+       if (ventas.length > 0 && ventas.indexOf(venta) === 0) {
+-        console.log('Filtro de fechas:', {
++        console.log('­ƒöì Filtro de fechas:', {
+           fechaVenta,
+           fechaInicio,
+           fechaFin,
+           estaEnRango,
+-          totalVentas: ventas.length
++          totalVentas: ventas.length,
++          ventasFiltradas: ventas.filter(v => {
++            const f = typeof v.fecha === 'string' ? v.fecha.split('T')[0] : v.fecha
++            return f >= fechaInicio && f <= fechaFin
++          }).length
+         })
+       }
+     }
+@@ -253,14 +257,7 @@ const Dashboard = () => {
+     .sort((a, b) => b.ventas - a.ventas)
+     .slice(0, 5) // Top 5 vendedores
+ 
+-  // Si no hay datos, mostrar datos de ejemplo
+-  if (ventasPorVendedorData.length === 0) {
+-    ventasPorVendedorData = [
+-      { nombre: 'VENDEDOR 1', ventas: convertValue(50000) },
+-      { nombre: 'VENDEDOR 2', ventas: convertValue(10000) },
+-      { nombre: 'VENDEDOR 3', ventas: convertValue(5000) }
+-    ]
+-  }
++  // Mostrar datos reales siempre, incluso si est├ín vac├¡os (no mostrar datos mock)
+ 
+   // Calcular ventas por tipo de comprobante
+   const ventasPorTipo = {
+@@ -276,22 +273,17 @@ const Dashboard = () => {
+     ventasPorTipo['NV'] += parseFloat(venta.total) || 0
+   })
+ 
++  // Mostrar todos los tipos de comprobante con datos reales (incluso si son 0)
++  // Solo filtrar los que realmente tienen ventas para la gr├ífica
+   let ventasPorTipoData = [
+     { tipo: 'NV', ventas: convertValue(ventasPorTipo.NV), color: '#10b981' },
+     { tipo: 'FA', ventas: convertValue(ventasPorTipo.FA), color: '#0ea5e9' },
+     { tipo: 'BO', ventas: convertValue(ventasPorTipo.BO), color: '#f59e0b' },
+     { tipo: 'NC', ventas: convertValue(ventasPorTipo.NC), color: '#ef4444' },
+     { tipo: 'ND', ventas: convertValue(ventasPorTipo.ND), color: '#8b5cf6' }
+-  ].filter(item => item.ventas > 0)
+-
+-  // Si no hay datos, mostrar datos de ejemplo
+-  if (ventasPorTipoData.length === 0) {
+-    ventasPorTipoData = [
+-      { tipo: 'NV', ventas: convertValue(58346.24), color: '#10b981' },
+-      { tipo: 'FA', ventas: convertValue(15000), color: '#0ea5e9' },
+-      { tipo: 'BO', ventas: convertValue(5000), color: '#f59e0b' }
+-    ]
+-  }
++  ].filter(item => item.ventas > 0) // Solo mostrar tipos con ventas > 0
++
++  // No mostrar datos mock - siempre mostrar datos reales (incluso si est├ín vac├¡os)
+ 
+   // Calcular totales por tipo de comprobante (solo del rango seleccionado)
+   const resumenComprobantes = [
+@@ -303,9 +295,25 @@ const Dashboard = () => {
+   ]
+ 
+   // Calcular ventas y compras totales (solo del rango seleccionado)
++  // Usar siempre los datos reales filtrados por fecha
+   const totalVentas = ventasFiltradas.reduce((sum, v) => sum + (parseFloat(v.total) || 0), 0)
+   const totalCompras = 0 // Por ahora no hay compras
+ 
++  // Log para debugging - mostrar informaci├│n del rango y totales
++  if (process.env.NODE_ENV === 'development') {
++    console.log('­ƒôè Resumen de ventas filtradas:', {
++      fechaInicio,
++      fechaFin,
++      totalVentasEnRango: ventasFiltradas.length,
++      totalMonto: totalVentas,
++      ventas: ventasFiltradas.map(v => ({
++        id: v.id,
++        fecha: v.fecha,
++        total: v.total
++      }))
++    })
++  }
++
+   const ventasComprasData = [
+     { tipo: 'Ventas', monto: convertValue(totalVentas), color: '#f59e0b' },
+     { tipo: 'Compras', monto: convertValue(totalCompras), color: '#0ea5e9' }
+
+commit 171a3a34a438fa6700663950044ed38984c1b49c
+Author: cubico-fast <jeampier@niuspace-com.net>
+Date:   Tue Dec 2 02:33:34 2025 -0500
+
+    Fix: Gr├ífica de ventas ahora respeta el campo 'fecha' de Firestore - Mejoras en normalizaci├│n y filtrado de fechas
+
+diff --git a/src/pages/Dashboard.jsx b/src/pages/Dashboard.jsx
+index 9b58ad9..356fb8d 100644
+--- a/src/pages/Dashboard.jsx
++++ b/src/pages/Dashboard.jsx
+@@ -173,23 +173,57 @@ const Dashboard = () => {
+     return () => clearInterval(interval)
+   }, [])
+ 
+-  // Filtrar ventas por rango de fechas seleccionado
++  // Filtrar ventas por rango de fechas seleccionado usando el campo 'fecha' de Firestore
+   const ventasFiltradas = ventas.filter(venta => {
+-    if (!venta.fecha) return false
++    // Usar el campo 'fecha' que se guarda en Firestore, NO createdAt ni updatedAt
++    if (!venta.fecha) {
++      console.warn('Venta sin campo fecha:', venta.id)
++      return false
++    }
++    
+     // Normalizar la fecha de la venta (puede venir en diferentes formatos)
+     let fechaVenta = venta.fecha
++    
++    // Si es string, asegurarse de que est├® en formato YYYY-MM-DD
+     if (typeof fechaVenta === 'string') {
+-      // Si es string, tomar solo la parte de la fecha (YYYY-MM-DD)
+-      fechaVenta = fechaVenta.split('T')[0]
++      // Si tiene hora (formato ISO), tomar solo la parte de la fecha
++      if (fechaVenta.includes('T')) {
++        fechaVenta = fechaVenta.split('T')[0]
++      }
++      // Si ya est├í en formato YYYY-MM-DD, mantenerlo as├¡
++      // Validar formato b├ísico (debe tener al menos YYYY-MM-DD)
++      if (!/^\d{4}-\d{2}-\d{2}/.test(fechaVenta)) {
++        console.warn('Formato de fecha inv├ílido:', fechaVenta, 'en venta:', venta.id)
++        return false
++      }
+     } else if (fechaVenta?.toDate) {
+-      // Si es un Timestamp de Firestore
++      // Si es un Timestamp de Firestore (no deber├¡a pasar si se guarda como string)
+       fechaVenta = fechaVenta.toDate().toISOString().split('T')[0]
+     } else if (fechaVenta instanceof Date) {
+       // Si es un objeto Date
+       fechaVenta = fechaVenta.toISOString().split('T')[0]
++    } else {
++      console.warn('Tipo de fecha no reconocido:', typeof fechaVenta, 'en venta:', venta.id)
++      return false
+     }
+-    // Comparar fechas en formato YYYY-MM-DD
+-    return fechaVenta >= fechaInicio && fechaVenta <= fechaFin
++    
++    // Comparar fechas en formato YYYY-MM-DD (comparaci├│n lexicogr├ífica funciona para este formato)
++    const estaEnRango = fechaVenta >= fechaInicio && fechaVenta <= fechaFin
++    
++    // Log para debugging (comentar en producci├│n si es necesario)
++    if (process.env.NODE_ENV === 'development') {
++      if (ventas.length > 0 && ventas.indexOf(venta) === 0) {
++        console.log('Filtro de fechas:', {
++          fechaVenta,
++          fechaInicio,
++          fechaFin,
++          estaEnRango,
++          totalVentas: ventas.length
++        })
++      }
++    }
++    
++    return estaEnRango
+   })
+ 
+   // Calcular estad├¡sticas de comprobantes (solo para el rango seleccionado)
+
+commit dcb6899f295df2b26e88c4f3f1d0be667462adbf
+Author: cubico-fast <jeampier@niuspace-com.net>
+Date:   Tue Dec 2 02:27:22 2025 -0500
+
+    Feat: Mejoras en selector de fechas del Dashboard - Selecci├│n autom├ítica desde inicio del mes, validaci├│n de fechas futuras y reinicio al cambiar de mes
+
+diff --git a/src/pages/Dashboard.jsx b/src/pages/Dashboard.jsx
+index 0510afc..9b58ad9 100644
+--- a/src/pages/Dashboard.jsx
++++ b/src/pages/Dashboard.jsx
+@@ -26,7 +26,7 @@ import { format, startOfMonth, endOfMonth, addMonths, subMonths, startOfWeek, en
+ import { es } from 'date-fns/locale'
+ 
+ // Componente de Calendario Mensual
+-const CalendarMonth = ({ month, fechaInicio, fechaFin, onDateClick }) => {
++const CalendarMonth = ({ month, fechaInicio, fechaFin, onDateClick, currentDate }) => {
+   const monthStart = startOfMonth(month)
+   const monthEnd = endOfMonth(month)
+   const calendarStart = startOfWeek(monthStart, { weekStartsOn: 0 })
+@@ -50,6 +50,13 @@ const CalendarMonth = ({ month, fechaInicio, fechaFin, onDateClick }) => {
+     return isSameDay(date, fechaFin)
+   }
+ 
++  const isFutureDate = (date) => {
++    if (!currentDate) return false
++    const hoy = new Date(currentDate)
++    hoy.setHours(23, 59, 59, 999)
++    return date > hoy
++  }
++
+   return (
+     <div className="w-full">
+       <div className="grid grid-cols-7 gap-1 mb-2">
+@@ -65,18 +72,21 @@ const CalendarMonth = ({ month, fechaInicio, fechaFin, onDateClick }) => {
+           const inRange = isInRange(day)
+           const isStart = isStartDate(day)
+           const isEnd = isEndDate(day)
++          const isFuture = isFutureDate(day)
+ 
+           return (
+             <button
+               key={idx}
+-              onClick={() => onDateClick(day)}
++              onClick={() => !isFuture && onDateClick(day)}
++              disabled={isFuture}
+               className={`
+                 h-10 text-sm rounded-lg transition-colors
+-                ${!isCurrentMonth ? 'text-gray-300' : 'text-gray-900 hover:bg-gray-100'}
++                ${!isCurrentMonth ? 'text-gray-300' : isFuture ? 'text-gray-300 cursor-not-allowed opacity-50' : 'text-gray-900 hover:bg-gray-100'}
+                 ${inRange ? 'bg-blue-100' : ''}
+                 ${isStart ? 'bg-blue-600 text-white font-semibold' : ''}
+                 ${isEnd ? 'bg-blue-600 text-white font-semibold' : ''}
+                 ${isStart && isEnd ? 'rounded-full' : ''}
++                ${isFuture ? 'cursor-not-allowed' : 'cursor-pointer'}
+               `}
+             >
+               {format(day, 'd')}
+@@ -111,6 +121,7 @@ const Dashboard = () => {
+   const [tempFechaFin, setTempFechaFin] = useState(null)
+   const [currentMonthLeft, setCurrentMonthLeft] = useState(new Date())
+   const [currentMonthRight, setCurrentMonthRight] = useState(addMonths(new Date(), 1))
++  const [lastSelectedMonth, setLastSelectedMonth] = useState(null)
+   const [selectingStart, setSelectingStart] = useState(true)
+   const calendarRef = useRef(null)
+   
+@@ -485,7 +496,16 @@ const Dashboard = () => {
+                 <div className="flex-1 min-w-0">
+                   <div className="flex items-center justify-between mb-4">
+                     <button
+-                      onClick={() => setCurrentMonthLeft(subMonths(currentMonthLeft, 1))}
++                      onClick={() => {
++                        const nuevoMesIzq = subMonths(currentMonthLeft, 1)
++                        const nuevoMesDer = subMonths(currentMonthRight, 1)
++                        setCurrentMonthLeft(nuevoMesIzq)
++                        setCurrentMonthRight(nuevoMesDer)
++                        // Reiniciar fechas temporales cuando cambia el mes
++                        setTempFechaInicio(null)
++                        setTempFechaFin(null)
++                        setLastSelectedMonth(null)
++                      }}
+                       className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                     >
+                       <ChevronLeft size={20} />
+@@ -495,8 +515,14 @@ const Dashboard = () => {
+                     </h4>
+                     <button
+                       onClick={() => {
+-                        setCurrentMonthLeft(addMonths(currentMonthLeft, 1))
+-                        setCurrentMonthRight(addMonths(currentMonthRight, 1))
++                        const nuevoMesIzq = addMonths(currentMonthLeft, 1)
++                        const nuevoMesDer = addMonths(currentMonthRight, 1)
++                        setCurrentMonthLeft(nuevoMesIzq)
++                        setCurrentMonthRight(nuevoMesDer)
++                        // Reiniciar fechas temporales cuando cambia el mes
++                        setTempFechaInicio(null)
++                        setTempFechaFin(null)
++                        setLastSelectedMonth(null)
+                       }}
+                       className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                     >
+@@ -507,16 +533,30 @@ const Dashboard = () => {
+                     month={currentMonthLeft}
+                     fechaInicio={tempFechaInicio ? new Date(tempFechaInicio + 'T00:00:00') : null}
+                     fechaFin={tempFechaFin ? new Date(tempFechaFin + 'T00:00:00') : null}
++                    currentDate={currentDate}
+                     onDateClick={(date) => {
++                      // Validar que la fecha no sea futura
++                      const hoy = new Date()
++                      hoy.setHours(23, 59, 59, 999) // Fin del d├¡a actual
++                      if (date > hoy) {
++                        return // No permitir seleccionar fechas futuras
++                      }
++
+                       const dateStr = format(date, 'yyyy-MM-dd')
+-                      if (selectingStart || !tempFechaInicio || dateStr < tempFechaInicio) {
+-                        setTempFechaInicio(dateStr)
+-                        setTempFechaFin(null)
+-                        setSelectingStart(false)
+-                      } else {
+-                        setTempFechaFin(dateStr)
+-                        setSelectingStart(true)
++                      const inicioMes = startOfMonth(date)
++                      const inicioMesStr = format(inicioMes, 'yyyy-MM-dd')
++                      
++                      // Siempre establecer desde el inicio del mes hasta la fecha seleccionada
++                      setTempFechaInicio(inicioMesStr)
++                      setTempFechaFin(dateStr)
++                      setSelectingStart(true)
++                      
++                      // Detectar cambio de mes para reiniciar valores
++                      const mesSeleccionado = format(date, 'yyyy-MM')
++                      if (lastSelectedMonth && lastSelectedMonth !== mesSeleccionado) {
++                        // El mes cambi├│, los valores se reiniciar├ín autom├íticamente al aplicar
+                       }
++                      setLastSelectedMonth(mesSeleccionado)
+                     }}
+                   />
+                 </div>
+@@ -526,8 +566,14 @@ const Dashboard = () => {
+                   <div className="flex items-center justify-between mb-4">
+                     <button
+                       onClick={() => {
+-                        setCurrentMonthLeft(subMonths(currentMonthLeft, 1))
+-                        setCurrentMonthRight(subMonths(currentMonthRight, 1))
++                        const nuevoMesIzq = subMonths(currentMonthLeft, 1)
++                        const nuevoMesDer = subMonths(currentMonthRight, 1)
++                        setCurrentMonthLeft(nuevoMesIzq)
++                        setCurrentMonthRight(nuevoMesDer)
++                        // Reiniciar fechas temporales cuando cambia el mes
++                        setTempFechaInicio(null)
++                        setTempFechaFin(null)
++                        setLastSelectedMonth(null)
+                       }}
+                       className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                     >
+@@ -537,7 +583,16 @@ const Dashboard = () => {
+                       {format(currentMonthRight, 'MMMM yyyy', { locale: es })}
+                     </h4>
+                     <button
+-                      onClick={() => setCurrentMonthRight(addMonths(currentMonthRight, 1))}
++                      onClick={() => {
++                        const nuevoMesDer = addMonths(currentMonthRight, 1)
++                        const nuevoMesIzq = addMonths(currentMonthLeft, 1)
++                        setCurrentMonthRight(nuevoMesDer)
++                        setCurrentMonthLeft(nuevoMesIzq)
++                        // Reiniciar fechas temporales cuando cambia el mes
++                        setTempFechaInicio(null)
++                        setTempFechaFin(null)
++                        setLastSelectedMonth(null)
++                      }}
+                       className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                     >
+                       <ChevronRight size={20} />
+@@ -547,16 +602,30 @@ const Dashboard = () => {
+                     month={currentMonthRight}
+                     fechaInicio={tempFechaInicio ? new Date(tempFechaInicio + 'T00:00:00') : null}
+                     fechaFin={tempFechaFin ? new Date(tempFechaFin + 'T00:00:00') : null}
++                    currentDate={currentDate}
+                     onDateClick={(date) => {
++                      // Validar que la fecha no sea futura
++                      const hoy = new Date()
++                      hoy.setHours(23, 59, 59, 999) // Fin del d├¡a actual
++                      if (date > hoy) {
++                        return // No permitir seleccionar fechas futuras
++                      }
++
+                       const dateStr = format(date, 'yyyy-MM-dd')
+-                      if (selectingStart || !tempFechaInicio || dateStr < tempFechaInicio) {
+-                        setTempFechaInicio(dateStr)
+-                        setTempFechaFin(null)
+-                        setSelectingStart(false)
+-                      } else {
+-                        setTempFechaFin(dateStr)
+-                        setSelectingStart(true)
++                      const inicioMes = startOfMonth(date)
++                      const inicioMesStr = format(inicioMes, 'yyyy-MM-dd')
++                      
++                      // Siempre establecer desde el inicio del mes hasta la fecha seleccionada
++                      setTempFechaInicio(inicioMesStr)
++                      setTempFechaFin(dateStr)
++                      setSelectingStart(true)
++                      
++                      // Detectar cambio de mes para reiniciar valores
++                      const mesSeleccionado = format(date, 'yyyy-MM')
++                      if (lastSelectedMonth && lastSelectedMonth !== mesSeleccionado) {
++                        // El mes cambi├│, los valores se reiniciar├ín autom├íticamente al aplicar
+                       }
++                      setLastSelectedMonth(mesSeleccionado)
+                     }}
+                   />
+                 </div>
+@@ -582,6 +651,15 @@ const Dashboard = () => {
+                       } else {
+                         setFechaFin(tempFechaInicio)
+                       }
++                      
++                      // Detectar cambio de mes y reiniciar valores si es necesario
++                      const mesActual = format(new Date(tempFechaInicio), 'yyyy-MM')
++                      if (lastSelectedMonth && lastSelectedMonth !== mesActual) {
++                        // Mes cambi├│, los valores se reiniciar├ín autom├íticamente porque las fechas cambiaron
++                        setLastSelectedMonth(mesActual)
++                      } else if (!lastSelectedMonth) {
++                        setLastSelectedMonth(mesActual)
++                      }
+                     }
+                     setShowCalendar(false)
+                     setSelectingStart(true)

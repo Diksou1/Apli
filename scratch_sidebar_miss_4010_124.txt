@@ -1,0 +1,5 @@
+=== OLD ===
+const Sidebar = ({ isOpen, setIsOpen, isMobile = false }) => {
+
+=== NEW ===
+const Sidebar = ({ isOpen, setIsOpen, isMobile = false, openMobileAccountPicker = false, onMobileAccountPickerOpened }) => {

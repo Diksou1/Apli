@@ -1,0 +1,6 @@
+const fs = require('fs')
+const s = fs.readFileSync('dist/assets/index-apli-main-classic.js', 'utf8')
+console.log('---Jx helper---')
+console.log(s.slice(836900, 837750))
+console.log('\n---sidebar 1085000---')
+console.log(s.slice(1085000, 1085600))

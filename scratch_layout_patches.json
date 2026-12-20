@@ -1,0 +1,72 @@
+[
+  {
+    "line": 4010,
+    "old": "  const [showAIChat, setShowAIChat] = useState(false)",
+    "neu": "  const [showAIChat, setShowAIChat] = useState(false)\n  const [openMobileAccountPicker, setOpenMobileAccountPicker] = useState(false)"
+  },
+  {
+    "line": 4010,
+    "old": "        <Sidebar isOpen={sidebarOpen} setIsOpen={setSidebarOpen} isMobile={!isDesktop} />\n      )}\n      {/* Sidebar fixed para móvil (abierto o cerrado) - siempre clickeable cuando está abierto */}\n      {!sidebarInFlexLayout && (\n        <Sidebar isOpen={sidebarOpen} setIsOpen={setSidebarOpen} isMobile={!isDesktop} />",
+    "neu": "        <Sidebar isOpen={sidebarOpen} setIsOpen={setSidebarOpen} isMobile={!isDesktop} />\n      )}\n      {/* Sidebar fixed para móvil (abierto o cerrado) - siempre clickeable cuando está abierto */}\n      {!sidebarInFlexLayout && (\n        <Sidebar\n          isOpen={sidebarOpen}\n          setIsOpen={setSidebarOpen}\n          isMobile={!isDesktop}\n          openMobileAccountPicker={openMobileAccountPicker}\n          onMobileAccountPickerOpened={() => setOpenMobileAccountPicker(false)}\n        />"
+  },
+  {
+    "line": 4010,
+    "old": "      <MobileBottomNav isVisible={!isDesktop && !isScrollingDown} />",
+    "neu": "      <MobileBottomNav\n        isVisible={!isDesktop && !isScrollingDown}\n        onAccountClick={() => {\n          setSidebarOpen(true)\n          setOpenMobileAccountPicker(true)\n        }}\n      />"
+  },
+  {
+    "line": 4021,
+    "old": "import MobileBottomNav from './MobileBottomNav'",
+    "neu": "import MobileBottomNav from './MobileBottomNav'\nimport MobileStoreAccountSheet from './MobileStoreAccountSheet'"
+  },
+  {
+    "line": 4021,
+    "old": "  const [openMobileAccountPicker, setOpenMobileAccountPicker] = useState(false)",
+    "neu": "  const [openMobileAccountPicker, setOpenMobileAccountPicker] = useState(false)\n  const [storeAccountSheetOpen, setStoreAccountSheetOpen] = useState(false)"
+  },
+  {
+    "line": 4021,
+    "old": "      <MobileBottomNav\n        isVisible={!isDesktop && !isScrollingDown}\n        onAccountClick={() => {\n          setSidebarOpen(true)\n          setOpenMobileAccountPicker(true)\n        }}\n      />",
+    "neu": "      <MobileBottomNav\n        isVisible={!isDesktop && !isScrollingDown}\n        onAccountClick={() => setStoreAccountSheetOpen(true)}\n      />\n\n      <MobileStoreAccountSheet\n        isOpen={storeAccountSheetOpen}\n        onClose={() => setStoreAccountSheetOpen(false)}\n        onSwitchAccount={() => {\n          setStoreAccountSheetOpen(false)\n          setSidebarOpen(true)\n          setOpenMobileAccountPicker(true)\n        }}\n      />"
+  },
+  {
+    "line": 4064,
+    "old": "import MobileStoreAccountSheet from './MobileStoreAccountSheet'",
+    "neu": "import MobileStoreAccountSheet from './MobileStoreAccountSheet'"
+  },
+  {
+    "line": 4064,
+    "old": "          <Header \n            toggleSidebar={() => setSidebarOpen(!sidebarOpen)} \n            toggleAIChat={() => setShowAIChat(!showAIChat)}\n            showAIChat={showAIChat}\n            sidebarOpen={sidebarOpen}\n          />",
+    "neu": "          <Header \n            toggleSidebar={() => setSidebarOpen(!sidebarOpen)} \n            toggleAIChat={() => setShowAIChat(!showAIChat)}\n            showAIChat={showAIChat}\n            sidebarOpen={sidebarOpen}\n            onOpenStoreEditor={() => setStoreAccountSheetOpen(true)}\n          />"
+  },
+  {
+    "line": 4064,
+    "old": "      <MobileStoreAccountSheet\n        isOpen={storeAccountSheetOpen}\n        onClose={() => setStoreAccountSheetOpen(false)}\n        onSwitchAccount={() => {\n          setStoreAccountSheetOpen(false)\n          setSidebarOpen(true)\n          setOpenMobileAccountPicker(true)\n        }}\n      />",
+    "neu": "      <MobileStoreAccountSheet\n        isOpen={storeAccountSheetOpen}\n        onClose={() => setStoreAccountSheetOpen(false)}\n        variant={isDesktop ? 'modal' : 'sheet'}\n        onSwitchAccount={() => {\n          setStoreAccountSheetOpen(false)\n          setSidebarOpen(true)\n          setOpenMobileAccountPicker(true)\n        }}\n      />"
+  },
+  {
+    "line": 4160,
+    "old": "import MobileStoreAccountSheet from './MobileStoreAccountSheet'",
+    "neu": "import MobileStoreAccountSheet from './MobileStoreAccountSheet'\nimport { useViewportLayout } from '../hooks/useViewportLayout'"
+  },
+  {
+    "line": 4160,
+    "old": "  // Sidebar cerrado por defecto en móvil, abierto en desktop\n  const [sidebarOpen, setSidebarOpen] = useState(() => {\n    if (typeof window !== 'undefined') {\n      return window.innerWidth >= 1024\n    }\n    return true\n  })\n\n  const [isDesktop, setIsDesktop] = useState(() => {\n    if (typeof window !== 'undefined') {\n      return window.innerWidth >= 1024\n    }\n    return true\n  })\n\n  // Actualizar estado del sidebar cuando cambia el tamaño de la ventana\n  useEffect(() => {\n    const handleResize = () => {\n      const desktop = window.innerWidth >= 1024\n      setIsDesktop(desktop)\n      if (desktop) {\n        setSidebarOpen(true)\n      } else {\n        setSidebarOpen(false)\n      }\n    }\n\n    window.addEventListener('resize', handleResize)\n    return () => window.removeEventListener('resize', handleResize)\n  }, [])",
+    "neu": "  const { isDesktop: viewportDesktop, isLandscapeShort } = useViewportLayout()\n\n  // Sidebar cerrado por defecto en móvil, abierto en desktop\n  const [sidebarOpen, setSidebarOpen] = useState(() => {\n    if (typeof window !== 'undefined') {\n      return window.innerWidth >= 1024\n    }\n    return true\n  })\n\n  const [isDesktop, setIsDesktop] = useState(() => {\n    if (typeof window !== 'undefined') {\n      return window.innerWidth >= 1024\n    }\n    return true\n  })\n\n  useEffect(() => {\n    setIsDesktop(viewportDesktop)\n    if (viewportDesktop) {\n      setSidebarOpen(true)\n    }\n  }, [viewportDesktop])"
+  },
+  {
+    "line": 4160,
+    "old": "        <main\n          className=\"flex-1 overflow-y-auto overflow-x-hidden w-full\"\n          onScroll={handleScroll}\n          style={{\n            width: '100%',\n            maxWidth: '100%',\n            minWidth: 0,\n            boxSizing: 'border-box',\n            paddingLeft: isDesktop ? '2.8rem' : '1rem',\n            paddingRight: isDesktop ? '2.5rem' : '1rem',\n            paddingTop: '0.5rem',\n            paddingBottom: '0.5rem'\n          }}\n        >",
+    "neu": "        <main\n          className={`flex-1 overflow-y-auto overflow-x-hidden w-full ${!isDesktop ? 'layout-main-mobile pb-[4.5rem]' : ''}`}\n          onScroll={handleScroll}\n          style={{\n            width: '100%',\n            maxWidth: '100%',\n            minWidth: 0,\n            boxSizing: 'border-box',\n            paddingLeft: isDesktop ? '2.8rem' : '1rem',\n            paddingRight: isDesktop ? '2.5rem' : '1rem',\n            paddingTop: '0.5rem',\n            paddingBottom: isDesktop ? '0.5rem' : undefined\n          }}\n        >"
+  },
+  {
+    "line": 4160,
+    "old": "      <MobileStoreAccountSheet\n        isOpen={storeAccountSheetOpen}\n        onClose={() => setStoreAccountSheetOpen(false)}\n        variant={isDesktop ? 'modal' : 'sheet'}",
+    "neu": "      <MobileStoreAccountSheet\n        isOpen={storeAccountSheetOpen}\n        onClose={() => setStoreAccountSheetOpen(false)}\n        variant={isDesktop ? 'modal' : (isLandscapeShort ? 'modal' : 'sheet')}"
+  },
+  {
+    "line": 4163,
+    "old": "  useEffect(() => {\n    setIsDesktop(viewportDesktop)\n    if (viewportDesktop) {\n      setSidebarOpen(true)\n    }\n  }, [viewportDesktop])",
+    "neu": "  useEffect(() => {\n    setIsDesktop(viewportDesktop)\n    if (viewportDesktop) {\n      setSidebarOpen(true)\n    } else {\n      setSidebarOpen(false)\n    }\n  }, [viewportDesktop])"
+  }
+]

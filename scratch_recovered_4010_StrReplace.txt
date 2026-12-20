@@ -1,0 +1,8 @@
+  const [showMobileAccountPicker, setShowMobileAccountPicker] = useState(false)
+
+  useEffect(() => {
+    if (openMobileAccountPicker && isMobile) {
+      setShowMobileAccountPicker(true)
+      onMobileAccountPickerOpened?.()
+    }
+  }, [openMobileAccountPicker, isMobile, onMobileAccountPickerOpened])

@@ -1,0 +1,40 @@
+rules_version = '2';
+
+// Muro multiempresa para archivos.
+// Las imágenes se pueden ver por URL (catálogo, WhatsApp, PDF), pero nadie puede listar
+// carpetas, y solo la empresa dueña de la carpeta puede subir o borrar.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isOwner() {
+      return request.auth != null && request.auth.token.platformOwner == true;
+    }
+
+    function isMine(companyId) {
+      return request.auth != null
+        && request.auth.token.companyIds is list
+        && companyId in request.auth.token.companyIds;
+    }
+
+    function isSmallImage() {
+      return request.resource.size < 5 * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    // Lectura por URL directa; listar carpetas está prohibido.
+    match /{allPaths=**} {
+      allow get: if true;
+      allow list: if false;
+      allow write: if false;
+    }
+
+    // Carpetas por empresa: {carpeta}/{companyId}/...
+    match /{folder}/{companyId}/{rest=**} {
+      allow create, update: if folder in ['product_images', 'company_logos', 'store_logos', 'profile_photos', 'cobros_avatars']
+        && (isMine(companyId) || isOwner())
+        && isSmallImage();
+      allow delete: if folder in ['product_images', 'company_logos', 'store_logos', 'profile_photos', 'cobros_avatars']
+        && (isMine(companyId) || isOwner());
+    }
+  }
+}

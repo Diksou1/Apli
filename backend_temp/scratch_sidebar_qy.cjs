@@ -1,0 +1,10 @@
+const fs = require('fs')
+const s = fs.readFileSync('dist/assets/index-apli-main-classic.js', 'utf8')
+const i = 967246
+console.log(s.slice(i - 500, i + 200))
+console.log('\n--- QY def ---')
+const d = s.indexOf('QY=(t,e="total")')
+console.log(s.slice(d, d + 120))
+console.log('\n--- Gge ---')
+const g = s.indexOf('Gge=(')
+console.log(s.slice(g, g + 400))

@@ -1,0 +1,36 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    
+    // Reglas para fotos de perfil y logos de empresa (Permitimos subida y eliminacion sin Auth de Firebase)
+    match /profile_photos/{userId}/{allPaths=**} {
+      allow read: if true;
+      allow delete: if true;
+      allow write: if request.resource.size < 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+    }
+    
+    match /company_logos/{companyId}/{allPaths=**} {
+      allow read: if true;
+      allow delete: if true;
+      allow write: if request.resource.size < 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+    }
+
+    match /store_logos/{storeId}/{allPaths=**} {
+      allow read: if true;
+      allow delete: if true;
+      allow write: if request.resource.size < 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+    }
+
+    // Regla general para otros archivos de imagen
+    match /{allPaths=**} {
+      allow read: if true;
+      allow delete: if true;
+      allow write: if request.resource.size < 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+    }
+  }
+}
+

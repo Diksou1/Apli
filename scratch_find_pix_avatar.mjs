@@ -1,0 +1,10 @@
+import fs from 'fs'
+const c = fs.readFileSync('public/assets/index-apli-main-classic.js', 'utf8')
+const i = c.indexOf('Pregunta lo que quieras')
+const chunk = c.slice(Math.max(0, i - 9000), i + 500)
+const j = chunk.indexOf('role==="user"?a.jsx(nh')
+console.log('avatar idx', j)
+console.log(chunk.slice(j - 200, j + 250))
+const k = chunk.lastIndexOf('Qt()')
+console.log('Qt near', k)
+console.log(chunk.slice(Math.max(0, k - 80), k + 200))

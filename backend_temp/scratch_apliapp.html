@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/apli_logo.png" />
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes, viewport-fit=cover, shrink-to-fit=no" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <style>
+    /* Forzar viewport inmediatamente antes de que cargue React */
+    html,
+    body {
+      width: 100% !important;
+      max-width: 100% !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow-x: hidden !important;
+      box-sizing: border-box !important;
+    }
+
+    * {
+      box-sizing: border-box !important;
+    }
+
+    input[type="number"]::-webkit-outer-spin-button,
+    input[type="number"]::-webkit-inner-spin-button {
+      -webkit-appearance: none !important;
+      appearance: none !important;
+      margin: 0 !important;
+      display: none !important;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield !important;
+      appearance: textfield !important;
+    }
+
+    @keyframes apli-welcome-pop {
+      0% { opacity: 0; transform: scale(2.35) rotate(-10deg) translateY(-10px); filter: blur(8px); }
+      58% { opacity: 1; transform: scale(0.86) rotate(3deg) translateY(0); filter: blur(0); }
+      100% { opacity: 1; transform: scale(1) rotate(0) translateY(0); }
+    }
+    @keyframes apli-welcome-blink {
+      50% { opacity: 0; }
+    }
+    .apli-welcome-line {
+      font-size: 1.35rem;
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+      color: var(--color-text-secondary);
+    }
+    @media (min-width: 768px) {
+      .apli-welcome-line { font-size: 1.6rem; }
+    }
+    .apli-welcome-letter {
+      display: inline-block;
+      animation: apli-welcome-pop 0.34s cubic-bezier(0.16, 1.45, 0.32, 1) both;
+    }
+    .apli-welcome-name {
+      font-weight: 800;
+      color: var(--color-text);
+    }
+    .apli-welcome-caret {
+      display: none !important;
+    }
+
+    @media (max-width: 639px) {
+      .apli-cotiz-overlay {
+        align-items: flex-end !important;
+        padding: 0 !important;
+      }
+      .apli-cotiz-sheet {
+        max-width: 100% !important;
+        width: 100% !important;
+        max-height: 100dvh !important;
+        border-radius: 16px 16px 0 0 !important;
+        margin: 0 !important;
+      }
+      .apli-cotiz-sheet > div:first-child {
+        padding: 12px 14px !important;
+        border-radius: 16px 16px 0 0 !important;
+      }
+      .apli-cotiz-sheet h2 {
+        font-size: 1rem !important;
+        line-height: 1.25 !important;
+      }
+      .apli-cotiz-sheet > div:nth-child(2) {
+        padding: 14px !important;
+      }
+      .apli-cotiz-sheet table {
+        min-width: 520px;
+      }
+      .apli-cotiz-sheet .overflow-hidden {
+        overflow-x: auto !important;
+      }
+      .apli-cotiz-sheet > div:last-child {
+        display: flex !important;
+        flex-direction: column-reverse !important;
+        align-items: stretch !important;
+        gap: 8px !important;
+        padding: 12px 14px !important;
+      }
+      .apli-cotiz-sheet > div:last-child > div {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 100% !important;
+        gap: 8px !important;
+      }
+      .apli-cotiz-sheet > div:last-child button {
+        width: 100% !important;
+        justify-content: center !important;
+        min-height: 44px !important;
+      }
+      body.apli-xfer-page {
+        overflow-x: hidden;
+      }
+      .apli-xfer-page,
+      .apli-xfer-root {
+        overflow-x: hidden !important;
+        max-width: 100% !important;
+      }
+      .apli-xfer-results-head {
+        display: none !important;
+      }
+      .apli-xfer-row {
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: stretch !important;
+        gap: 6px !important;
+        padding: 12px 14px !important;
+        grid-template-columns: none !important;
+      }
+      .apli-xfer-row > div {
+        border-left: none !important;
+        padding: 0 !important;
+        min-width: 0 !important;
+      }
+      .apli-xfer-row > div:nth-child(2),
+      .apli-xfer-row > div:nth-child(3),
+      .apli-xfer-row > div:nth-child(4) {
+        padding-left: 22px !important;
+      }
+      .apli-xfer-row > div[data-label]::before {
+        content: attr(data-label) " · ";
+        font-size: 10px;
+        font-weight: 800;
+        letter-spacing: .04em;
+        text-transform: uppercase;
+        opacity: .5;
+      }
+      .apli-xfer-row button {
+        min-height: 36px !important;
+        padding: 6px 12px !important;
+      }
+      .apli-xfer-avail-head {
+        flex-wrap: wrap !important;
+        align-items: flex-start !important;
+        gap: 4px !important;
+      }
+      .apli-xfer-avail {
+        overflow-x: auto !important;
+        max-width: 100% !important;
+        -webkit-overflow-scrolling: touch;
+      }
+      .apli-xfer-avail table {
+        min-width: 480px;
+      }
+      .apli-xfer-tabs {
+        overflow-x: auto !important;
+      }
+      .apli-xfer-tabs button {
+        flex: 1 1 0 !important;
+        justify-content: center !important;
+        padding: 10px 6px !important;
+        font-size: 10px !important;
+        white-space: nowrap !important;
+        gap: 4px !important;
+      }
+      .apli-xfer-new-btn {
+        width: 100% !important;
+        justify-content: center !important;
+        min-height: 42px !important;
+      }
+      body.apli-xfer-page .grid.grid-cols-4 {
+        grid-template-columns: 1fr 1fr !important;
+      }
+      body.apli-xfer-page h1 + p,
+      body.apli-xfer-page button {
+        max-width: 100%;
+      }
+      .apli-xfer-modal-overlay {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: flex-end !important;
+        align-items: stretch !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: calc(4.85rem + env(safe-area-inset-bottom, 0px)) !important;
+        left: 0 !important;
+        right: 0 !important;
+        z-index: 80 !important;
+      }
+      .apli-xfer-modal {
+        max-width: 100% !important;
+        width: 100% !important;
+        margin: 0 !important;
+        max-height: calc(100dvh - 4.85rem - env(safe-area-inset-bottom, 0px)) !important;
+        border-radius: 16px 16px 0 0 !important;
+        align-self: stretch !important;
+      }
+      .apli-xfer-modal-footer {
+        position: sticky !important;
+        bottom: 0 !important;
+        z-index: 6 !important;
+        padding-bottom: 12px !important;
+      }
+      .apli-xfer-modal .grid.grid-cols-2,
+      .apli-xfer-modal .grid.grid-cols-1 {
+        grid-template-columns: 1fr !important;
+      }
+      .apli-xfer-modal .p-4,
+      .apli-xfer-modal .p-6,
+      .apli-xfer-modal .px-5 {
+        padding: 12px 14px !important;
+      }
+      .apli-xfer-modal h2 {
+        font-size: 1.15rem !important;
+        line-height: 1.25 !important;
+      }
+      .apli-xfer-modal input,
+      .apli-xfer-modal select {
+        min-height: 42px !important;
+      }
+      .apli-xfer-modal > div:last-child {
+        display: flex !important;
+        flex-direction: column-reverse !important;
+        gap: 8px !important;
+      }
+      .apli-xfer-modal > div:last-child button,
+      .apli-xfer-modal button {
+        min-height: 44px !important;
+      }
+      .apli-xfer-modal > div:last-child button {
+        width: 100% !important;
+        justify-content: center !important;
+      }
+      .apli-notif-mobile {
+        position: fixed !important;
+        left: 12px !important;
+        right: 12px !important;
+        top: 4.35rem !important;
+        width: auto !important;
+        max-width: none !important;
+        max-height: min(72vh, 28rem) !important;
+        z-index: 70 !important;
+        border-radius: 1rem !important;
+        box-shadow: 0 18px 40px rgba(0,0,0,.22) !important;
+      }
+      .apli-notif-empty { padding: 1.4rem 1.1rem !important; }
+      .apli-notif-empty svg {
+        width: 28px !important;
+        height: 28px !important;
+        margin-bottom: 0.4rem !important;
+      }
+      .apli-notif-empty-title {
+        font-weight: 600 !important;
+        font-size: 0.9rem !important;
+        color: var(--color-text, #111827) !important;
+      }
+      .apli-notif-empty-sub {
+        margin-top: 0.25rem !important;
+        font-size: 0.75rem !important;
+        color: var(--color-text-secondary, #6b7280) !important;
+      }
+    }
+
+    @media (min-width: 640px) {
+      .apli-xfer-modal-footer {
+        position: static !important;
+        bottom: auto !important;
+      }
+    }
+
+    /* Editor visual: recorrer toda la hoja A4 */
+    .editor-pdf-modal > .flex-1 { min-height: 0 !important; }
+    .editor-pdf-modal .editor-canvas-scroll,
+    .editor-pdf-modal .flex-1.flex.justify-center.overflow-auto {
+      min-height: 0 !important;
+      min-width: 0 !important;
+      align-items: flex-start !important;
+      overflow: auto !important;
+      overflow-y: scroll !important;
+      -webkit-overflow-scrolling: touch;
+    }
+    .editor-pdf-modal .canvas-documento { overflow: visible !important; }
+    .editor-pdf-modal .flex-1.flex.justify-center.overflow-auto > .relative {
+      overflow: visible !important;
+      padding-bottom: 80px !important;
+    }
+    button[title="Configurar diseño del PDF"] {
+      display: none !important;
+    }
+
+    /* Menú: texto visible (el sidebar tiene class text-white sobre fondo claro) */
+    .sidebar-gradient a,
+    .sidebar-gradient button,
+    .sidebar-gradient p,
+    .sidebar-gradient span,
+    #apli-nav-presentacion,
+    [data-apli-boleta-nav] {
+      color: #0f172a !important;
+      -webkit-text-fill-color: #0f172a !important;
+      opacity: 1 !important;
+    }
+    .sidebar-gradient a svg,
+    .sidebar-gradient button svg,
+    #apli-nav-presentacion svg,
+    [data-apli-boleta-nav] svg {
+      color: #0f172a !important;
+      stroke: #0f172a !important;
+    }
+    a[data-apli-one="1"],
+    a[data-apli-one="1"] span {
+      color: #0369a1 !important;
+      -webkit-text-fill-color: #0369a1 !important;
+      background-color: #e0f2fe !important;
+    }
+    /* Solo una opción: React no ve /ventas/boleta ni /presentacion */
+    body.apli-sb-lock .sidebar-gradient a,
+    body.apli-sb-lock .sidebar-gradient button {
+      background-color: transparent !important;
+      background-image: none !important;
+      box-shadow: none !important;
+    }
+    body.apli-sb-lock a[data-apli-one="1"] {
+      background-color: #e0f2fe !important;
+    }
+    /* Una sola capa: oculta React debajo de Boleta / Factura / Presentación */
+    body.apli-overlay-boleta main > *:not(#apli-boleta-root),
+    body.apli-overlay-factura main > *:not(#apli-factura-root),
+    body.apli-overlay-pres main > *:not(#apli-presentacion-page) {
+      display: none !important;
+    }
+    body.apli-overlay-boleta #apli-factura-root,
+    body.apli-overlay-boleta #apli-presentacion-page,
+    body.apli-overlay-factura #apli-boleta-root,
+    body.apli-overlay-factura #apli-presentacion-page,
+    body.apli-overlay-pres #apli-boleta-root,
+    body.apli-overlay-pres #apli-factura-root {
+      display: none !important;
+    }
+
+    #root {
+      width: 100% !important;
+      max-width: 100% !important;
+      min-width: 0 !important;
+      margin: 0 !important;
+      padding: 0 !important;
+    }
+
+    @media screen and (max-width: 768px) {
+      html {
+        font-size: 16px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        -webkit-text-size-adjust: 100% !important;
+        -ms-text-size-adjust: 100% !important;
+      }
+
+      body {
+        font-size: 16px !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      #root {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      #root>div {
+        width: 100% !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&display=swap" rel="stylesheet">
+  <title>Apli</title>
+  <script src="https://apis.google.com/js/api.js" async defer></script>
+  <!-- Facebook SDK for JavaScript -->
+  <div id="fb-root"></div>
+  <script>
+    // Inicializar el SDK de Facebook cuando esté listo
+    window.fbAsyncInit = function () {
+      // El SDK se inicializará cuando se llame a iniciarAutenticacionMeta
+      // con el App ID correcto
+      console.log('Facebook SDK cargado y listo para inicializar');
+    };
+
+    // Cargar el SDK de forma asíncrona
+    (function (d, s, id) {
+      var js, fjs = d.getElementsByTagName(s)[0];
+      if (d.getElementById(id)) return;
+      js = d.createElement(s); js.id = id;
+      js.src = "https://connect.facebook.net/es_ES/sdk.js";
+      js.async = true;
+      js.defer = true;
+      js.crossOrigin = "anonymous";
+      fjs.parentNode.insertBefore(js, fjs);
+    }(document, 'script', 'facebook-jssdk'));
+  </script>
+  <script>
+    // Guardar la ruta actual en sessionStorage ANTES de que React se cargue
+    // Esto ayuda a restaurar la ruta si GitHub Pages redirige a 404.html
+    (function () {
+      if (window.location.hostname.includes('github.io')) {
+        var currentPath = window.location.pathname;
+        // Solo guardar si no es index.html o 404.html
+        if (currentPath && !currentPath.includes('index.html') && !currentPath.includes('404.html')) {
+          try {
+            sessionStorage.setItem('ghp_404_redirect', currentPath);
+          } catch (e) {
+            // Si sessionStorage no está disponible, ignorar
+          }
+        }
+      }
+    })();
+
+    // Manejar callback de OAuth de Outlook
+    window.addEventListener('load', () => {
+      if (window.location.hash) {
+        const hash = window.location.hash.substring(1)
+        const params = new URLSearchParams(hash)
+        const accessToken = params.get('access_token')
+        const error = params.get('error')
+
+        if (accessToken && window.opener) {
+          window.opener.postMessage({
+            type: 'OUTLOOK_OAUTH_SUCCESS',
+            accessToken: accessToken
+          }, window.location.origin)
+          window.close()
+        } else if (error && window.opener) {
+          window.opener.postMessage({
+            type: 'OUTLOOK_OAUTH_ERROR',
+            error: error
+          }, window.location.origin)
+          window.close()
+        }
+      }
+    })
+  </script>
+  <script src="/assets/apli-watch.js?v=1"></script>
+  <script src="/assets/apli-orders.js?v=1"></script>
+  <script src="/assets/apli-ai.js?pool-ia-pix-21"></script>
+  <script src="/assets/pix-welcome.js?v=2"></script>
+  <script src="/assets/pix-voice.js?v=6"></script>
+  <script src="/assets/pix-live-call.js?v=14"></script>
+  <script src="/assets/plantillas-factura-visual.js?v=25"></script>
+  <script src="/assets/presentacion-ventas.js?v=13"></script>
+  <script src="/assets/ocr-pdf.js?v=2"></script>
+  <script src="/assets/ocr-usar-venta.js?v=5"></script>
+  <script src="/assets/notif-mobile.js?v=4"></script>
+  <script src="/assets/dashboard-export.js?v=2"></script>
+  <script src="/assets/cotiz-mobile.js?v=3"></script>
+  <script src="/assets/xfer-mobile.js?v=6"></script>
+  <script src="/assets/boleta-nav.js?v=14"></script>
+  <script src="/assets/boleta-page.js?v=13"></script>
+  <script src="/assets/factura-page.js?v=3"></script>
+  <script src="/assets/sidebar-one-active.js?v=4"></script>
+  <script src="/assets/apk-native.js?v=2"></script>
+  <script src="/assets/arp-gate.js?v=2"></script>
+  <script src="/assets/asistente-deudas.js?v=3"></script>
+  <script src="/assets/apiperu-cliente.js?v=2"></script>
+  <script src="/assets/quest-negocio.js?v=7"></script>
+  <script type="module" crossorigin src="/assets/index-apli-main.js?v=75"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index.css?v=apli-tab-blue-1">
+</head>
+
+<body>
+  <div id="root"></div>
+  <script>
+    (function () {
+      document.addEventListener('wheel', function (e) {
+        var t = e.target
+        if (t && t.tagName === 'INPUT' && t.type === 'number') e.preventDefault()
+      }, { passive: false })
+      document.addEventListener('keydown', function (e) {
+        var t = e.target
+        if (t && t.tagName === 'INPUT' && t.type === 'number' && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) e.preventDefault()
+      })
+      var burstTimer = null
+      var burstMo = null
+      function onDash() {
+        var p = location.pathname || '/'
+        return p === '/' || p === '' || /dashboard/i.test(p)
+      }
+      function welcomeBurst() {
+        if (!onDash()) return
+        var src = document.getElementById('apli-dash-welcome')
+        if (!src || !src.parentNode) return
+        var nameEl = src.querySelector('span:not(.apli-welcome-letter):not(.apli-welcome-caret)')
+        var name = nameEl ? String(nameEl.textContent || '').trim() : ''
+        if (!name) {
+          var raw = String(src.textContent || '').replace(/\s+/g, ' ').trim()
+          if (raw.indexOf('Bienvenidos a ') === 0) name = raw.slice(14)
+        }
+        var full = 'Bienvenidos a ' + name
+        if (!name) return
+        var live = document.getElementById('apli-dash-welcome-live')
+        if (!live) {
+          live = document.createElement('p')
+          live.id = 'apli-dash-welcome-live'
+          live.className = 'apli-welcome-line'
+          src.parentNode.insertBefore(live, src)
+        }
+        src.style.position = 'absolute'
+        src.style.width = '1px'
+        src.style.height = '1px'
+        src.style.overflow = 'hidden'
+        src.style.clip = 'rect(0,0,0,0)'
+        if (live.dataset.burstDone === full) return
+        live.dataset.burstDone = full
+        if (window.matchMedia && window.matchMedia('(max-width: 768px)').matches) {
+          live.textContent = full
+          return
+        }
+        if (burstTimer) clearTimeout(burstTimer)
+        live.textContent = ''
+        var prefix = 'Bienvenidos a '
+        var i = 0
+        function tick() {
+          if (i >= full.length) return
+          var ch = full.charAt(i)
+          var s = document.createElement('span')
+          s.className = 'apli-welcome-letter' + (i >= prefix.length ? ' apli-welcome-name' : '')
+          s.textContent = ch === ' ' ? '\u00a0' : ch
+          live.appendChild(s)
+          i += 1
+          burstTimer = setTimeout(tick, 40)
+        }
+        tick()
+      }
+      var burstWait = null
+      burstMo = new MutationObserver(function () {
+        if (burstWait) return
+        burstWait = setTimeout(function () {
+          burstWait = null
+          welcomeBurst()
+        }, 400)
+      })
+      burstMo.observe(document.getElementById('root') || document.documentElement, { childList: true, subtree: true })
+    })()
+  </script>
+</body>
+
+</html>

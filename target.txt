@@ -1,0 +1,43 @@
+﻿})\",\"StartLine\":256,\"TargetContent\":\"  const [formData, setFormData] = useState({\\n    title: '',\\n    client: 
+     mesaIds: []\\n    })\\n    setShowModal(true)\\n  }\",\"StartLine\":304,\"TargetContent\":\"  const openAddModal 
+}\\n              }\\n            });\\n          }\",\"StartLine\":254,\"TargetContent\":\"          // Llegó la hora 
+}).filter(Boolean);\",\"StartLine\":312,\"TargetContent\":\"  const mesasConAlerta = mesas.filter(mesa => {\\n    if 
+true;\\n                }\\n              }\\n            });\\n          }\",\"StartLine\":255,\"TargetContent\":\"   
+{\",\"StartLine\":257,\"TargetContent\":\"            const principalId = mesaIds[0];\\n            \\n            let 
+=> {\",\"StartLine\":444,\"TargetContent\":\"  const h\n<truncated 1167 bytes>","TargetFile":"\"c:\\\\\\\\Users\\\\\\\\
+(completedReservations.includes(res.id)) return;\",\"StartLine\":235,\"TargetContent\":\"        
+                };\\n                  }\",\"StartLine\":271,\"TargetContent\":\"                    
+} from '../utils/firebaseUtils';\",\"StartLine\":29,\"TargetContent\":\"import { getProductos, saveVenta, 
+completedReservations.includes(res.id)) return;\",\"StartLine\":238,\"TargetContent\":\"        
+null;\",\"StartLine\":321,\"TargetContent\":\"  const alertasPorReserva = reservasDia.map(res => {\\n    if (!res.time 
+`updateMesasState` and related Firebase functions in `firebaseUtils.js`\",\"StartLine\":2,\"TargetContent\":\"- `[/]` 
+'../utils/firebaseUtils';\"","StartLine":"29","TargetContent":"\"import { getProductos, saveVenta, updateProducto, 
+});\\n}\\n\"","StartLine":"5766","TargetContent":"\"// ========== ESTADO DE MESAS (REAL-TIME) ==========\\n\\nexport 
+React, { useState, useEffect, useMemo, useRef } from 'react';\",\"StartLine\":1,\"TargetContent\":\"import React, { 
+return;\"","StartLine":"239","TargetContent":"\"  // Persist to localStorage\\n  useEffect(() => {\\n    
+`Mesas.jsx` to sync to Firebase\",\"StartLine\":3,\"TargetContent\":\"- `[ ]` 2. Update `Mesas.jsx` to use Firebase 
+==========\"","StartLine":"5764","TargetContent":"\"\\n}\\n\\n// ========== ESTADO DE MESAS (REAL-TIME) ==========\"","
+       </button>\",\"StartLine\":732,\"TargetContent\":\"          <button \\n            onClick={() => 
+paragraph\"","ReplacementContent":"\"\"","StartLine":"718","TargetContent":"\"          <p 
+'/configuraciones/cerebro', icon: Brain, label: 'Cerebro IA' }\\n      ]\",\"StartLine\":499,\"TargetContent\":\"      
+dLine\":92,\"ReplacementContent\":\"\",\"StartLine\":92,\"TargetContent\":\"import MiPerfil from './pages/MiPerfil'\\r\
+\n\"},{\"AllowMultiple\":false,\"EndLine\":174,\"ReplacementContent\":\"\",\"StartLine\":174,\"TargetContent\":\"      
+bytes>","StartLine":"506","TargetContent":"\"        {/* Elementos del lado derecho - Todos visibles, solo se ajustan 
+</button>\",\"StartLine\":509,\"TargetContent\":\"          {/* Botón Chat IA */}\\n          <button\\n            
+size={22} fill=\\\"currentColor\\\" strokeWidth={0} />\",\"StartLine\":525,\"TargetContent\":\"            <Sparkles 
+size={22} fill=\\\"currentColor\\\" strokeWidth={0} />\",\"StartLine\":540,\"TargetContent\":\"              <Bell 
+size={22} fill=\\\"currentColor\\\" />\",\"StartLine\":524,\"TargetContent\":\"            <Sparkles size={22} 
+fill=\\\"currentColor\\\" />\",\"StartLine\":539,\"TargetContent\":\"              <Bell size={22} strokeWidth={2} />\"
+size={9} />\\n              </button>\\n            )}\",\"StartLine\":589,\"TargetContent\":\"              )}\\n     
+block\"","ReplacementContent":"\"\"","StartLine":"1801","TargetContent":"\"                        
+ status: 'pending',\",\"StartLine\":263,\"TargetContent\":\"      notes: '',\\n      notes: '',\\n      status: 
+'pending',\",\"StartLine\":314,\"TargetContent\":\"        notes: '',\\n        notes: '',\\n        status: 
+status: res.status,\",\"StartLine\":332,\"TargetContent\":\"        notes: res.notes,\\n        notes: res.notes,\\n   
+</button>\",\"StartLine\":1073,\"TargetContent\":\"          <button \\n            onClick={() => 
+     </button>\",\"StartLine\":1122,\"TargetContent\":\"            className=\\\"btn-primary flex items-center 
+useState({\",\"StartLine\":26,\"TargetContent\":\"  const [unidadesMedida, setUnidadesMedida] = useState([])\\n  const 
+key)\",\"StartLine\":27,\"TargetContent\":\"  const [showStats, setShowStats] = useState({\\n    total: false,\\n    
+pointer-events-none'}`}>\",\"StartLine\":1158,\"TargetContent\":\"            {/* Popover on click */}\\n            
+document.removeEventListener('mousedown', handleClickOutside)\\n  }, [])\",\"StartLine\":27,\"TargetContent\":\"  
+ref={statsRef} className=\\\"flex flex-wrap gap-3 mb-8\\\">\",\"StartLine\":1137,\"TargetContent\":\"      {/* Stats 
+        Control de Stock\\n        </h1>\\n      </div>\",\"StartLine\":193,\"TargetContent\":\"      <div 

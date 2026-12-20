@@ -1,0 +1,8 @@
+=== OLD ===
+  Building2,
+  LogOut,
+
+=== NEW ===
+  Building2,
+  LogOut,
+  RefreshCw,

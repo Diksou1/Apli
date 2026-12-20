@@ -1,0 +1,161 @@
+-import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, Cell } from 'recharts'
+-      title: 'RECHAZADOS',
+-      value: comprobantesStats.rechazados,
+-      label: 'Comprobantes',
+-      icon: XCircle,
+-      bgColor: 'bg-red-100',
+-      iconColor: 'text-red-600',
+-      textColor: 'text-red-800'
+-    },
+-    {
+-      title: 'ENVIADOS',
+-      value: comprobantesStats.enviados,
+-      label: 'Comprobantes',
+-      icon: Send,
+-      bgColor: 'bg-orange-100',
+-      iconColor: 'text-orange-600',
+-      textColor: 'text-orange-800'
+-      title: 'NO GENERADOS',
+-      value: comprobantesStats.noGenerados,
+-      label: 'Comprobantes',
+-      icon: AlertCircle,
+-      bgColor: 'bg-orange-100',
+-      iconColor: 'text-orange-600',
+-      textColor: 'text-orange-800'
+-      title: 'GENERADOS',
+-      value: comprobantesStats.generados,
+-      label: 'Comprobantes',
+-      icon: FileText,
+-      bgColor: 'bg-blue-100',
+-      iconColor: 'text-blue-600',
+-      textColor: 'text-blue-800'
+-      title: 'ACEPTADOS',
+-      value: comprobantesStats.aceptados,
+-      label: 'Comprobantes',
+-      icon: CheckCircle,
+-      bgColor: 'bg-green-100',
+-      iconColor: 'text-green-600',
+-      textColor: 'text-green-800'
+-  ]
+-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+-        {/* Ventas por Vendedor - Gr├ífico Horizontal */}
+-        <div className="card">
+-                <h3 className="text-lg font-semibold mb-4" style={{ color: 'var(--color-text)' }}>Ventas por Vendedor</h3>
+-          <ResponsiveContainer width="100%" height={300}>
+-            <BarChart data={ventasPorVendedorData} layout="vertical">
+-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+-              <XAxis type="number" stroke="#6b7280" tickFormatter={(value) => formatCurrency(value)} />
+-              <YAxis dataKey="nombre" type="category" stroke="#6b7280" width={120} />
+-              <Tooltip 
+-                contentStyle={{ 
+-                  backgroundColor: '#fff', 
+-                  border: '1px solid #e5e7eb',
+-                  borderRadius: '8px'
+-                }}
+-                formatter={(value) => formatCurrency(value)}
+-              />
+-              <Bar dataKey="ventas" fill="#0ea5e9" radius={[0, 8, 8, 0]} />
+-            </BarChart>
+-          </ResponsiveContainer>
+-        {/* Ventas por Tipo de Comprobante - Gr├ífico Horizontal */}
+-        <div className="card">
+-          <h3 className="text-lg font-semibold mb-4" style={{ color: 'var(--color-text)' }}>Ventas por Tipo de Comprobante</h3>
+-            <BarChart data={ventasPorTipoData} layout="vertical">
+-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+-              <XAxis type="number" stroke="#6b7280" tickFormatter={(value) => formatCurrency(value)} />
+-              <YAxis dataKey="tipo" type="category" stroke="#6b7280" width={80} />
+-              <Tooltip 
+-                contentStyle={{ 
+-                  backgroundColor: '#fff', 
+-                  border: '1px solid #e5e7eb',
+-                  borderRadius: '8px'
+-                }}
+-                formatter={(value) => formatCurrency(value)}
+-              />
+-              <Bar dataKey="ventas" radius={[0, 8, 8, 0]}>
+-                {ventasPorTipoData.map((entry, index) => (
+-                  <Cell key={`cell-${index}`} fill={entry.color} />
+-                ))}
+-              </Bar>
+-            </BarChart>
+-      </div>
+-      {/* Segunda Fila - Resumen y Gr├ífico */}
+-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+-        {/* Resumen de Comprobantes */}
+-        <div className="card">
+-                <h3 className="text-lg font-semibold mb-4" style={{ color: 'var(--color-text)' }}>Resumen de Comprobantes</h3>
+-          <div className="space-y-3">
+-            {resumenComprobantes.map((item, index) => (
+-              <div key={index} className="flex items-center justify-between py-2 border-b border-gray-100 last:border-0">
+-                <div>
+-                  <p className="text-sm font-medium" style={{ color: 'var(--color-text)' }}>{item.tipo}</p>
+-                  <p className="text-xs" style={{ color: 'var(--color-text-secondary)' }}>({item.cantidad})</p>
+-                <p className="text-sm font-semibold" style={{ color: 'var(--color-text)' }}>{formatCurrency(item.total)}</p>
+-            ))}
+-        {/* Ventas y Compras - Gr├ífico Vertical */}
+-        <div className="card lg:col-span-2">
+-          <h3 className="text-lg font-semibold mb-4" style={{ color: 'var(--color-text)' }}>Ventas y Compras</h3>
+-          <ResponsiveContainer width="100%" height={300}>
+-            <BarChart data={ventasComprasData}>
+-              <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
+-              <XAxis dataKey="tipo" stroke="#6b7280" />
+-              <YAxis stroke="#6b7280" tickFormatter={(value) => formatCurrency(value)} />
+-              <Tooltip 
+-                contentStyle={{ 
+-                  backgroundColor: '#fff', 
+-                  border: '1px solid #e5e7eb',
+-                  borderRadius: '8px'
+-                }}
+-                formatter={(value) => formatCurrency(value)}
+-              />
+-              <Bar dataKey="monto" radius={[8, 8, 0, 0]}>
+-                {ventasComprasData.map((entry, index) => (
+-                  <Cell key={`cell-${index}`} fill={entry.color} />
+-                ))}
+-              </Bar>
+-            </BarChart>
+-          </ResponsiveContainer>
+-        </div>
+-      </div>
+-
+-      {/* Resumen de Comprobantes no enviados a SUNAT */}
+-      <div className="card">
+-        <div className="flex items-center justify-between mb-4">
+-          <h3 className="text-lg font-semibold" style={{ color: 'var(--color-text)' }}>Resumen: Comprobantes no enviados a SUNAT</h3>
+-          <button className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm">
+-            Ver Comprobantes
+-          </button>
+-        </div>
+-        <div className="overflow-x-auto">
+-          <table className="w-full">
+-            <thead className="bg-gray-50 border-b border-gray-200">
+-              <tr>
+-                <th className="px-4 py-3 text-left text-xs font-medium uppercase" style={{ color: 'var(--color-text-secondary)' }}>Fecha de emisi├│n</th>
+-                <th className="px-4 py-3 text-left text-xs font-medium uppercase" style={{ color: 'var(--color-text-secondary)' }}>D├¡as de retraso</th>
+-                <th className="px-4 py-3 text-left text-xs font-medium uppercase" style={{ color: 'var(--color-text-secondary)' }}>Relaci├│n de comprobantes</th>
+-              </tr>
+-            </thead>
+-            <tbody className="bg-white divide-y divide-gray-200">
+-              <tr>
+-                <td className="px-4 py-3 text-sm" style={{ color: 'var(--color-text)' }}>{formatDate(currentDate)}</td>
+-                <td className="px-4 py-3">
+-                  <span className="px-3 py-1 bg-red-100 text-red-800 text-xs font-medium rounded-full">
+-                    0 d├¡as
+-                  </span>
+-                </td>
+-                <td className="px-4 py-3 text-sm" style={{ color: 'var(--color-text)' }}>
+-                  <span className="mr-2">0 FA</span>
+-                  <span className="mr-2">0 BO</span>
+-                  <span className="mr-2">0 NC</span>
+-                </td>
+-              </tr>
+-            </tbody>
+-          </table>
+-        </div>
+-        <div className="mt-4 p-4 bg-orange-50 border border-orange-200 rounded-lg">
+-          <p className="text-sm text-orange-800">
+-            <strong>Nota:</strong> Los comprobantes electr├│nicos deben ser enviados a la SUNAT dentro de un plazo de 3 d├¡as h├íbiles contados desde la fecha de emisi├│n del comprobante.
+-          </p>
+-        </div>
+-      </div>
+-

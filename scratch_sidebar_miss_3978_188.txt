@@ -1,0 +1,14 @@
+=== OLD ===
+  const handleSelectAccount = (loc) => {
+    setCurrentLocation(loc)
+    setShowMobileAccountPicker(false)
+    if (isMobile) setIsOpen(false)
+  }
+
+=== NEW ===
+  const handleSelectAccount = (loc) => {
+    const target = loc?.selectAs || loc
+    setCurrentLocation(target)
+    setShowMobileAccountPicker(false)
+    if (isMobile) setIsOpen(false)
+  }

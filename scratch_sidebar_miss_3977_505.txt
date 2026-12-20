@@ -1,0 +1,17 @@
+=== OLD ===
+                                  className={`w-full flex items-center justify-between px-4 py-2 rounded-lg transition-all duration-200 touch-manipulation ${subSubmenuActive
+                                    ? 'shadow-sm'
+                                    : 'hover:bg-white/10'
+                                    }`}
+                                  style={{ 
+                                    color: subSubmenuActive ? 'var(--color-sidebar-text-active)' : 'var(--color-sidebar-text)',
+                                    backgroundColor: subSubmenuActive ? 'var(--color-sidebar-item-active-bg)' : 'transparent'
+                                  }}
+
+=== NEW ===
+                                  className={`w-full flex items-center justify-between px-4 py-2 rounded-lg transition-all duration-200 touch-manipulation ${
+                                    isMobile
+                                      ? (subSubmenuActive ? 'font-semibold' : 'hover:bg-gray-50')
+                                      : (subSubmenuActive ? 'shadow-sm' : 'hover:bg-white/10')
+                                  }`}
+                                  style={getNavStyle(subSubmenuActive)}

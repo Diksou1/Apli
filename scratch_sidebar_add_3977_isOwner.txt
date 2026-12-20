@@ -1,0 +1,45 @@
+=== OLD ===
+  }, [isMobile, isOpen])
+
+  return (
+
+=== NEW ===
+  }, [isMobile, isOpen])
+
+  const ownerAccountOption = locations.find(l => l.id === 'all') || {
+    id: 'all',
+    name: 'Cuenta de empresa',
+    type: 'all'
+  }
+
+  const getNavStyle = (active) => {
+    if (isMobile) {
+      return {
+        color: active ? '#6332E7' : '#1f2937',
+        backgroundColor: active ? '#F3EDFF' : 'transparent'
+      }
+    }
+    return {
+      color: active ? 'var(--color-sidebar-text-active)' : 'var(--color-sidebar-text)',
+      backgroundColor: active ? 'var(--color-sidebar-item-active-bg)' : 'transparent'
+    }
+  }
+
+  const accountPickerOptions = [
+    ...(isOwner
+      ? [{
+          ...ownerAccountOption,
+          pickerLabel: 'Cuenta de empresa',
+          pickerSubtitle: company?.razonSocial || company?.nombre || 'Vista consolidada'
+        }]
+      : []),
+    ...locations
+      .filter(loc => loc.type !== 'all')
+      .map(loc => ({
+        ...loc,
+        pickerLabel: loc.name,
+        pickerSubtitle: 'Sucursal / tienda'
+      }))
+  ]
+
+  return (

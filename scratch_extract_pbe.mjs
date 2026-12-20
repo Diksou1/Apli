@@ -1,0 +1,17 @@
+import fs from 'fs'
+const s = fs.readFileSync('C:/Users/Marihuana/Downloads/Apli/dist/assets/index-apli-main.js', 'utf8')
+const start = s.indexOf('Iniciando eliminación profunda')
+console.log('start', start)
+// walk back to function start
+const fn = s.lastIndexOf('const pbe=', start)
+const fn2 = s.lastIndexOf('pbe=async', start)
+console.log('pbe const', fn, 'pbe async', fn2)
+const from = Math.max(fn, fn2)
+console.log('from', from)
+console.log('---BEFORE 400---')
+console.log(s.slice(from - 200, from + 50))
+console.log('---BODY HEAD---')
+console.log(s.slice(start - 800, start + 400))
+const purge = s.indexOf('purge-full')
+console.log('---PURGE---')
+console.log(s.slice(purge - 200, purge + 1200))

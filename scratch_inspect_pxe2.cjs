@@ -1,0 +1,11 @@
+const fs = require('fs')
+const s = fs.readFileSync('public/assets/index-apli-main.js', 'utf8')
+const start = s.indexOf('async function pXe(t,e=null){')
+const end = s.indexOf('function xXe(', start)
+console.log(s.substring(start, end))
+console.log('\n--- n4 ---')
+const n4s = s.indexOf('function n4(t){')
+const n4e = s.indexOf('function xXe(', n4s)
+// xXe is after n4 maybe - find next function
+const n4e2 = s.indexOf('\nfunction ', n4s + 10)
+console.log(s.substring(n4s, Math.min(n4s + 800, n4e > 0 ? n4e : n4s + 800)))

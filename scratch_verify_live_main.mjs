@@ -1,0 +1,5 @@
+const res = await fetch('https://apli-app.com/assets/index-apli-main.js?v=1')
+const live = await res.text()
+console.log('status', res.status, live.length)
+console.log('factura-only', live.includes('return w.includes("FACTURA")||w==="FE"'))
+console.log('old boleta list', live.includes('w.includes("BOLETA")||w==="FE"||w==="BE"'))

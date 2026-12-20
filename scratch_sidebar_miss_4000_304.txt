@@ -1,0 +1,25 @@
+=== OLD ===
+  const accountPickerOptions = [
+    ...(isOwner
+      ? [{
+          ...ownerAccountOption,
+          pickerLabel: 'Cuenta de dueño',
+          pickerSubtitle: user?.name || 'Propietario'
+        }, {
+          ...ownerAccountOption,
+          id: 'all-empresa',
+          pickerLabel: 'Cuenta de empresa',
+          pickerSubtitle: company?.razonSocial || company?.nombre || 'Vista consolidada',
+          selectAs: ownerAccountOption
+        }]
+      : []),
+
+=== NEW ===
+  const accountPickerOptions = [
+    ...(isOwner
+      ? [{
+          ...ownerAccountOption,
+          pickerLabel: company?.razonSocial || company?.nombre || company?.name || 'Cuenta de empresa',
+          pickerSubtitle: user?.name ? `Dueño · ${user.name}` : 'Vista consolidada'
+        }]
+      : []),

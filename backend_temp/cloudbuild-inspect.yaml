@@ -1,0 +1,4 @@
+steps:
+- name: 'southamerica-east1-docker.pkg.dev/cubic-9dfb1/cloud-run-source-deploy/iconos-crm-backend@sha256:5a9bfd5940bd6c4aae8e0b5606afe3335ccf8071606e17867c3b5f1f85fba7c7'
+  entrypoint: 'sh'
+  args: ['-c', 'grep -n "registerBotMessageFlushHandler\\|processIncomingMessage\\|enqueueBotMessage\\|BotService" /app/dist/controllers/webhookController.js /app/dist/services/botService.js /app/dist/services/botMessageBuffer.js | head -80']

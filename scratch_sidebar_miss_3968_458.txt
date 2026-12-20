@@ -1,0 +1,23 @@
+=== OLD ===
+        className={`h-full sidebar-gradient text-white transition-all duration-300 ease-in-out ${isOpen
+          ? 'w-64'
+          : 'lg:w-0 w-0'
+          } ${isOpen
+            ? 'translate-x-0'
+            : 'lg:translate-x-0 -translate-x-full'
+          } ${!isOpen ? 'lg:overflow-hidden' : ''
+          }`}
+        style={{
+          background: 'var(--color-sidebar)',
+
+=== NEW ===
+        className={`h-full transition-all duration-300 ease-in-out ${isOpen
+          ? isMobile ? 'w-[300px]' : 'w-64'
+          : 'lg:w-0 w-0'
+          } ${isOpen
+            ? 'translate-x-0'
+            : 'lg:translate-x-0 -translate-x-full'
+          } ${!isOpen ? 'lg:overflow-hidden' : ''
+          } ${isMobile ? 'text-gray-900' : 'sidebar-gradient text-white'}`}
+        style={{
+          background: isMobile ? '#ffffff' : 'var(--color-sidebar)',

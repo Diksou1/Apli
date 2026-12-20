@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="594" viewBox="0 0 420 594">
+  <rect width="420" height="594" fill="#fff"/>
+  <rect width="420" height="78" fill="#FFD300"/>
+  <text x="18" y="34" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#003B49">EMPRESA</text>
+  <text x="18" y="54" font-family="Arial,Helvetica,sans-serif" font-size="10" fill="#003B49">RUC 20XXXXXXXXX</text>
+  <text x="402" y="34" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="700" fill="#003B49">FACTURA ELECTRONICA</text>
+  <text x="402" y="54" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#003B49">F001-00000001</text>
+  <text x="18" y="104" font-family="Arial,Helvetica,sans-serif" font-size="9" fill="#666">SENOR(ES)</text>
+  <text x="18" y="124" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="700" fill="#111">CLIENTE</text>
+  <text x="18" y="142" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#333">RUC 10XXXXXXXXX</text>
+  <rect x="18" y="162" width="384" height="22" fill="#003B49"/>
+  <text x="26" y="177" font-family="Arial,Helvetica,sans-serif" font-size="9" fill="#FFD300">DESCRIPCION</text>
+  <text x="250" y="177" font-family="Arial,Helvetica,sans-serif" font-size="9" fill="#FFD300">CANT.</text>
+  <text x="300" y="177" font-family="Arial,Helvetica,sans-serif" font-size="9" fill="#FFD300">P. UNIT.</text>
+  <text x="360" y="177" font-family="Arial,Helvetica,sans-serif" font-size="9" fill="#FFD300">IMPORTE</text>
+  <text x="26" y="206" font-family="Arial,Helvetica,sans-serif" font-size="10" fill="#111">PRODUCTO</text>
+  <text x="258" y="206" font-family="Arial,Helvetica,sans-serif" font-size="10" fill="#111">1</text>
+  <text x="300" y="206" font-family="Arial,Helvetica,sans-serif" font-size="10" fill="#111">S/ 100.00</text>
+  <text x="360" y="206" font-family="Arial,Helvetica,sans-serif" font-size="10" fill="#111">S/ 100.00</text>
+  <text x="250" y="320" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#333">Op. gravada</text>
+  <text x="402" y="320" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#111">S/ 84.75</text>
+  <text x="250" y="340" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#333">IGV (18%)</text>
+  <text x="402" y="340" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="11" fill="#111">S/ 15.25</text>
+  <rect x="240" y="350" width="162" height="26" fill="#FFD300"/>
+  <text x="250" y="368" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#003B49">TOTAL</text>
+  <text x="392" y="368" text-anchor="end" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="700" fill="#003B49">S/ 100.00</text>
+</svg>

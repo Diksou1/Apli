@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // REGLAS TEMPORALES PARA AMBIENTE SAAS:
+    // Permite lectura y escritura global sin sesión de Firebase Auth,
+    // ya que la autenticación ahora depende de PostgreSQL (Backend Node)
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}

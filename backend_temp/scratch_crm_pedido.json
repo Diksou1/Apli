@@ -1,0 +1,8 @@
+﻿python.exe : ERROR: (gcloud.logging.read) INVALID_ARGUMENT: Unparseable filter: syntax error at line 1, column 110, 
+token '"'
+En C:\Users\Marihuana\AppData\Local\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.ps1: 114 Carácter: 3
++   & "$cloudsdk_python" $run_args_array
++   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ERROR: (gcloud.... 110, token '"':String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 

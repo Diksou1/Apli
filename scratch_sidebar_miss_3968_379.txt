@@ -1,0 +1,16 @@
+=== OLD ===
+                  {/* Perfil de Usuario */}
+                  <div className="flex items-center gap-3 px-4 py-3 mb-2 rounded-xl mx-1 shadow-sm" 
+                    style={{ 
+                      backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                      border: '1px solid rgba(255, 255, 255, 0.2)'
+                    }}>
+
+=== NEW ===
+                  {/* Perfil de Usuario — escritorio */}
+                  {!isMobile && (
+                  <div className="flex items-center gap-3 px-4 py-3 mb-2 rounded-xl mx-1 shadow-sm" 
+                    style={{ 
+                      backgroundColor: 'rgba(255, 255, 255, 0.1)',
+                      border: '1px solid rgba(255, 255, 255, 0.2)'
+                    }}>

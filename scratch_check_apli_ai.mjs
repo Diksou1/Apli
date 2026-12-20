@@ -1,0 +1,10 @@
+import fs from 'fs'
+const p = fs.readFileSync('public/assets/apli-ai.js', 'utf8')
+new Function(p)
+const g = p.indexOf("name: 'groq'")
+const o = p.indexOf("name: 'openrouter'")
+const c = p.indexOf("name: 'cerebras'")
+console.log('syntax ok')
+console.log('groq before openrouter', g > -1 && g < o)
+console.log('groq before cerebras', g > -1 && g < c)
+console.log('gemini last', p.includes('Gemini nativo solo si Groq'))

@@ -1,0 +1,7 @@
+=== OLD ===
+  Pencil,
+
+=== NEW ===
+  Building2,
+  LogOut,
+  Pencil,

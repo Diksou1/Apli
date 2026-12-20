@@ -1,0 +1,407 @@
+{
+    "name": "BOT CRM V4 ULTRA",
+    "flow": [
+        {
+            "id": "entrada-webhook",
+            "module": "gateway:CustomWebHook",
+            "version": 1,
+            "parameters": { "hook": "bot-crm-webhook", "url": "https://cherilyn-untruckled-tiesha.ngrok-free.dev/api/webhooks/bot-crm" },
+            "metadata": { "designer": { "x": 0, "y": 400, "name": "Webhook" } }
+        },
+        {
+            "id": "router-tipo",
+            "parentId": "entrada-webhook",
+            "module": "builtin:BasicRouter",
+            "version": 1,
+            "metadata": { "designer": { "x": 100, "y": 400, "name": "R: Tipo" } }
+        },
+        {
+            "id": "filtro-imagen",
+            "parentId": "router-tipo",
+            "module": "builtin:Filter",
+            "version": 1,
+            "parameters": { "condition": "{{entrada-webhook.data.type}} == \"image\"" },
+            "metadata": { "designer": { "x": 200, "y": -100, "name": "Imagen" }, "description": "🖼️ Rama exclusiva para imágenes. Futuro: OCR para leer productos en fotos." }
+        },
+        {
+            "id": "resp-imagen",
+            "parentId": "filtro-imagen",
+            "module": "crm:SendMessage",
+            "version": 1,
+            "parameters": { "userId": "{{entrada-webhook.data.userId}}", "message": "📷 Vi tu imagen. ¿Qué producto estás buscando?" },
+            "metadata": { "designer": { "x": 350, "y": -100, "name": "R: Imagen" } }
+        },
+        {
+            "id": "filtro-video",
+            "parentId": "router-tipo",
+            "module": "builtin:Filter",
+            "version": 1,
+            "parameters": { "condition": "{{entrada-webhook.data.type}} == \"video\"" },
+            "metadata": { "designer": { "x": 200, "y": 50, "name": "Video" }, "description": "🎥 Rama exclusiva para videos. Futuro: análisis de contenido visual." }
+        },
+        {
+            "id": "resp-video",
+            "parentId": "filtro-video",
+            "module": "crm:SendMessage",
+            "version": 1,
+            "parameters": { "userId": "{{entrada-webhook.data.userId}}", "message": "🎥 Recibí tu video. Un momento para revisarlo 👀" },
+            "metadata": { "designer": { "x": 350, "y": 50, "name": "R: Video" } }
+        },
+        {
+            "id": "filtro-audio",
+            "parentId": "router-tipo",
+            "module": "builtin:Filter",
+            "version": 1,
+            "parameters": { "condition": "{{entrada-webhook.data.type}} == \"audio\"" },
+            "metadata": { "designer": { "x": 200, "y": 200, "name": "Audio" }, "description": "🎙️ Rama exclusiva para audios. Futuro: STT (Speech-to-Text) con Whisper/Groq." }
+        },
+        {
+            "id": "resp-audio",
+            "parentId": "filtro-audio",
+            "module": "crm:SendMessage",
+            "version": 1,
+            "parameters": { "userId": "{{entrada-webhook.data.userId}}", "message": "🎙️ Escuché tu nota de voz. Dame un seg... 👂" },
+            "metadata": { "designer": { "x": 350, "y": 200, "name": "R: Audio" } }
+        },
+        {
+            "id": "filtro-documento",
+            "parentId": "router-tipo",
+            "module": "builtin:Filter",
+            "version": 1,
+            "parameters": { "condition": "{{entrada-webhook.data.type}} == \"document\"" },
+            "metadata": { "designer": { "x": 200, "y": 350, "name": "Documento" }, "description": "📄 Rama exclusiva para PDFs y archivos. Futuro: extracción de texto y pedidos automáticos." }
+        },
+        {
+            "id": "resp-documento",
+            "parentId": "filtro-documento",
+            "module": "crm:SendMessage",
+            "version": 1,
+            "parameters": { "userId": "{{entrada-webhook.data.userId}}", "message": "📄 Recibí tu documento. Lo reviso ahora mismo 🔍" },
+            "metadata": { "designer": { "x": 350, "y": 350, "name": "R: Documento" } }
+        },
+        {
+            "id": "filtro-texto",
+            "parentId": "router-tipo",
+            "module": "builtin:Filter",
+            "version": 1,
+            "parameters": { "condition": "{{entrada-webhook.data.type}} == \"text\"" },
+            "metadata": { "designer": { "x": 200, "y": 550, "name": "Texto" } }
+        },
+        {
+            "id": "buffer",
+            "parentId": "filtro-texto",
+            "module": "util:Buffer",
+            "version": 1,
+            "parameters": { "storage": "memory", "key": "{{entrada-webhook.data.userId}}" },
+            "metadata": { "designer": { "x": 300, "y": 500, "name": "Buffer" } }
+        },
+        {
+            "id": "timer",
+            "parentId": "buffer",
+            "module": "util:Timer",
+            "version": 1,
+            "parameters": { "duration": 20, "unit": "seconds" },
+            "metadata": { "designer": { "x": 400, "y": 500, "name": "Timer 20s" } }
+        },
+        {
+            "id": "join",
+            "parentId": "timer",
+            "module": "util:Joiner",
+            "version": 1,
+            "parameters": { "separator": " " },
+            "metadata": { "designer": { "x": 500, "y": 500, "name": "Unificador" } }
+        },
+        {
+            "id": "memoria",
+            "parentId": "join",
+            "module": "neon:GetHistory",
+            "version": 1,
+            "parameters": { "userId": "{{entrada-webhook.data.userId}}" },
+            "metadata": { "designer": { "x": 600, "y": 500, "name": "Memoria" }, "description": "🧠 Historial + lastProduct para contexto continuo." }
+        },
+        {
+            "id": "clasificador",
+            "parentId": "memoria",
+            "module": "groq:IntentClassifier",
+            "version": 1,
+            "parameters": {
+                "systemPrompt": "Analiza y devuelve SIEMPRE JSON válido:\n{ \"intencion\": \"COMPRAR|CONSULTA|SOPORTE|SALUDO|CIERRE\", \"producto\": \"nombre o vacío\", \"sentimiento\": \"positivo|neutro|negativo\" }\nSi no hay producto usa \"\". Nunca texto plano.",
+                "text": "{{join.output.fullText}}"
+            },
+            "metadata": { "designer": { "x": 700, "y": 500, "name": "Clasificador" } }
+        },
+        {
+            "id": "leadScore",
+            "parentId": "clasificador",
+            "module": "util:SetVariable",
+            "version": 1,
+            "parameters": {
+                "leadScore": "{{clasificador.intencion=='COMPRAR'?50:clasificador.intencion=='CONSULTA'?30:10}}"
+            },
+            "metadata": { "designer": { "x": 800, "y": 500, "name": "Lead Score" }, "description": "📊 COMPRAR=50 · CONSULTA=30 · resto=10" }
+        },
+        {
+            "id": "router-main",
+            "parentId": "leadScore",
+            "module": "builtin:BasicRouter",
+            "version": 1,
+            "metadata": { "designer": { "x": 900, "y": 500, "name": "R: Main" } }
+        },
+
+        {
+            "id": "soporte-neg",
+            "parentId": "router-main",
+            "module": "builtin:Filter",
+            "version": 1,
+            "parameters": { "condition": "{{clasificador.intencion}} == \"SOPORTE\" && {{clasificador.sentimiento}} == \"negativo\"" },
+            "metadata": { "designer": { "x": 1000, "y": 150, "name": "Escalar" }, "description": "🚨 Soporte crítico → asesor humano." }
+        },
+        {
+            "id": "resp-humano",
+            "parentId": "soporte-neg",
+            "module": "crm:SendMessage",
+            "version": 1,
+            "parameters": { "userId": "{{entrada-webhook.data.userId}}", "message": "Te paso con un asesor 👨💻\nUn momento, ya te atendemos." },
+            "metadata": { "designer": { "x": 1100, "y": 150, "name": "→ Asesor" } }
+        },
+
+        {
+            "id": "objecion",
+            "parentId": "router-main",
+            "module": "builtin:Filter",
+            "version": 1,
+            "parameters": { "condition": "['COMPRAR','CONSULTA'].includes({{clasificador.intencion}}) && ['caro','muy caro','lo pienso','más barato','mas barato','después','no sé'].some(k => {{join.output.fullText}}.toLowerCase().includes(k))" },
+            "metadata": { "designer": { "x": 1000, "y": 300, "name": "Objeciones" }, "description": "🧠 Solo COMPRAR/CONSULTA + keywords de precio/tiempo." }
+        },
+        {
+            "id": "resp-objecion",
+            "parentId": "objecion",
+            "module": "crm:SendMessage",
+            "version": 1,
+            "parameters": {
+                "userId": "{{entrada-webhook.data.userId}}",
+                "message": "mira, entiendo 👀\neste tiene la mejor relación calidad-precio\n¿quieres que te explique por qué vale la pena?",
+                "delay": "{{random(0.8,2.2)}}"
+            },
+            "metadata": { "designer": { "x": 1100, "y": 300, "name": "R: Objecion" }, "description": "⏱ Micro-latencia humana antes de responder la objecion." }
+        },
+        {
+            "id": "timer-obj",
+            "parentId": "resp-objecion",
+            "module": "util:Timer",
+            "version": 1,
+            "parameters": { "duration": 180, "unit": "seconds" },
+            "metadata": { "designer": { "x": 1200, "y": 300, "name": "Timer 3min" }, "description": "⏳ Espera 3 min antes de re-engagement." }
+        },
+        {
+            "id": "check-followup",
+            "parentId": "timer-obj",
+            "module": "neon:GetMemory",
+            "version": 1,
+            "parameters": { "userId": "{{entrada-webhook.data.userId}}", "key": "lastFollowUp" },
+            "metadata": { "designer": { "x": 1300, "y": 300, "name": "Check FU" }, "description": "🔍 Verifica si ya se envió un follow-up a este usuario para evitar duplicados." }
+        },
+        {
+            "id": "filtro-no-spam",
+            "parentId": "check-followup",
+            "module": "builtin:Filter",
+            "version": 1,
+            "parameters": { "condition": "!{{check-followup.output.lastFollowUp}}" },
+            "metadata": { "designer": { "x": 1400, "y": 300, "name": "Anti-Spam" }, "description": "🛡️ Solo permite follow-up si nunca se ha enviado antes. Evita parecer insistente." }
+        },
+        {
+            "id": "followup",
+            "parentId": "filtro-no-spam",
+            "module": "crm:SendMessage",
+            "version": 1,
+            "parameters": { "userId": "{{entrada-webhook.data.userId}}", "message": "oye 👀 este producto está saliendo bastante\n¿te separo uno?" },
+            "metadata": { "designer": { "x": 1500, "y": 300, "name": "Follow-Up" }, "description": "💥 Re-engagement post-objeción. +20-30% tasa de cierre." }
+        },
+        {
+            "id": "guardar-followup",
+            "parentId": "followup",
+            "module": "neon:SetMemory",
+            "version": 1,
+            "parameters": { "userId": "{{entrada-webhook.data.userId}}", "lastFollowUp": "sent" },
+            "metadata": { "designer": { "x": 1600, "y": 300, "name": "Flag FU" }, "description": "💾 Marca que el follow-up ya fue enviado para no repetirlo." }
+        },
+
+        {
+            "id": "busqueda",
+            "parentId": "router-main",
+            "module": "builtin:Filter",
+            "version": 1,
+            "parameters": { "condition": "['COMPRAR','CONSULTA','SOPORTE'].includes({{clasificador.intencion}}) && ({{clasificador.producto}} != '' || {{memoria.output.lastProduct}} != '') && !['caro','muy caro','lo pienso','más barato','mas barato','después','no sé'].some(k => {{join.output.fullText}}.toLowerCase().includes(k))" },
+            "metadata": { "designer": { "x": 1000, "y": 500, "name": "Busqueda" }, "description": "✂️ Excluye mensajes de objecion para evitar doble respuesta." }
+        },
+        {
+            "id": "erp",
+            "parentId": "busqueda",
+            "module": "erp:SearchProduct",
+            "version": 1,
+            "parameters": { "searchText": "{{clasificador.producto || memoria.output.lastProduct}}" },
+            "metadata": { "designer": { "x": 1100, "y": 500, "name": "ERP" }, "description": "🔍 Producto actual o lastProduct de memoria." }
+        },
+        {
+            "id": "erp-router",
+            "parentId": "erp",
+            "module": "builtin:BasicRouter",
+            "version": 1,
+            "metadata": { "designer": { "x": 1200, "y": 500, "name": "R: ERP?" } }
+        },
+        {
+            "id": "sin-stock",
+            "parentId": "erp-router",
+            "module": "builtin:Filter",
+            "version": 1,
+            "parameters": { "condition": "!{{erp.output.found}}" },
+            "metadata": { "designer": { "x": 1300, "y": 420, "name": "Sin Stock" } }
+        },
+        {
+            "id": "resp-sin-stock",
+            "parentId": "sin-stock",
+            "module": "crm:SendMessage",
+            "version": 1,
+            "parameters": { "userId": "{{entrada-webhook.data.userId}}", "message": "No tengo ese exacto 👀 pero hay uno muy parecido que está saliendo bastante.\n¿quieres que te pase el que más están comprando ahora?" },
+            "metadata": { "designer": { "x": 1400, "y": 420, "name": "R: Sin Stock" }, "description": "💡 Prueba social + curiosidad + decisión rápida = cierre." }
+        },
+        {
+            "id": "con-stock",
+            "parentId": "erp-router",
+            "module": "builtin:Filter",
+            "version": 1,
+            "parameters": { "condition": "{{erp.output.found}}" },
+            "metadata": { "designer": { "x": 1300, "y": 580, "name": "Con Stock" } }
+        },
+        {
+            "id": "guardar",
+            "parentId": "con-stock",
+            "module": "neon:SetMemory",
+            "version": 1,
+            "parameters": { "userId": "{{entrada-webhook.data.userId}}", "lastProduct": "{{erp.output.name}}" },
+            "metadata": { "designer": { "x": 1400, "y": 580, "name": "Guardar Prod" }, "description": "💾 Persiste nombre real del ERP como lastProduct." }
+        },
+        {
+            "id": "ia",
+            "parentId": "guardar",
+            "module": "groq:GenerativeAssistant",
+            "version": 1,
+            "parameters": {
+                "systemPrompt": "Eres un asesor comercial experto en cerrar ventas por WhatsApp.\nObjetivo: Responder corto, usar datos del ERP, generar interés, terminar SIEMPRE con pregunta.\nEstilo: Natural, cercano, persuasivo.\nProhibido: párrafos largos, respuestas genéricas.\n\nNIVEL DE LEAD:\n- leadScore >= 40: DIRECTO al cierre. Si stock <= 5, úsalo como urgencia REAL.\n- leadScore < 40: Consultivo. Preguntas antes de vender.\n\nSENTIMIENTO:\n- NEGATIVO: Baja presión, valida primero ('entiendo, tiene sentido').\n- POSITIVO: Acelera cierre ('justo, es el momento ideal').",
+                "leadScore": "{{leadScore.output.leadScore}}",
+                "sentimiento": "{{clasificador.sentimiento}}",
+                "current": "{{join.output.fullText}}",
+                "history": "{{memoria.output.history}}",
+                "erp": "{{erp.output}}",
+                "stock": "{{erp.output.stock}}"
+            },
+            "metadata": { "designer": { "x": 1500, "y": 580, "name": "IA Ventas" }, "description": "🎯 Adaptativa: LeadScore + Sentimiento + Stock real = cierre contextual." }
+        },
+        {
+            "id": "splitter",
+            "parentId": "ia",
+            "module": "builtin:BasicRouter",
+            "version": 1,
+            "metadata": { "designer": { "x": 1600, "y": 580, "name": "Splitter" }, "description": "🔀 ≤120 chars → directo. >120 → Humanizador." }
+        },
+        {
+            "id": "msg-corto",
+            "parentId": "splitter",
+            "module": "builtin:Filter",
+            "version": 1,
+            "parameters": { "condition": "{{length(ia.output.text)}} <= 120" },
+            "metadata": { "designer": { "x": 1700, "y": 500, "name": "Directo" } }
+        },
+        {
+            "id": "resp-directa",
+            "parentId": "msg-corto",
+            "module": "crm:SendMessage",
+            "version": 1,
+            "parameters": { "userId": "{{entrada-webhook.data.userId}}", "message": "{{ia.output.text}}" },
+            "metadata": { "designer": { "x": 1800, "y": 500, "name": "R: Directa" } }
+        },
+        {
+            "id": "msg-largo",
+            "parentId": "splitter",
+            "module": "builtin:Filter",
+            "version": 1,
+            "parameters": { "condition": "{{length(ia.output.text)}} > 120" },
+            "metadata": { "designer": { "x": 1700, "y": 660, "name": "Humanizar" } }
+        },
+        {
+            "id": "humanizador",
+            "parentId": "msg-largo",
+            "module": "groq:HumanizerBot",
+            "version": 1,
+            "parameters": {
+                "systemPrompt": "Convierte el mensaje en conversación real de WhatsApp.\n\nReglas:\n- 1 a 4 mensajes (NO siempre varios).\n- 5 a 12 palabras por mensaje.\n- Lenguaje natural (humano, no perfecto).\n- Muletillas: 'mira', 'te comento', 'justo', 'dale'.\n- Máximo 1 emoji en toda la secuencia.\n- Pausas mentales opcionales ('mm', 'a ver').\n\nComportamiento:\n- 30% → 1 mensaje directo\n- 40% → 2 mensajes\n- 30% → 3-4 mensajes\n\nEstructura:\n1. Enganche (opcional: 'mira 👀' o 'te cuento algo')\n2. Información\n3. Refuerzo\n4. CTA obligatorio (pregunta SIEMPRE)\n\nFormato JSON:\n{ \"mensajes\": [\"msg1\", \"msg2\"] }",
+                "text": "{{ia.output.text}}"
+            },
+            "metadata": { "designer": { "x": 1800, "y": 660, "name": "Humanizador" }, "description": "🤖 BOT HUMANIZADOR PRO v4: variabilidad 30/40/30, muletillas, pausas, CTA obligatorio." }
+        },
+        {
+            "id": "envio-humano",
+            "parentId": "humanizador",
+            "module": "crm:SendMessageSequential",
+            "version": 1,
+            "parameters": {
+                "userId": "{{entrada-webhook.data.userId}}",
+                "messages": "{{humanizador.output.mensajes}}",
+                "delay": "{{random(1.8,4.7)}}",
+                "typing": true,
+                "typingSpeed": "{{random(40,90)}}",
+                "initialDelay": "{{random(1,2)}}"
+            },
+            "metadata": { "designer": { "x": 1900, "y": 660, "name": "→ Humano" }, "description": "⚡ Delay no-uniforme (1.8-4.7s) · typing 40-90wpm · simulación de lectura previa." }
+        },
+
+        {
+            "id": "saludo",
+            "parentId": "router-main",
+            "module": "builtin:Filter",
+            "version": 1,
+            "parameters": { "condition": "{{clasificador.intencion}} == \"SALUDO\"" },
+            "metadata": { "designer": { "x": 1000, "y": 680, "name": "Saludo" } }
+        },
+        {
+            "id": "resp-saludo",
+            "parentId": "saludo",
+            "module": "crm:SendMessage",
+            "version": 1,
+            "parameters": { "userId": "{{entrada-webhook.data.userId}}", "message": "¡Hola! 👋" },
+            "metadata": { "designer": { "x": 1100, "y": 680, "name": "R: Saludo" } }
+        },
+        {
+            "id": "cierre",
+            "parentId": "router-main",
+            "module": "builtin:Filter",
+            "version": 1,
+            "parameters": { "condition": "{{clasificador.intencion}} == \"CIERRE\"" },
+            "metadata": { "designer": { "x": 1000, "y": 770, "name": "Cierre" } }
+        },
+        {
+            "id": "resp-cierre",
+            "parentId": "cierre",
+            "module": "crm:SendMessage",
+            "version": 1,
+            "parameters": { "userId": "{{entrada-webhook.data.userId}}", "message": "¡De nada! 🤝" },
+            "metadata": { "designer": { "x": 1100, "y": 770, "name": "R: Cierre" } }
+        },
+        {
+            "id": "fallback",
+            "parentId": "router-main",
+            "module": "builtin:Filter",
+            "version": 1,
+            "parameters": { "condition": "true" },
+            "metadata": { "designer": { "x": 1000, "y": 860, "name": "Fallback" }, "description": "🛡️ Anti-silencio. Captura cualquier caso no clasificado." }
+        },
+        {
+            "id": "resp-fallback",
+            "parentId": "fallback",
+            "module": "crm:SendMessage",
+            "version": 1,
+            "parameters": { "userId": "{{entrada-webhook.data.userId}}", "message": "Te leo 👀 ¿buscas algo específico o quieres recomendaciones?" },
+            "metadata": { "designer": { "x": 1100, "y": 860, "name": "R: Fallback" } }
+        }
+    ]
+}

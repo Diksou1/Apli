@@ -1,0 +1,5 @@
+const fs = require('fs')
+const s = fs.readFileSync('C:/Users/Marihuana/Downloads/Apli/dist/assets/index-apli-main.js', 'utf8')
+const i = s.indexOf('__apliPixBuildWelcome')
+console.log('idx', i)
+console.log(JSON.stringify(s.slice(i - 40, i + 280)))

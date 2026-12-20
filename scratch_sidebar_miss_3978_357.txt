@@ -1,0 +1,17 @@
+=== OLD ===
+                    {accountPickerOptions.map((opt) => {
+                      const isActive = opt.id === currentLocation?.id
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => handleSelectAccount(opt)}
+
+=== NEW ===
+                    {accountPickerOptions.map((opt) => {
+                      const isActive = (opt.selectAs?.id || opt.id) === currentLocation?.id
+                      return (
+                        <button
+                          key={opt.id}
+                          type="button"
+                          onClick={() => handleSelectAccount(opt)}

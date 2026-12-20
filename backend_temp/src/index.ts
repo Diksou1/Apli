@@ -22,6 +22,14 @@ import trackRoutes from './routes/track.js';
 import saasRoutes from './routes/saas.js';
 import { checkAndSendScheduledEvents } from './services/schedulerService.js';
 
+// En Render no hay cuenta de servicio de Google. Un fallo de credenciales no debe tumbar el login.
+process.on('unhandledRejection', (err) => {
+  logger.error('unhandledRejection', err);
+});
+process.on('uncaughtException', (err) => {
+  logger.error('uncaughtException', err);
+});
+
 const apiPublicUrl = String(process.env.API_PUBLIC_URL || '').trim().replace(/\/$/, '');
 const webhookUrl = String(process.env.WEBHOOK_URL || '').trim();
 let metaAttachmentsOrigin = '';

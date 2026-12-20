@@ -433,13 +433,21 @@ async function getFirebaseAdmin() {
   const adminMod = await import('firebase-admin');
   const admin = (adminMod as any).default || adminMod;
   if (!admin.apps.length) {
-    admin.initializeApp({
-      projectId: process.env.GCP_PROJECT_ID || process.env.GOOGLE_CLOUD_PROJECT || 'cubic-9dfb1',
-      storageBucket:
-        process.env.FIREBASE_STORAGE_BUCKET ||
-        process.env.VITE_FIREBASE_STORAGE_BUCKET ||
-        'cubic-9dfb1.firebasestorage.app',
-    });
+    const projectId = process.env.GCP_PROJECT_ID || process.env.GOOGLE_CLOUD_PROJECT || 'cubic-9dfb1';
+    const storageBucket =
+      process.env.FIREBASE_STORAGE_BUCKET ||
+      process.env.VITE_FIREBASE_STORAGE_BUCKET ||
+      'cubic-9dfb1.firebasestorage.app';
+    const raw = String(process.env.FIREBASE_SERVICE_ACCOUNT_JSON || '').trim();
+    if (raw) {
+      admin.initializeApp({
+        credential: admin.credential.cert(JSON.parse(raw)),
+        projectId,
+        storageBucket,
+      });
+    } else {
+      admin.initializeApp({ projectId, storageBucket });
+    }
   }
   return admin;
 }
@@ -643,6 +651,15 @@ async function sweepPurgedVisibleCollections() {
     );
     const ids = rows.rows.map((r: any) => String(r.company_id)).filter(Boolean);
     if (!ids.length) return;
+    const hasGoogleCreds = !!(
+      process.env.FIREBASE_SERVICE_ACCOUNT_JSON ||
+      process.env.GOOGLE_APPLICATION_CREDENTIALS ||
+      process.env.K_SERVICE
+    );
+    if (!hasGoogleCreds) {
+      console.warn('[purge sweep] sin credenciales de Google, se omite Firestore');
+      return;
+    }
     const admin = await getFirebaseAdmin();
     const report: Record<string, any> = { firestoreDocs: 0, firestoreErrors: [] };
     await wipeVisibleCollections(admin.firestore(), ids, report);
